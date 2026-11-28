@@ -284,3 +284,19 @@ h3{font-family:var(--display);font-weight:600;font-size:1.5rem;line-height:1.2;c
 .process-note{margin:0;font-size:.9375rem;color:var(--accent)}
 .process .lead{margin-top:0}
 @media (max-width:900px){.process{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- Окно с роликом поверх страницы (услуги) ---------- */
+html.lb-open{overflow:hidden}
+.lightbox{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:max(56px,calc(env(safe-area-inset-top,0px) + 48px)) max(16px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(5,11,24,.93);animation:lbin .2s ease}
+@keyframes lbin{from{opacity:0}to{opacity:1}}
+.lb-frame{position:relative;background:#000;border:1px solid var(--accent)}
+.lb-frame.wide{aspect-ratio:16/9;width:min(100%,1100px,calc((100vh - 128px)*16/9));width:min(100%,1100px,calc((100svh - 128px)*16/9))}
+.lb-frame.tall{aspect-ratio:9/16;height:min(100%,calc(100vh - 128px),860px);height:min(100%,calc(100svh - 128px),860px);max-width:100%}
+.lb-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lb-close{position:absolute;top:max(8px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));width:48px;height:48px;padding:0;border-radius:50%;border:1px solid var(--silver);background:rgba(5,11,24,.72);color:var(--text);font-size:2rem;line-height:1;font-family:inherit;cursor:pointer}
+.lb-close:hover,.lb-close:focus-visible{background:var(--accent);color:var(--on-accent)}
+@media (orientation:landscape) and (max-height:560px){
+  .lightbox{padding-top:16px;padding-bottom:12px}
+  .lb-frame.wide{width:min(100%,calc((100vh - 40px)*16/9));width:min(100%,calc((100svh - 40px)*16/9))}
+  .lb-frame.tall{height:min(100%,calc(100vh - 40px));height:min(100%,calc(100svh - 40px))}
+}

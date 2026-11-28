@@ -4,11 +4,11 @@
   'use strict';
 
   var UI = {
-    en: { play: 'Play video: ', carLabel: 'Maria in Wonderland: New Year project, slides', prev: 'Previous slide', next: 'Next slide', slide: 'Slide ', of: ' of ', carPlay: '\u25B6 Play', more: 'Read more', less: 'Show less', heroPlay: '\u25B6 Play', heroLabel: 'Play the showreel', menu: 'Menu', sending: 'Sending…', ask: 'I\u2019m interested in: ',
+    en: { play: 'Play video: ', close: 'Close video', carLabel: 'Maria in Wonderland: New Year project, slides', prev: 'Previous slide', next: 'Next slide', slide: 'Slide ', of: ' of ', carPlay: '\u25B6 Play', more: 'Read more', less: 'Show less', heroPlay: '\u25B6 Play', heroLabel: 'Play the showreel', menu: 'Menu', sending: 'Sending…', ask: 'I\u2019m interested in: ',
           ok: 'Thank you — your message has been sent.',
           err: 'Something went wrong. Please try again or write to me on LinkedIn.',
           req: 'Please fill in your name, a valid e-mail and a message.' },
-    da: { play: 'Afspil video: ', carLabel: 'Maria in Wonderland: nytårsprojekt, slides', prev: 'Forrige slide', next: 'Næste slide', slide: 'Slide ', of: ' af ', carPlay: '\u25B6 Afspil', more: 'Læs mere', less: 'Vis mindre', heroPlay: '\u25B6 Afspil', heroLabel: 'Afspil showreel', menu: 'Menu', sending: 'Sender…', ask: 'Jeg er interesseret i: ',
+    da: { play: 'Afspil video: ', close: 'Luk video', carLabel: 'Maria in Wonderland: nytårsprojekt, slides', prev: 'Forrige slide', next: 'Næste slide', slide: 'Slide ', of: ' af ', carPlay: '\u25B6 Afspil', more: 'Læs mere', less: 'Vis mindre', heroPlay: '\u25B6 Afspil', heroLabel: 'Afspil showreel', menu: 'Menu', sending: 'Sender…', ask: 'Jeg er interesseret i: ',
           ok: 'Tak – din besked er sendt.',
           err: 'Noget gik galt. Prøv igen, eller skriv til mig på LinkedIn.',
           req: 'Udfyld venligst navn, en gyldig e-mail og en besked.' }
@@ -46,16 +46,13 @@
   }
 
   /* ---------- Ролики: плеер YouTube загружается только по нажатию ---------- */
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('.play-btn');
-    if (!b) return;
+  function buildPlayer(ytId, title) {
     var f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-yt') + '?autoplay=1&rel=0&playsinline=1&cc_load_policy=0&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
-    f.title = b.getAttribute('data-title');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + ytId + '?autoplay=1&rel=0&playsinline=1&cc_load_policy=0&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
+    f.title = title;
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.allowFullscreen = true;
     f.referrerPolicy = 'strict-origin-when-cross-origin';
-    b.parentNode.replaceChild(f, b);
     // Плеер сам включал субтитры YouTube поверх вшитых в ролик: просим выключить (кнопка «CC» остаётся, зритель может включить сам)
     var captionsOff = function () {
       try { f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'setOption', args: ['captions', 'track', {}], id: 1, channel: 'widget' }), '*'); } catch (err) {}
@@ -64,7 +61,48 @@
       try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*'); } catch (err) {}
       [300, 1200, 3000, 6000].forEach(function (ms) { setTimeout(captionsOff, ms); });
     });
+    return f;
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.play-btn');
+    if (!b) return;
+    b.parentNode.replaceChild(buildPlayer(b.getAttribute('data-yt'), b.getAttribute('data-title')), b);
   });
+
+  /* ---------- Услуги: ролик-пример открывается поверх страницы, закрывается крестиком; человек остаётся в разделе ---------- */
+  var lb = null, lbOpener = null;
+  function closeLightbox() {
+    if (!lb) return;
+    lb.parentNode.removeChild(lb); lb = null;           // iframe удаляется — ролик останавливается
+    document.documentElement.classList.remove('lb-open');
+    document.removeEventListener('keydown', lbKeys);
+    if (lbOpener && lbOpener.focus) lbOpener.focus();
+    lbOpener = null;
+  }
+  function lbKeys(e) {
+    if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
+    else if (e.key === 'Tab') { e.preventDefault(); var x = lb && lb.querySelector('.lb-close'); if (x) x.focus(); }   // единственный элемент для Tab — крестик
+  }
+  function openLightbox(btn, opener) {
+    closeLightbox();
+    var tall = !!btn.closest('.video.tall');
+    var title = btn.getAttribute('data-title');
+    lb = document.createElement('div');
+    lb.className = 'lightbox';
+    lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', title);
+    var frame = document.createElement('div'); frame.className = 'lb-frame ' + (tall ? 'tall' : 'wide');
+    var cover = btn.querySelector('img');               // пока плеер грузится, вместо чёрного — обложка ролика
+    if (cover) frame.style.background = '#000 url("' + cover.getAttribute('src') + '") center/cover no-repeat';
+    frame.appendChild(buildPlayer(btn.getAttribute('data-yt'), title));
+    var x = document.createElement('button'); x.type = 'button'; x.className = 'lb-close';
+    x.setAttribute('aria-label', UI[lang].close); x.textContent = '\u00D7';
+    lb.appendChild(frame); lb.appendChild(x);
+    lb.addEventListener('click', function (e) { if (e.target === lb || e.target === x) closeLightbox(); });
+    document.body.appendChild(lb);
+    document.documentElement.classList.add('lb-open');
+    document.addEventListener('keydown', lbKeys);
+    lbOpener = opener; x.focus();
+  }
 
   /* ---------- Ролик главного экрана: автозапуск без звука, 16:9 или 9:16 по положению экрана ---------- */
   var loop = document.querySelector('.hero-loop');
@@ -126,6 +164,8 @@
     }
     var target = document.getElementById(a.getAttribute('href').slice(1));
     if (!target) return;
+    var pb = target.querySelector('.play-btn');       // у ролика-примера есть кнопка воспроизведения: открываем его здесь же
+    if (pb) { e.preventDefault(); openLightbox(pb, a); return; }
     target.classList.add('is-target');
     setTimeout(function () { target.classList.remove('is-target'); }, 2600);
   });
