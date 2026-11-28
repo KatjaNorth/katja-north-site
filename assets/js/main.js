@@ -45,7 +45,7 @@
     Object.keys(links).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
   }
 
-  /* ---------- Ролики: плеер YouTube загружается только по нажатию ---------- */
+  /* ---------- Ролики: плеер YouTube загружается только по нажатию (в окне поверх страницы, см. ниже) ---------- */
   function buildPlayer(ytId, title) {
     var f = document.createElement('iframe');
     f.src = 'https://www.youtube-nocookie.com/embed/' + ytId + '?autoplay=1&rel=0&playsinline=1&cc_load_policy=0&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
@@ -63,10 +63,10 @@
     });
     return f;
   }
-  document.addEventListener('click', function (e) {
+  document.addEventListener('click', function (e) {          // кадр любого ролика (Work, Process) открывает его в окне поверх страницы
     var b = e.target.closest('.play-btn');
     if (!b) return;
-    b.parentNode.replaceChild(buildPlayer(b.getAttribute('data-yt'), b.getAttribute('data-title')), b);
+    openLightbox(b, b);
   });
 
   /* ---------- Услуги: пример открывается поверх страницы, закрывается крестиком; человек остаётся в разделе ---------- */
