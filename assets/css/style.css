@@ -267,7 +267,7 @@ h3{font-family:var(--display);font-weight:600;font-size:1.5rem;line-height:1.2;c
 .car-play[hidden]{display:none}
 .work-cta{align-self:center;margin-top:4px}
 @media (max-width:760px) and (orientation:portrait){.carousel{max-width:none}}
-@media (hover:none){.car-btn{display:none}}
+@media (hover:none){.car-btn{background:rgba(5,11,24,.62)}}   /* на телефоне стрелки видны, чуть прозрачнее, чтобы не закрывать картинку */
 
 .carousel-fig.is-target .car-track{border-color:var(--text);box-shadow:0 0 0 3px var(--accent)}
 .car-track{transition:box-shadow .4s,border-color .4s}
