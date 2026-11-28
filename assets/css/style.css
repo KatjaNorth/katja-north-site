@@ -273,8 +273,11 @@ h3{font-family:var(--display);font-weight:600;font-size:1.5rem;line-height:1.2;c
 .car-track{transition:box-shadow .4s,border-color .4s}
 
 /* ---------- Раздел «Процесс» ---------- */
-.process{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 56px;align-items:start;margin-top:36px}
-.process-text{display:flex;flex-direction:column;gap:24px}
+.process{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"steps video" "steps lang" "steps note";grid-template-rows:auto auto 1fr;gap:20px 56px;align-items:start;margin-top:36px}
+.process > .steps{grid-area:steps}
+.process > .video{grid-area:video}
+.process > .process-lang{grid-area:lang}
+.process > .process-note{grid-area:note}
 .steps{list-style:none;counter-reset:st;display:flex;flex-direction:column;gap:14px;margin:0;padding:0}
 .steps li{counter-increment:st;display:grid;grid-template-columns:1.6rem minmax(0,1fr);column-gap:16px;row-gap:4px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .steps li::before{content:counter(st);grid-row:1/3;padding-top:.45em;font-size:.8125rem;font-weight:600;letter-spacing:.16em;color:var(--accent)}
@@ -283,7 +286,7 @@ h3{font-family:var(--display);font-weight:600;font-size:1.5rem;line-height:1.2;c
 .process-lang{font-size:1.125rem;color:var(--text)}
 .process-note{margin:0;font-size:.9375rem;color:var(--accent)}
 .process .lead{margin-top:0}
-@media (max-width:900px){.process{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.process{grid-template-columns:minmax(0,1fr);grid-template-areas:"lang" "video" "steps" "note";grid-template-rows:auto;row-gap:24px}}
 
 /* ---------- Окно с роликом поверх страницы (услуги) ---------- */
 html.lb-open{overflow:hidden}
