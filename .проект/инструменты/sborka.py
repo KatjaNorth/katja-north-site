@@ -34,6 +34,16 @@ for page, meta in PAGES.items():
         return m.group(1) + esc(da[key]) + m.group(5)
     out = re.sub(r'(<(\w+)\b[^>]*\bdata-i18n="([\w.]+)"[^>]*>)(.*?)(</\2>)', swap, html, flags=re.S)
 
+    # 1б. Подсказки внутри полей: placeholder="…" data-i18n-ph="ключ"
+    def swap_ph(m):
+        key = m.group(2)
+        used.add(key)
+        if key not in da:
+            problems.append(f'{page}: нет перевода для ключа «{key}»')
+            return m.group(0)
+        return 'placeholder="' + esc(da[key]).replace('"', '&quot;') + '"' + m.group(1)
+    out = re.sub(r'placeholder="[^"]*"(\s+data-i18n-ph="([\w.]+)")', swap_ph, out)
+
     # 2. Подписи для программ чтения с экрана
     out = out.replace('aria-label="Sections"', f'aria-label="{da["ui.sections"]}"')
     out = out.replace('aria-label="Play video: ', f'aria-label="{da["ui.play"]}')

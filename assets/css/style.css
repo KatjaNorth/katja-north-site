@@ -169,11 +169,11 @@ h3{font-family:var(--display);font-weight:600;font-size:1.5rem;line-height:1.2;c
 .socials a{display:flex;align-items:center;gap:14px;min-height:52px;padding:0 20px;border:1px solid var(--accent);text-decoration:none;color:var(--text);font-size:.8125rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;transition:background .2s,border-color .2s}
 .socials svg{flex:none;color:var(--silver)}
 .socials a:hover{background:var(--surface);border-color:var(--text)}
-.form{display:flex;flex-direction:column;gap:16px;background:var(--surface);border:1px solid var(--line);padding:clamp(20px,4vw,32px)}
+.form{display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1px solid var(--line);padding:clamp(18px,4vw,28px)}
 .field{display:flex;flex-direction:column;gap:6px}
 .field label{font-size:.75rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--silver)}
 .field input,.field select,.field textarea{width:100%;min-height:52px;padding:12px 16px;background:var(--bg);border:1px solid var(--accent);border-radius:6px;color:var(--text);font-size:1rem}
-.field textarea{min-height:160px;resize:vertical;line-height:1.5}
+.field textarea{min-height:96px;resize:vertical;line-height:1.5}
 .field select{appearance:none;-webkit-appearance:none;padding-right:44px;background-image:linear-gradient(45deg,transparent 50%,var(--silver) 50%),linear-gradient(135deg,var(--silver) 50%,transparent 50%);background-position:calc(100% - 23px) 50%,calc(100% - 17px) 50%;background-size:6px 6px;background-repeat:no-repeat}
 .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--text);outline-offset:1px}
 .field .invalid{border-color:var(--err)}
@@ -300,3 +300,16 @@ html.lb-open{overflow:hidden}
   .lb-frame.wide{width:min(100%,calc((100vh - 40px)*16/9));width:min(100%,calc((100svh - 40px)*16/9))}
   .lb-frame.tall{height:min(100%,calc(100vh - 40px));height:min(100%,calc(100svh - 40px))}
 }
+.lb-carousel{display:flex;flex-direction:column;align-items:center;width:min(100%,440px,calc((100vh - 190px)*.8));width:min(100%,440px,calc((100svh - 190px)*.8))}
+.lb-carousel .carousel{max-width:none;width:100%}
+.lb-carousel .car-dots{margin-top:8px}
+@media (orientation:landscape) and (max-height:560px){.lb-carousel{width:min(100%,440px,calc((100vh - 90px)*.8));width:min(100%,440px,calc((100svh - 90px)*.8))}}
+
+/* ---------- Форма: подсказки внутри полей, подписи скрыты (остаются для программ чтения с экрана) ---------- */
+.field-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:560px){.field-row{grid-template-columns:minmax(0,1fr)}}
+.form h3{margin-bottom:2px}
+.field input::placeholder,.field textarea::placeholder{color:var(--accent);opacity:1}
+.form-send{min-height:52px}
+.form-status{min-height:0}
+.form-status:empty{display:none}

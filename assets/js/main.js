@@ -69,11 +69,11 @@
     b.parentNode.replaceChild(buildPlayer(b.getAttribute('data-yt'), b.getAttribute('data-title')), b);
   });
 
-  /* ---------- Услуги: ролик-пример открывается поверх страницы, закрывается крестиком; человек остаётся в разделе ---------- */
-  var lb = null, lbOpener = null;
+  /* ---------- Услуги: пример открывается поверх страницы, закрывается крестиком; человек остаётся в разделе ---------- */
+  var lb = null, lbOpener = null, lbCar = null;
   function closeLightbox() {
     if (!lb) return;
-    lb.parentNode.removeChild(lb); lb = null;           // iframe удаляется — ролик останавливается
+    lb.parentNode.removeChild(lb); lb = null; lbCar = null;     // вместе с окном удаляются плеер и видео — они останавливаются
     document.documentElement.classList.remove('lb-open');
     document.removeEventListener('keydown', lbKeys);
     if (lbOpener && lbOpener.focus) lbOpener.focus();
@@ -81,27 +81,50 @@
   }
   function lbKeys(e) {
     if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
-    else if (e.key === 'Tab') { e.preventDefault(); var x = lb && lb.querySelector('.lb-close'); if (x) x.focus(); }   // единственный элемент для Tab — крестик
+    else if (lbCar && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); lbCar.go(lbCar.cur() + (e.key === 'ArrowRight' ? 1 : -1)); }
+    else if (e.key === 'Tab' && lb) {                           // Tab ходит только по элементам окна
+      var items = [].filter.call(lb.querySelectorAll('button:not([disabled]), .car-track'), function (el) { return el.offsetParent !== null; });
+      if (!items.length) return;
+      var i = items.indexOf(document.activeElement);
+      e.preventDefault(); items[(i + (e.shiftKey ? -1 : 1) + items.length) % items.length].focus();
+    }
   }
-  function openLightbox(btn, opener) {
+  function showLightbox(content, label, opener) {
     closeLightbox();
-    var tall = !!btn.closest('.video.tall');
-    var title = btn.getAttribute('data-title');
     lb = document.createElement('div');
     lb.className = 'lightbox';
-    lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', title);
-    var frame = document.createElement('div'); frame.className = 'lb-frame ' + (tall ? 'tall' : 'wide');
-    var cover = btn.querySelector('img');               // пока плеер грузится, вместо чёрного — обложка ролика
-    if (cover) frame.style.background = '#000 url("' + cover.getAttribute('src') + '") center/cover no-repeat';
-    frame.appendChild(buildPlayer(btn.getAttribute('data-yt'), title));
+    lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', label);
     var x = document.createElement('button'); x.type = 'button'; x.className = 'lb-close';
     x.setAttribute('aria-label', UI[lang].close); x.textContent = '\u00D7';
-    lb.appendChild(frame); lb.appendChild(x);
+    lb.appendChild(content); lb.appendChild(x);
     lb.addEventListener('click', function (e) { if (e.target === lb || e.target === x) closeLightbox(); });
     document.body.appendChild(lb);
     document.documentElement.classList.add('lb-open');
     document.addEventListener('keydown', lbKeys);
     lbOpener = opener; x.focus();
+  }
+  function openLightbox(btn, opener) {
+    var tall = !!btn.closest('.video.tall');
+    var title = btn.getAttribute('data-title');
+    var frame = document.createElement('div'); frame.className = 'lb-frame ' + (tall ? 'tall' : 'wide');
+    var cover = btn.querySelector('img');               // пока плеер грузится, вместо чёрного — обложка ролика
+    if (cover) frame.style.background = '#000 url("' + cover.getAttribute('src') + '") center/cover no-repeat';
+    frame.appendChild(buildPlayer(btn.getAttribute('data-yt'), title));
+    showLightbox(frame, title, opener);
+  }
+  function openCarouselLightbox(opener) {
+    var src = document.querySelector('.carousel');
+    if (!src) return;
+    [].forEach.call(src.querySelectorAll('video'), function (v) { v.pause(); });
+    var clone = src.cloneNode(true);                    // копия карусели из страницы; видео в ней грузятся заново
+    [].forEach.call(clone.querySelectorAll('.car-play'), function (el) { el.parentNode.removeChild(el); });
+    [].forEach.call(clone.querySelectorAll('video'), function (v) { v.removeAttribute('src'); });
+    var box = document.createElement('div'); box.className = 'lb-carousel';
+    var dots = document.createElement('div'); dots.className = 'car-dots';
+    box.appendChild(clone); box.appendChild(dots);
+    var cap = document.querySelector('#carousel figcaption strong');
+    showLightbox(box, cap ? cap.textContent : '', opener);
+    lbCar = initCarousel(clone, dots, true);
   }
 
   /* ---------- Ролик главного экрана: автозапуск без звука, 16:9 или 9:16 по положению экрана ---------- */
@@ -164,6 +187,7 @@
     }
     var target = document.getElementById(a.getAttribute('href').slice(1));
     if (!target) return;
+    if (target.id === 'carousel') { e.preventDefault(); openCarouselLightbox(a); return; }
     var pb = target.querySelector('.play-btn');       // у ролика-примера есть кнопка воспроизведения: открываем его здесь же
     if (pb) { e.preventDefault(); openLightbox(pb, a); return; }
     target.classList.add('is-target');
@@ -185,11 +209,10 @@
   }
 
   /* ---------- Карусель: слайды 4:5, видео играют только на видимом слайде ---------- */
-  var car = document.querySelector('.carousel');
-  if (car) {
+  function initCarousel(car, dotsBox, always) {      // always — карусель в окне: она на виду сразу, наблюдатель не нужен
     var track = car.querySelector('.car-track'), slidesEl = [].slice.call(track.children);
     var prev = car.querySelector('.car-prev'), next = car.querySelector('.car-next');
-    var dotsBox = document.querySelector('.car-dots'), dots = [];
+    var dots = [];
     var cinfo = navigator.connection || {};
     var cstill = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || cinfo.saveData === true;
     var cur = 0, inView = false, total = slidesEl.length;
@@ -238,14 +261,19 @@
     }, { passive: true });
     prev.addEventListener('click', function () { go(cur - 1); });
     next.addEventListener('click', function () { go(cur + 1); });
-    if ('IntersectionObserver' in window) {
+    if (always || !('IntersectionObserver' in window)) { inView = true; }
+    else {
       new IntersectionObserver(function (en) {
         inView = en[0].isIntersecting; show(cur);
         if (!inView) slidesEl.forEach(function (s, k) { var v = vid(k); if (v) v.pause(); });
       }, { threshold: 0.4 }).observe(car);
-    } else { inView = true; }
+    }
     show(0);
+    return { go: go, cur: function () { return cur; } };
   }
+  var mainCar = document.querySelector('.carousel');
+  if (mainCar) initCarousel(mainCar, document.querySelector('.car-dots'), false);
+
 
   /* ---------- Форма ---------- */
   var form = document.getElementById('contact-form');
