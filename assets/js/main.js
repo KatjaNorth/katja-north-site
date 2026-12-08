@@ -164,8 +164,8 @@
     var lift = function (quick) { if (quick === true) heroEl.classList.add('quick'); heroEl.classList.remove('intro'); };   // quick — без плавного появления
     if (still) lift(true);
     else {
-      vid.addEventListener('playing', function () { setTimeout(lift, 4000); }, { once: true });
-      setTimeout(lift, 9000);                  // запасной вариант: ролик не запустился
+      vid.addEventListener('playing', function () { setTimeout(lift, 1500); }, { once: true });   // 1,5 с: пока идёт первый кадр шоурила (орёл)
+      setTimeout(lift, 4000);                  // запасной вариант: ролик не запустился (медленная связь)
     }
     pick();
     if (portrait.addEventListener) portrait.addEventListener('change', pick);

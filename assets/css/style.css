@@ -122,8 +122,8 @@ h3{font-family:var(--display);font-weight:600;font-size:1.5rem;line-height:1.2;c
 .hero-play:hover,.hero-play:focus-visible{background:var(--accent);color:var(--on-accent)}
 .hero-play[hidden]{display:none}
 /* затемнение только снизу: верх ролика остаётся ярким */
-.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;transition:opacity 2.4s ease;background:linear-gradient(to top,rgba(5,11,24,.94) 0%,rgba(5,11,24,.82) 28%,rgba(5,11,24,.4) 46%,rgba(5,11,24,0) 66%)}
-.hero-text{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 20px max(48px,calc(env(safe-area-inset-bottom,0px) + 24px));text-align:center;transition:opacity 1.6s ease .9s,transform 1.6s ease .9s,visibility 0s linear .9s}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;transition:opacity 1.2s ease;background:linear-gradient(to top,rgba(5,11,24,.94) 0%,rgba(5,11,24,.82) 28%,rgba(5,11,24,.4) 46%,rgba(5,11,24,0) 66%)}
+.hero-text{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 20px max(48px,calc(env(safe-area-inset-bottom,0px) + 24px));text-align:center;transition:opacity .9s ease .2s,transform .9s ease .2s,visibility 0s linear .2s}
 .hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:6px}
 /* пока у раздела класс .intro: низ не затемнён, надписи нет. Класс снимает main.js (через 4 с после старта ролика) */
 .hero.quick::after,.hero.quick .hero-text{transition:none}   /* экономия/запрет автозапуска: текст сразу, без плавного появления */
