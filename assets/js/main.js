@@ -275,6 +275,26 @@
   if (mainCar) initCarousel(mainCar, document.querySelector('.car-dots'), false);
 
 
+  /* ---------- Плавное появление блоков при прокрутке (только прозрачность и сдвиг; без JS, при экономии и «меньше движения» всё видно сразу) ---------- */
+  (function () {
+    var cinfo2 = navigator.connection || {};
+    var calm = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || cinfo2.saveData === true;
+    if (calm || !('IntersectionObserver' in window)) return;
+    var sel = '.section .eyebrow, .section h2, .section .group-title, .section .lead, .services article, .section .video, .steps li, .process-lang, .process-note, .about-photo, .about-text > *, .socials li, .form';
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+    var vh = window.innerHeight;
+    [].forEach.call(document.querySelectorAll(sel), function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < vh * 0.92) return;                           // уже на экране или выше (страница открыта с якорем) — не прячем
+      var idx = [].indexOf.call(el.parentNode.children, el);
+      el.style.setProperty('--d', ((idx % 3) * 90) + 'ms');    // соседи в ряду появляются по очереди
+      el.classList.add('reveal');
+      io.observe(el);
+    });
+  })();
+
   /* ---------- Форма ---------- */
   var form = document.getElementById('contact-form');
   var status = document.getElementById('form-status');
