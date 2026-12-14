@@ -1,0 +1,8 @@
+.aidesign-work/serve.*
+# копии инструментов скилла aidesign (при продолжении копируются заново из .claude/skills/aidesign)
+.aidesign-work/*.py
+.aidesign-work/browser/
+.aidesign-work/справочник/
+.aidesign-work/examples/
+.aidesign-work/генераторы.json
+__pycache__/
