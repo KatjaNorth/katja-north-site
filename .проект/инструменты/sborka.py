@@ -14,6 +14,8 @@ LANG2, NAME2 = 'da', 'Dansk'        # второй язык: код = имя п�
 LOCALE2 = 'da_DK'                   # второй язык для превью в соцсетях: язык_СТРАНА
 # --------------------------------
 PAGES = {'index.html': 'meta', 'privacy.html': 'privmeta'}     # страница -> начало ключей заголовка и описания
+# Скрытые страницы (на глубину папки ниже): переводятся так же, но НЕ попадают в sitemap.xml и в robots.txt не упоминаются
+HIDDEN = {'koncepter/index.html': 'koncmeta'}
 root = pathlib.Path('.')
 da = json.loads((root / f'assets/i18n/{LANG2}.json').read_text(encoding='utf-8'))      # da — словарь второго языка
 esc = lambda t: t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
@@ -76,8 +78,37 @@ for page, meta in PAGES.items():
     (root / LANG2).mkdir(exist_ok=True)
     (root / LANG2 / page).write_text(out, encoding='utf-8')
 
+for page, meta in HIDDEN.items():
+    html = (root / page).read_text(encoding='utf-8')
+    folder = page.rsplit('/', 1)[0] + '/'                   # koncepter/
+    keys = re.findall(r'data-i18n="([\w.]+)"', html); used.update(keys); total += len(keys)
+    def swap_h(m):
+        key = m.group(3)
+        if key not in da:
+            problems.append(f'{page}: нет перевода для ключа «{key}»'); return m.group(0)
+        return m.group(1) + esc(da[key]) + m.group(5)
+    out = re.sub(r'(<(\w+)\b[^>]*\bdata-i18n="([\w.]+)"[^>]*>)(.*?)(</\2>)', swap_h, html, flags=re.S)
+    def swap_t(m):                                           # заголовок ролика для окна и читалок экрана — на датском
+        key = m.group(1)
+        if key not in da: problems.append(f'{page}: нет перевода для ключа «{key}»'); return m.group(0)
+        tt = esc(da[key]).replace('"', '&quot;')
+        return f'data-title="{tt}" aria-label="{da["ui.play"]}{tt}"'
+    out = re.sub(r'data-title="[^"]*" aria-label="Play video: [^"]*" data-k="([\w.]+)"', swap_t, out)
+    out = out.replace('aria-label="Play video: ', f'aria-label="{da["ui.play"]}')
+    title, descr = da[meta + '.title'], da[meta + '.description']
+    out = re.sub(r'<html lang="' + LANG1 + '">', f'<html lang="{LANG2}">', out, count=1)
+    out = re.sub(r'<title>.*?</title>', f'<title>{esc(title)}</title>', out, count=1, flags=re.S)
+    out = re.sub(r'(<meta name="description" content=")[^"]*', r'\g<1>' + descr, out, count=1)
+    out = re.sub(r'<!-- LANG:START -->.*?<!-- LANG:END -->',
+                 f'<!-- LANG:START -->\n      <a href="../../{folder}" lang="{LANG1}" hreflang="{LANG1}" aria-label="{NAME1}">{LANG1.upper()}</a>\n'
+                 f'      <a href="./" lang="{LANG2}" hreflang="{LANG2}" aria-current="true" aria-label="{NAME2}">{LANG2.upper()}</a>\n      <!-- LANG:END -->', out, count=1, flags=re.S)
+    out = out.replace('"../assets/', '"../../assets/').replace('href="../"', 'href="../../"')
+    if 'noindex' not in html: problems.append(f'{page}: нет <meta name="robots" content="noindex, nofollow">')
+    (root / LANG2 / folder).mkdir(parents=True, exist_ok=True)
+    (root / LANG2 / page).write_text(out, encoding='utf-8')
+
 for k in da:
-    if k not in used and not k.startswith(('meta.', 'privmeta.', 'ui.')):
+    if k not in used and not k.startswith(('meta.', 'privmeta.', 'koncmeta.', 'ui.')):
         problems.append(f'ключ «{k}» есть в {LANG2}.json, но не используется на страницах')
 
 locs = [BASE + ('' if p == 'index.html' else p) for p in PAGES] + [BASE + LANG2 + '/' + ('' if p == 'index.html' else p) for p in PAGES]

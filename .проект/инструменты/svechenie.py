@@ -28,14 +28,17 @@ def glow(path):
     s = min(max(s, 0.5), 0.9); v = min(max(v, 0.85), 1.0)      # свечение не должно быть ни блёклым, ни кричащим
     return ','.join(str(round(c * 255)) for c in colorsys.hsv_to_rgb(h, s, v))
 
-p = root / 'index.html'; html = p.read_text(encoding='utf-8')
-n = 0; out = []; pos = 0
-for m in re.finditer(r'<figure((?: id="[^"]*")?) class="(video [^"]*)"((?: style="[^"]*")?)>', html):
-    end = html.find('</figure>', m.end())
-    cm = re.search(r'covers/([\w-]+)\.webp', html[m.end():end])
-    if not cm or 'carousel-fig' in m.group(2): continue
-    f = root / 'assets/img/covers' / f'{cm.group(1)}.webp'
-    if not f.exists(): print('ВНИМАНИЕ: нет обложки', f); continue
-    out.append(html[pos:m.start()]); out.append(f'<figure{m.group(1)} class="{m.group(2)}" style="--glow:{glow(f)}">'); pos = m.end(); n += 1
-out.append(html[pos:]); p.write_text(''.join(out), encoding='utf-8')
+n = 0
+for page in ('index.html', 'koncepter/index.html'):          # главная и скрытая страница концептов
+    p = root / page
+    if not p.exists(): continue
+    html = p.read_text(encoding='utf-8'); out = []; pos = 0
+    for m in re.finditer(r'<figure((?: id="[^"]*")?) class="(video [^"]*)"((?: style="[^"]*")?)>', html):
+        end = html.find('</figure>', m.end())
+        cm = re.search(r'covers/([\w-]+)\.webp', html[m.end():end])
+        if not cm or 'carousel-fig' in m.group(2): continue
+        f = root / 'assets/img/covers' / f'{cm.group(1)}.webp'
+        if not f.exists(): print('ВНИМАНИЕ: нет обложки', f); continue
+        out.append(html[pos:m.start()]); out.append(f'<figure{m.group(1)} class="{m.group(2)}" style="--glow:{glow(f)}">'); pos = m.end(); n += 1
+    out.append(html[pos:]); p.write_text(''.join(out), encoding='utf-8')
 print(f'Свечение записано для {n} роликов. Теперь: python3 .проект/инструменты/sborka.py')

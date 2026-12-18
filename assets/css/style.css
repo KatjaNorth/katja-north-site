@@ -328,3 +328,24 @@ html.lb-open{overflow:hidden}
 
 /* ---------- Свечение вокруг роликов в цвете их обложки (цвет --glow записывает .проект/инструменты/svechenie.py) ---------- */
 .video .frame{box-shadow:0 0 34px -8px rgba(var(--glow,140,162,189),.62)}
+
+/* ---------- Кейсы Client work: ролик слева, справа Opgave / Idé / Min rolle / Resultat ---------- */
+.cases{display:flex;flex-direction:column;gap:44px;margin-top:22px}
+.case{display:grid;grid-template-columns:minmax(0,var(--cw,320px)) minmax(0,1fr);gap:20px 44px;align-items:start}
+.case-wide{--cw:min(54%,580px)}
+.case-tall{--cw:min(34%,250px)}
+.case-facts{display:flex;flex-direction:column;gap:16px;margin:0;max-width:62ch}
+.case-facts dt{font-size:.75rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.case-facts dd{margin:4px 0 0;font-size:1rem;line-height:1.55;color:var(--text)}
+.case-lang{margin-top:20px}
+@media (max-width:760px){.case{grid-template-columns:minmax(0,1fr)}.case-tall .video{max-width:240px}}
+
+/* ---------- Страница концептов (скрытая): сетка вертикальных роликов ---------- */
+.concepts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 20px;margin-top:32px}
+.concepts .video figcaption strong{font-size:1.125rem}
+.concept-foot{grid-column:1/-1;margin:0;max-width:62ch;color:var(--silver)}
+.concepts ~ .back{margin-top:40px}
+.credit{font-size:.8125rem;color:var(--accent)}
+.credit a{color:var(--silver);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+.credit a:hover{color:var(--text)}
+@media (max-width:900px){.concepts{grid-template-columns:repeat(2,minmax(0,1fr))}.concept-foot{grid-column:auto;align-self:end}}   /* в 2 колонки девятый ролик остаётся один — рядом встаёт строка «For hvert koncept…», пустого места нет */

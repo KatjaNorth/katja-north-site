@@ -21,11 +21,12 @@
   var btn = document.getElementById('menu-btn');
   var nav = document.getElementById('site-nav');
   function setOpen(open) {
+    if (!nav || !btn) return;                                  // на скрытых страницах без меню
     nav.classList.toggle('is-open', open);
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
-  btn.addEventListener('click', function () { setOpen(btn.getAttribute('aria-expanded') !== 'true'); });
-  nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  if (btn) btn.addEventListener('click', function () { setOpen(btn.getAttribute('aria-expanded') !== 'true'); });
+  if (nav) nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
   document.addEventListener('click', function (e) { if (!e.target.closest('.site-header')) setOpen(false); });
   var lastW = window.innerWidth;
@@ -34,8 +35,8 @@
   });
 
   var links = {};
-  nav.querySelectorAll('a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
-  if ('IntersectionObserver' in window) {
+  if (nav) nav.querySelectorAll('a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  if (nav && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
@@ -299,8 +300,8 @@
   var form = document.getElementById('contact-form');
   var status = document.getElementById('form-status');
   var send = document.getElementById('f-send');
-  function say(kind, text) { status.className = 'form-status ' + kind; status.textContent = text; }
-  form.addEventListener('submit', function (e) {
+  function say(kind, text) { if (!status) return; status.className = 'form-status ' + kind; status.textContent = text; }
+  if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
     var bad = false;
     ['f-name', 'f-email', 'f-message'].forEach(function (id) {
