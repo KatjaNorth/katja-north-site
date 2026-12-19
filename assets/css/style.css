@@ -381,3 +381,22 @@ body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:34vh;heigh
 .hero + .section{position:relative;border-top-color:rgba(150,195,250,.3)}
 .hero + .section::before{content:"";position:absolute;left:0;right:0;top:0;height:64px;z-index:-1;pointer-events:none;
   background:linear-gradient(180deg,rgba(var(--glow-blue),.14) 0%,rgba(var(--glow-blue),.05) 45%,rgba(var(--glow-blue),0) 100%)}
+
+/* ---------- Подзаголовок главного экрана, контакты, CV, футер ---------- */
+.hero-sub{margin:0;max-width:46ch;font-size:clamp(.9375rem,1.5vw,1.0625rem);line-height:1.5;color:var(--silver);text-shadow:0 1px 14px rgba(5,11,24,.9)}
+.contact-side{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.contact-side .socials{align-self:stretch}
+.contact-open{margin:0;color:var(--silver);font-size:.9375rem;line-height:1.5}
+.contact-mail{color:var(--text);font-weight:600;font-size:.9375rem;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:5px;overflow-wrap:anywhere;display:inline-flex;align-items:center;min-height:44px}
+.contact-mail:hover{text-decoration-color:var(--text)}
+.cv-row{margin:4px 0 0}
+.foot-contact{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 6px}
+@media (max-width:900px){.contact-side .btn{align-self:stretch}.cv-row .btn{width:100%}}
+/* индикатор загрузки в окне видео: пока плеер YouTube не загрузился */
+.lb-frame.is-loading::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(5,11,24,.55);pointer-events:none}
+.lb-frame.is-loading::after{content:"";position:absolute;z-index:2;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border:3px solid rgba(238,242,247,.25);border-top-color:var(--text);border-radius:50%;pointer-events:none;animation:lb-spin .9s linear infinite}
+@keyframes lb-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.lb-frame.is-loading::after{animation-duration:2.4s}}
+.foot-contact .sep{font-style:normal;opacity:.7}
+@media (max-width:600px){.foot-contact{flex-direction:column;align-items:flex-start;gap:0}.foot-contact .sep{display:none}}
+@media (max-width:600px){.footer-inner{flex-direction:column;align-items:flex-start}}

@@ -110,7 +110,12 @@
     var frame = document.createElement('div'); frame.className = 'lb-frame ' + (tall ? 'tall' : 'wide');
     var cover = btn.querySelector('img');               // пока плеер грузится, вместо чёрного — обложка ролика
     if (cover) frame.style.background = '#000 url("' + cover.getAttribute('src') + '") center/cover no-repeat';
-    frame.appendChild(buildPlayer(btn.getAttribute('data-yt'), title));
+    var player = buildPlayer(btn.getAttribute('data-yt'), title);
+    frame.classList.add('is-loading');                 // индикатор загрузки, пока плеер не готов
+    var ready = function () { frame.classList.remove('is-loading'); };
+    player.addEventListener('load', ready);
+    setTimeout(ready, 8000);                           // на случай, если событие не придёт
+    frame.appendChild(player);
     showLightbox(frame, title, opener);
   }
   function openCarouselLightbox(opener) {

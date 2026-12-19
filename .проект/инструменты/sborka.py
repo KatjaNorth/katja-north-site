@@ -21,6 +21,21 @@ da = json.loads((root / f'assets/i18n/{LANG2}.json').read_text(encoding='utf-8')
 esc = lambda t: t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 problems, used, total = [], set(), 0
 
+def swap_titles(out, page):
+    """Названия роликов: окно видео и читалки экрана (data-k), подписи картинок alt (data-i18n-alt) — на датском."""
+    def swap_t(m):
+        key = m.group(1)
+        if key not in da: problems.append(f'{page}: нет перевода для ключа «{key}»'); return m.group(0)
+        tt = esc(da[key]).replace('"', '&quot;')
+        return f'data-title="{tt}" aria-label="{da["ui.play"]}{tt}"'
+    out = re.sub(r'data-title="[^"]*" aria-label="Play video: [^"]*" data-k="([\w.]+)"', swap_t, out)
+    def swap_alt(m):
+        key = m.group(2); used.add(key)
+        if key not in da: problems.append(f'{page}: нет перевода для ключа «{key}»'); return m.group(0)
+        return 'alt="' + esc(da[key]).replace('"', '&quot;') + '"' + m.group(1)
+    return re.sub(r'alt="[^"]*"(\s+data-i18n-alt="([\w.]+)")', swap_alt, out)
+
+
 for page, meta in PAGES.items():
     html = (root / page).read_text(encoding='utf-8')
     url = '' if page == 'index.html' else page          # адрес страницы внутри сайта
@@ -45,6 +60,9 @@ for page, meta in PAGES.items():
             return m.group(0)
         return 'placeholder="' + esc(da[key]).replace('"', '&quot;') + '"' + m.group(1)
     out = re.sub(r'placeholder="[^"]*"(\s+data-i18n-ph="([\w.]+)")', swap_ph, out)
+
+    out = swap_titles(out, page)
+    out = out.replace('Jekaterina_Rogaten_CV.pdf', 'Jekaterina_Rogaten_CV_DA.pdf')     # на датской странице — датское CV
 
     # 2. Подписи для программ чтения с экрана
     out = out.replace('aria-label="Sections"', f'aria-label="{da["ui.sections"]}"')
@@ -88,12 +106,7 @@ for page, meta in HIDDEN.items():
             problems.append(f'{page}: нет перевода для ключа «{key}»'); return m.group(0)
         return m.group(1) + esc(da[key]) + m.group(5)
     out = re.sub(r'(<(\w+)\b[^>]*\bdata-i18n="([\w.]+)"[^>]*>)(.*?)(</\2>)', swap_h, html, flags=re.S)
-    def swap_t(m):                                           # заголовок ролика для окна и читалок экрана — на датском
-        key = m.group(1)
-        if key not in da: problems.append(f'{page}: нет перевода для ключа «{key}»'); return m.group(0)
-        tt = esc(da[key]).replace('"', '&quot;')
-        return f'data-title="{tt}" aria-label="{da["ui.play"]}{tt}"'
-    out = re.sub(r'data-title="[^"]*" aria-label="Play video: [^"]*" data-k="([\w.]+)"', swap_t, out)
+    out = swap_titles(out, page)
     out = out.replace('aria-label="Play video: ', f'aria-label="{da["ui.play"]}')
     title, descr = da[meta + '.title'], da[meta + '.description']
     out = re.sub(r'<html lang="' + LANG1 + '">', f'<html lang="{LANG2}">', out, count=1)
