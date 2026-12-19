@@ -367,9 +367,9 @@ html.lb-open{overflow:hidden}
 @media (max-width:900px){.concepts{grid-template-columns:repeat(2,minmax(0,1fr))}.concept-foot{grid-column:auto;align-self:end}}   /* в 2 колонки девятый ролик остаётся один — рядом встаёт строка «For hvert koncept…», пустого места нет */
 
 /* ---------- Подсветка: фон остаётся тёмно-синим, голубое свечение — у нижнего края экрана (как огонь камина, но синий) и под верхней строкой ---------- */
-body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:62vh;height:62svh;z-index:-1;pointer-events:none;
-  background:radial-gradient(120% 92% at 50% 100%,rgba(var(--glow-blue),.26) 0%,rgba(var(--glow-blue),.12) 42%,rgba(var(--glow-blue),0) 74%),
-             linear-gradient(0deg,rgba(var(--glow-blue),.14) 0%,rgba(var(--glow-blue),0) 48%)}
+body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:34vh;height:34svh;z-index:-1;pointer-events:none;
+  background:radial-gradient(120% 92% at 50% 100%,rgba(var(--glow-blue),.12) 0%,rgba(var(--glow-blue),.05) 42%,rgba(var(--glow-blue),0) 74%),
+             linear-gradient(0deg,rgba(var(--glow-blue),.065) 0%,rgba(var(--glow-blue),0) 48%)}
 .site-header{background:linear-gradient(0deg,rgba(var(--glow-blue),.52) 0%,rgba(var(--glow-blue),.22) 50%,rgba(var(--glow-blue),0) 100%),rgba(5,11,24,.88)}   /* голубое свечение идёт от нижней линии вверх по самой верхней строке; строка при прокрутке остаётся на месте, поэтому свечение «остаётся» всегда */
 .site-header::after{content:"";position:absolute;left:0;right:0;top:100%;height:26px;pointer-events:none;
   background:linear-gradient(180deg,rgba(var(--glow-blue),.2) 0%,rgba(var(--glow-blue),0) 100%)}
@@ -379,5 +379,5 @@ body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:62vh;heigh
 
 /* ---------- Граница главного экрана и Work: голубое свечение продолжается под роликом и плавно гаснет ---------- */
 .hero + .section{position:relative;border-top-color:rgba(150,195,250,.3)}
-.hero + .section::before{content:"";position:absolute;left:0;right:0;top:0;height:150px;z-index:-1;pointer-events:none;
-  background:linear-gradient(180deg,rgba(var(--glow-blue),.3) 0%,rgba(var(--glow-blue),.11) 45%,rgba(var(--glow-blue),0) 100%)}
+.hero + .section::before{content:"";position:absolute;left:0;right:0;top:0;height:64px;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(var(--glow-blue),.14) 0%,rgba(var(--glow-blue),.05) 45%,rgba(var(--glow-blue),0) 100%)}
