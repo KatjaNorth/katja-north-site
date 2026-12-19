@@ -403,3 +403,5 @@ body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:34vh;heigh
 .about-side{display:flex;flex-direction:column;gap:16px;min-width:0}
 .about-side .btn{width:100%}
 @media (max-width:900px){.about-side{max-width:240px}}
+.contact-side .cv-btn{align-self:stretch;min-height:52px}
+.about-side .cv-btn{min-height:52px}
