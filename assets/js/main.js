@@ -4,11 +4,11 @@
   'use strict';
 
   var UI = {
-    en: { play: 'Play video: ', close: 'Close video', carLabel: 'Maria in Wonderland: New Year project, slides', prev: 'Previous slide', next: 'Next slide', slide: 'Slide ', of: ' of ', carPlay: '\u25B6 Play', more: 'Read more', less: 'Show less', heroPlay: '\u25B6 Play', heroLabel: 'Play the showreel', menu: 'Menu', sending: 'Sending…', ask: 'I\u2019m interested in: ',
+    en: { play: 'Play video: ', caseMore: 'Details', caseLess: 'Hide details', close: 'Close video', carLabel: 'Maria in Wonderland: New Year project, slides', prev: 'Previous slide', next: 'Next slide', slide: 'Slide ', of: ' of ', carPlay: '\u25B6 Play', more: 'Read more', less: 'Show less', heroPlay: '\u25B6 Play', heroLabel: 'Play the showreel', menu: 'Menu', sending: 'Sending…', ask: 'I\u2019m interested in: ',
           ok: 'Thank you — your message has been sent.',
           err: 'Something went wrong. Please try again or write to me on LinkedIn.',
           req: 'Please fill in your name, a valid e-mail and a message.' },
-    da: { play: 'Afspil video: ', close: 'Luk video', carLabel: 'Maria in Wonderland: nytårsprojekt, slides', prev: 'Forrige slide', next: 'Næste slide', slide: 'Slide ', of: ' af ', carPlay: '\u25B6 Afspil', more: 'Læs mere', less: 'Vis mindre', heroPlay: '\u25B6 Afspil', heroLabel: 'Afspil showreel', menu: 'Menu', sending: 'Sender…', ask: 'Jeg er interesseret i: ',
+    da: { play: 'Afspil video: ', caseMore: 'Detaljer', caseLess: 'Skjul detaljer', close: 'Luk video', carLabel: 'Maria in Wonderland: nytårsprojekt, slides', prev: 'Forrige slide', next: 'Næste slide', slide: 'Slide ', of: ' af ', carPlay: '\u25B6 Afspil', more: 'Læs mere', less: 'Vis mindre', heroPlay: '\u25B6 Afspil', heroLabel: 'Afspil showreel', menu: 'Menu', sending: 'Sender…', ask: 'Jeg er interesseret i: ',
           ok: 'Tak – din besked er sendt.',
           err: 'Noget gik galt. Prøv igen, eller skriv til mig på LinkedIn.',
           req: 'Udfyld venligst navn, en gyldig e-mail og en besked.' }
@@ -194,6 +194,29 @@
     target.classList.add('is-target');
     setTimeout(function () { target.classList.remove('is-target'); }, 2600);
   });
+
+  /* ---------- Client work: описание кейса раскрывается кнопкой «Details» (без JS описания видны сразу) ---------- */
+  (function () {
+    var panels = [].slice.call(document.querySelectorAll('.case-panel'));
+    if (!panels.length) return;
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var btns = panels.map(function (p) {
+      var fig = p.parentNode.querySelector('.video');
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'case-toggle';
+      b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', p.id); b.textContent = UI[lang].caseMore;
+      fig.appendChild(b); p.hidden = true; return b;
+    });
+    panels.forEach(function (p, i) {
+      btns[i].addEventListener('click', function () {
+        var open = p.hidden;
+        panels.forEach(function (q, k) { q.hidden = true; btns[k].setAttribute('aria-expanded', 'false'); btns[k].textContent = UI[lang].caseMore; });
+        if (open) {
+          p.hidden = false; btns[i].setAttribute('aria-expanded', 'true'); btns[i].textContent = UI[lang].caseLess;
+          p.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
+        }
+      });
+    });
+  })();
 
   /* ---------- «Обо мне»: на узком экране середина текста сворачивается ---------- */
   var about = document.querySelector('.about');

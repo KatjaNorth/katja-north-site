@@ -330,16 +330,31 @@ html.lb-open{overflow:hidden}
 /* ---------- Свечение вокруг роликов в цвете их обложки (цвет --glow записывает .проект/инструменты/svechenie.py) ---------- */
 .video .frame{box-shadow:0 0 34px -8px rgba(var(--glow,140,162,189),.62)}
 
-/* ---------- Кейсы Client work: ролик слева, справа Opgave / Idé / Min rolle / Resultat ---------- */
-.cases{display:flex;flex-direction:column;gap:44px;margin-top:22px}
-.case{display:grid;grid-template-columns:minmax(0,var(--cw,320px)) minmax(0,1fr);gap:20px 44px;align-items:start}
-.case-wide{--cw:min(54%,580px)}
-.case-tall{--cw:min(34%,250px)}
-.case-facts{display:flex;flex-direction:column;gap:16px;margin:0;max-width:62ch}
+/* ---------- Кейсы Client work: три ролика в ряд; кнопка «Details» раскрывает под рядом Opgave / Idé / Min rolle / Resultat ---------- */
+.cases{display:grid;grid-template-columns:minmax(0,1.7778fr) minmax(0,.5625fr) minmax(0,.5625fr);gap:20px 16px;align-items:start;margin-top:20px}
+.case{display:contents}
+.case:nth-child(1) .video{grid-column:1;grid-row:1}
+.case:nth-child(2) .video{grid-column:2;grid-row:1}
+.case:nth-child(3) .video{grid-column:3;grid-row:1}
+.case-panel{grid-column:1/-1;grid-row:2;padding:22px 24px;background:rgba(19,34,61,.55);border:1px solid var(--line)}
+.case-panel[hidden]{display:none}
+.case-panel-h{margin:0 0 14px;font-family:var(--display);font-size:1.25rem;color:var(--silver)}
+.case-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 28px;margin:0}
 .case-facts dt{font-size:.75rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
-.case-facts dd{margin:4px 0 0;font-size:1rem;line-height:1.55;color:var(--text)}
+.case-facts dd{margin:6px 0 0;font-size:.9375rem;line-height:1.55;color:var(--text);text-wrap:pretty}
+.case-toggle{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0;background:none;border:0;color:var(--silver);font:inherit;font-size:.75rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:6px;cursor:pointer}
+.case-toggle::after{content:"";width:7px;height:7px;margin:-3px 0 0 10px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+.case-toggle[aria-expanded="true"]::after{margin-top:3px;transform:rotate(-135deg)}
+.case-toggle:hover{color:var(--text)}
 .case-lang{margin-top:20px}
-@media (max-width:760px){.case{grid-template-columns:minmax(0,1fr)}.case-tall .video{max-width:240px}}
+@media (max-width:900px){.case-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  .cases{grid-template-columns:minmax(0,1fr)}
+  .case:nth-child(n) .video{grid-column:1;grid-row:auto}
+  .case-tall .video{max-width:240px}
+  .case-panel{grid-column:1;grid-row:auto;padding:18px}
+  .case-facts{grid-template-columns:minmax(0,1fr)}
+}
 
 /* ---------- Страница концептов (скрытая): сетка вертикальных роликов ---------- */
 .concepts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 20px;margin-top:32px}
@@ -361,3 +376,8 @@ body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:62vh;heigh
 .site-header::before{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;
   background:linear-gradient(90deg,rgba(var(--glow-blue),.2) 0%,rgba(150,195,250,.85) 50%,rgba(var(--glow-blue),.2) 100%)}
 @media (max-width:900px){.site-nav{border-bottom-color:rgba(var(--glow-blue),.45)}}
+
+/* ---------- Граница главного экрана и Work: голубое свечение продолжается под роликом и плавно гаснет ---------- */
+.hero + .section{position:relative;border-top-color:rgba(150,195,250,.3)}
+.hero + .section::before{content:"";position:absolute;left:0;right:0;top:0;height:150px;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(var(--glow-blue),.3) 0%,rgba(var(--glow-blue),.11) 45%,rgba(var(--glow-blue),0) 100%)}
