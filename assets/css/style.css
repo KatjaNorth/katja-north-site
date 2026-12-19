@@ -410,3 +410,6 @@ body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:34vh;heigh
   background:linear-gradient(0deg,rgba(var(--glow-blue),.52) 0%,rgba(var(--glow-blue),.22) 50%,rgba(var(--glow-blue),0) 100%),rgba(5,11,24,.88)}
 .cv-btn:hover,.cv-btn:focus-visible{color:var(--text);border-color:rgba(150,195,250,.5);border-bottom-color:#b9d6fb;
   background:linear-gradient(0deg,rgba(var(--glow-blue),.72) 0%,rgba(var(--glow-blue),.34) 55%,rgba(var(--glow-blue),.04) 100%),rgba(5,11,24,.88)}
+/* форма «Write to me»: тот же градиент, что у верхней строки (голубое свечение снизу + светлая линия) */
+.form{border-color:rgba(150,195,250,.22);border-bottom-color:rgba(150,195,250,.8);
+  background:linear-gradient(0deg,rgba(var(--glow-blue),.42) 0%,rgba(var(--glow-blue),.16) 45%,rgba(var(--glow-blue),0) 100%),rgba(8,17,36,.92)}
