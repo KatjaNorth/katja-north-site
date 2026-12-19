@@ -405,3 +405,8 @@ body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:34vh;heigh
 @media (max-width:900px){.about-side{max-width:240px}}
 .contact-side .cv-btn{align-self:stretch;min-height:52px}
 .about-side .cv-btn{min-height:52px}
+/* кнопка CV: тот же градиент, что у верхней строки (голубое свечение снизу + светлая линия) */
+.cv-btn{position:relative;color:var(--text);border-color:rgba(150,195,250,.28);border-bottom-color:rgba(150,195,250,.85);
+  background:linear-gradient(0deg,rgba(var(--glow-blue),.52) 0%,rgba(var(--glow-blue),.22) 50%,rgba(var(--glow-blue),0) 100%),rgba(5,11,24,.88)}
+.cv-btn:hover,.cv-btn:focus-visible{color:var(--text);border-color:rgba(150,195,250,.5);border-bottom-color:#b9d6fb;
+  background:linear-gradient(0deg,rgba(var(--glow-blue),.72) 0%,rgba(var(--glow-blue),.34) 55%,rgba(var(--glow-blue),.04) 100%),rgba(5,11,24,.88)}
