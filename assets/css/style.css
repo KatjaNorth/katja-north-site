@@ -11,6 +11,7 @@
   --surface:#13223D;
   --line:#1e2f4f;
   --accent:#8CA2BD;
+  --glow-blue:62,118,192;   /* голубой «живой» оттенок баннера: свечение снизу экрана и под верхней строкой */
   --silver:#C9D3DE;
   --text:#EEF2F7;
   --on-accent:#050B18;
@@ -39,7 +40,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .skip:focus{left:8px;top:8px}
 
 /* ---------- Шапка, меню, язык ---------- */
-.site-header{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top,0px);background:rgba(5,11,24,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.site-header{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top,0px);background:rgba(5,11,24,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(var(--glow-blue),.45)}
 .header-inner{max-width:1160px;margin-inline:auto;height:var(--header-h);display:flex;align-items:center;gap:12px;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--silver);font-size:.8125rem;font-weight:500;letter-spacing:.32em;text-transform:uppercase;white-space:nowrap;min-height:44px;margin-right:auto}
 .brand img{height:30px;width:auto}
@@ -81,7 +82,7 @@ h3{font-family:var(--display);font-weight:600;font-size:1.5rem;line-height:1.2;c
 .btn-primary{background:var(--accent);color:var(--on-accent);font-weight:700}
 .btn-primary:hover{background:var(--silver);border-color:var(--silver)}
 .section{padding-block:clamp(56px,9vw,112px);border-top:1px solid var(--line)}
-.section:nth-of-type(odd){background:linear-gradient(180deg,var(--bg) 0%,var(--bg-2) 50%,var(--bg) 100%)}
+.section:nth-of-type(odd){background:none}   /* фон секций прозрачный, чтобы снизу экрана было видно голубое свечение (см. «Подсветка» в конце файла) */
 
 /* ---------- Ролики ---------- */
 .video{display:flex;flex-direction:column;gap:10px;min-width:0}
@@ -122,7 +123,7 @@ h3{font-family:var(--display);font-weight:600;font-size:1.5rem;line-height:1.2;c
 .hero-play:hover,.hero-play:focus-visible{background:var(--accent);color:var(--on-accent)}
 .hero-play[hidden]{display:none}
 /* затемнение только снизу: верх ролика остаётся ярким */
-.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;transition:opacity 1.2s ease;background:linear-gradient(to top,rgba(5,11,24,.94) 0%,rgba(5,11,24,.82) 28%,rgba(5,11,24,.4) 46%,rgba(5,11,24,0) 66%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;transition:opacity 1.2s ease;background:radial-gradient(90% 55% at 50% 100%,rgba(var(--glow-blue),.26) 0%,rgba(var(--glow-blue),0) 72%),linear-gradient(to top,rgba(5,11,24,.94) 0%,rgba(5,11,24,.82) 28%,rgba(5,11,24,.4) 46%,rgba(5,11,24,0) 66%)}
 .hero-text{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 20px max(48px,calc(env(safe-area-inset-bottom,0px) + 24px));text-align:center;transition:opacity .9s ease .2s,transform .9s ease .2s,visibility 0s linear .2s}
 .hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:6px}
 /* пока у раздела класс .intro: низ не затемнён, надписи нет. Класс снимает main.js (через 4 с после старта ролика) */
@@ -349,3 +350,14 @@ html.lb-open{overflow:hidden}
 .credit a{color:var(--silver);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
 .credit a:hover{color:var(--text)}
 @media (max-width:900px){.concepts{grid-template-columns:repeat(2,minmax(0,1fr))}.concept-foot{grid-column:auto;align-self:end}}   /* в 2 колонки девятый ролик остаётся один — рядом встаёт строка «For hvert koncept…», пустого места нет */
+
+/* ---------- Подсветка: фон остаётся тёмно-синим, голубое свечение — у нижнего края экрана (как огонь камина, но синий) и под верхней строкой ---------- */
+body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:62vh;height:62svh;z-index:-1;pointer-events:none;
+  background:radial-gradient(120% 92% at 50% 100%,rgba(var(--glow-blue),.26) 0%,rgba(var(--glow-blue),.12) 42%,rgba(var(--glow-blue),0) 74%),
+             linear-gradient(0deg,rgba(var(--glow-blue),.14) 0%,rgba(var(--glow-blue),0) 48%)}
+.site-header{background:linear-gradient(0deg,rgba(var(--glow-blue),.52) 0%,rgba(var(--glow-blue),.22) 50%,rgba(var(--glow-blue),0) 100%),rgba(5,11,24,.88)}   /* голубое свечение идёт от нижней линии вверх по самой верхней строке; строка при прокрутке остаётся на месте, поэтому свечение «остаётся» всегда */
+.site-header::after{content:"";position:absolute;left:0;right:0;top:100%;height:26px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(var(--glow-blue),.2) 0%,rgba(var(--glow-blue),0) 100%)}
+.site-header::before{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(var(--glow-blue),.2) 0%,rgba(150,195,250,.85) 50%,rgba(var(--glow-blue),.2) 100%)}
+@media (max-width:900px){.site-nav{border-bottom-color:rgba(var(--glow-blue),.45)}}
