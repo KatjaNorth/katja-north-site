@@ -413,3 +413,19 @@ body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:34vh;heigh
 /* форма «Write to me»: тот же градиент, что у верхней строки (голубое свечение снизу + светлая линия) */
 .form{border-color:rgba(150,195,250,.22);border-bottom-color:rgba(150,195,250,.8);
   background:linear-gradient(0deg,rgba(var(--glow-blue),.42) 0%,rgba(var(--glow-blue),.16) 45%,rgba(var(--glow-blue),0) 100%),rgba(8,17,36,.92)}
+
+/* ---------- Концепты: блок «How I work» и кейсы под четырьмя роликами ---------- */
+.how{margin-top:32px;max-width:78ch}
+.how h2{margin-bottom:14px}
+.how-steps{margin:0 0 14px;padding-left:1.4em;display:flex;flex-direction:column;gap:10px;color:var(--text);line-height:1.6}
+.how-steps strong{font-family:var(--display);font-weight:600;font-size:1.1875rem;color:var(--silver)}
+.how-note{margin:6px 0 0;color:var(--silver);line-height:1.6}
+.concept-case{margin-top:2px;border-top:1px solid var(--line);padding-top:10px}
+.concept-case summary{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;font-size:.75rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--silver);list-style:none}
+.concept-case summary::-webkit-details-marker{display:none}
+.concept-case summary::after{content:"";width:7px;height:7px;margin-left:10px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.concept-case[open] summary::after{transform:rotate(-135deg)}
+.concept-case summary:hover,.concept-case summary:focus-visible{color:var(--text)}
+.case-tag{margin:2px 0 12px;font-size:.8125rem;line-height:1.45;color:var(--accent)}
+.concept-case .case-facts{grid-template-columns:minmax(0,1fr);gap:12px}
+.concept-case .case-facts dd{font-size:.875rem}
