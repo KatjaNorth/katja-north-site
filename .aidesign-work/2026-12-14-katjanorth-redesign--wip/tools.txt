@@ -1,0 +1,5 @@
+mcp__Higgsfield__generate_image
+mcp__Higgsfield__generate_video
+mcp__Higgsfield__generate_audio
+mcp__Higgsfield__generate_3d
+mcp__Higgsfield__balance
