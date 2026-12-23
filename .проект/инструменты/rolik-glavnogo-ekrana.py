@@ -63,7 +63,7 @@ for kind, path in src.items():
 ind = block.group(1)
 new = f'''{ind}<!-- HERO-VIDEO:START (этот блок заменяет команда из .проект/правила/ролик-главного-экрана.md) -->
 {ind}<div class="hero-video">
-{ind}  <div class="frame hero-loop" data-wide="assets/video/hero-wide.mp4" data-tall="assets/video/hero-tall.mp4" data-poster-wide="assets/video/hero-wide.webp" data-poster-tall="assets/video/hero-tall.webp">
+{ind}  <div class="frame hero-loop" data-wide="/assets/video/hero-wide.mp4" data-tall="/assets/video/hero-tall.mp4" data-poster-wide="/assets/video/hero-wide.webp" data-poster-tall="/assets/video/hero-tall.webp">
 {ind}    <video muted loop playsinline preload="metadata" aria-label="Katja North showreel" translate="no"></video>
 {ind}  </div>
 {ind}</div>

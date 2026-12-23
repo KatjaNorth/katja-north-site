@@ -1,5 +1,5 @@
-// Меню, ролики YouTube по нажатию, ролик главного экрана, форма обратной связи.
-// Тексты: английский — в index.html, датский — в assets/i18n/da.json (страница da/ собирается командой сборки).
+// Меню, ролики YouTube по нажатию, ролик главного экрана, карточки работ и фильтр, форма обратной связи.
+// Тексты: английский — на самих страницах, датский — в assets/i18n/da.json (папка da/ собирается командой сборки).
 (function () {
   'use strict';
 
@@ -178,27 +178,74 @@
     else if (portrait.addListener) portrait.addListener(pick);
   }
 
-  /* ---------- Карточки услуг: «пример» подсвечивает ролик, «спросить» готовит форму ---------- */
+  /* ---------- «Ask about this»: ведёт на страницу Contact и готовит сообщение; на самой странице Contact заполняет форму ---------- */
   var lastAsk = '';
+  function prefill(title) {
+    var msg = document.getElementById('f-message'), subj = document.getElementById('f-subject');
+    if (!msg) return false;
+    var line = UI[lang].ask + title + '.\n';
+    if (msg.value.trim() === '' || msg.value === lastAsk) { msg.value = line; lastAsk = line; }
+    if (subj) subj.value = 'Project';
+    return true;
+  }
   document.addEventListener('click', function (e) {
-    var a = e.target.closest('.card-link, .card-thumb');
+    var a = e.target.closest('[data-ask]');
     if (!a) return;
-    if (a.hasAttribute('data-ask')) {
-      var msg = document.getElementById('f-message');
-      var title = a.closest('article').querySelector('h3').textContent.trim();
-      var line = UI[lang].ask + title + '.\n';
-      if (msg.value.trim() === '' || msg.value === lastAsk) { msg.value = line; lastAsk = line; }
-      document.getElementById('f-subject').value = 'Project';
-      return;
-    }
-    var target = document.getElementById(a.getAttribute('href').slice(1));
-    if (!target) return;
-    if (target.id === 'carousel') { e.preventDefault(); openCarouselLightbox(a); return; }
-    var pb = target.querySelector('.play-btn');       // у ролика-примера есть кнопка воспроизведения: открываем его здесь же
-    if (pb) { e.preventDefault(); openLightbox(pb, a); return; }
-    target.classList.add('is-target');
-    setTimeout(function () { target.classList.remove('is-target'); }, 2600);
+    var h = a.closest('li, article'); h = h && h.querySelector('h3');
+    if (!h) return;
+    var title = h.textContent.trim();
+    if (prefill(title)) return;                                        // форма на этой же странице
+    e.preventDefault();
+    location.href = a.getAttribute('href') + '?ask=' + encodeURIComponent(title);   // без JS ссылка просто открывает Contact
   });
+  (function () {                                                       // страница Contact, открытая по «Ask about this»
+    var m = /[?&]ask=([^&#]*)/.exec(location.search);
+    if (!m) return;
+    var t = ''; try { t = decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch (err) {}
+    t = t.replace(/[\r\n]+/g, ' ').slice(0, 120).trim();
+    if (t) prefill(t);
+  })();
+
+  /* ---------- Карточки работ: кликабельна вся карточка (кадр, название, подпись) ---------- */
+  document.addEventListener('click', function (e) {
+    var fig = e.target.closest('figure.work-card');
+    if (!fig || e.target.closest('a, button')) return;
+    var go = fig.querySelector('.case-go');
+    if (go) { go.click(); return; }
+    var pb = fig.querySelector('.play-btn');
+    if (pb) pb.click();
+  });
+
+  /* ---------- Страница Cases: фильтр по категориям (адрес /cases/?cat=… сохраняется, без JS видны все работы) ---------- */
+  (function () {
+    var grid = document.getElementById('work-grid');
+    var chips = [].slice.call(document.querySelectorAll('.filters .chip'));
+    if (!grid || !chips.length) return;
+    var cards = [].slice.call(grid.querySelectorAll('.work-card'));
+    var car = document.getElementById('carousel');
+    var known = chips.map(function (c) { return c.getAttribute('data-cat'); });
+    function apply(cat) {
+      if (known.indexOf(cat) < 0) cat = 'all';
+      cards.forEach(function (c) {
+        c.hidden = !(cat === 'all' || (' ' + c.getAttribute('data-cats') + ' ').indexOf(' ' + cat + ' ') >= 0);
+      });
+      if (car) car.hidden = !(cat === 'all' || cat === 'animation');       // карусель Maria in Wonderland — в «All» и «Animation»
+      chips.forEach(function (c) {
+        if (c.getAttribute('data-cat') === cat) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current');
+      });
+      return cat;
+    }
+    var m = /[?&]cat=([\w-]+)/.exec(location.search);
+    apply(m ? m[1] : 'all');
+    chips.forEach(function (c) {
+      c.addEventListener('click', function (e) {
+        e.preventDefault();
+        var cat = apply(c.getAttribute('data-cat'));
+        if (history.replaceState) history.replaceState(null, '', cat === 'all' ? location.pathname : location.pathname + '?cat=' + cat);
+      });
+    });
+    if (location.hash === '#carousel' && car) car.hidden = false;
+  })();
 
   /* ---------- Client work: описание кейса раскрывается кнопкой «Details» (без JS описания видны сразу) ---------- */
   (function () {
@@ -309,7 +356,7 @@
     var cinfo2 = navigator.connection || {};
     var calm = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || cinfo2.saveData === true;
     if (calm || !('IntersectionObserver' in window)) return;
-    var sel = '.section .eyebrow, .section h2, .section .group-title, .section .lead, .services article, .section .video, .steps li, .process-lang, .process-note, .about-photo, .about-text > *, .socials li, .form';
+    var sel = '.section .eyebrow, .section h2, .section .group-title, .section .lead, .services article, .section .video, .steps li, .do-list li, .bg-list li, .facts-2 > div, .process-lang, .process-note, .about-photo, .about-text > *, .socials li, .form';
     var io = new IntersectionObserver(function (en) {
       en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });

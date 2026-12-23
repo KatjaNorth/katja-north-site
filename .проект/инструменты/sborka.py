@@ -1,111 +1,156 @@
 """Сборка сайта. Запуск из корня проекта:  python3 .проект/инструменты/sborka.py
 
-Делает из страниц на основном языке (index.html, privacy.html) и перевода assets/i18n/<второй язык>.json
-страницы на втором языке в папке <второй язык>/, а также sitemap.xml и robots.txt.
-Запускать после ЛЮБОЙ правки страницы основного языка или файла перевода.
-При смене адреса сайта: поменять BASE здесь и тот же адрес в <head> страниц основного языка.
-Для другого сайта или других языков меняются только НАСТРОЙКИ ниже (см. .проект/правила/новый-сайт-по-образцу.md)."""
+Что делает:
+ 1. В каждую английскую страницу (список PAGES ниже) подставляет общие шапку и подвал из .проект/страницы/
+    (между метками SHAPKA:START/END и PODVAL:START/END), отмечает пункт меню текущей страницы и переключатель EN/DA.
+ 2. Из английских страниц и перевода assets/i18n/da.json делает датские страницы (папка da/).
+ 3. Скрытые страницы (HIDDEN, например koncepter/) переводит так же, но не включает в sitemap.xml.
+ 4. Пишет sitemap.xml и robots.txt.
+Запускать после ЛЮБОЙ правки английской страницы, общей шапки/подвала или файла перевода.
+Все адреса файлов на страницах пишутся от корня сайта (/assets/…), поэтому страница может лежать на любой глубине.
+При смене адреса сайта: поменять BASE здесь и тот же адрес в <head> страниц.
+Подробности: .проект/правила/структура-сайта.md"""
 import json, pathlib, re, sys
+from urllib.parse import quote
 
 # ---------- НАСТРОЙКИ ----------
 BASE = 'https://katjanorth.com/'    # адрес сайта, со слэшем в конце
-LANG1, NAME1 = 'en', 'English'      # основной язык: код (как в <html lang="…">) и название для подписи кнопки
-LANG2, NAME2 = 'da', 'Dansk'        # второй язык: код = имя папки и файла перевода assets/i18n/<код>.json
-LOCALE2 = 'da_DK'                   # второй язык для превью в соцсетях: язык_СТРАНА
-# --------------------------------
-PAGES = {'index.html': 'meta', 'privacy.html': 'privmeta'}     # страница -> начало ключей заголовка и описания
-# Скрытые страницы (на глубину папки ниже): переводятся так же, но НЕ попадают в sitemap.xml и в robots.txt не упоминаются
+LANG1, NAME1 = 'en', 'English'
+LANG2, NAME2 = 'da', 'Dansk'
+LOCALE2 = 'da_DK'
+# Страницы: английский файл -> (адрес датской страницы внутри сайта, начало ключей заголовка и описания в da.json, пункт меню)
+PAGES = {
+    'index.html':                          ('da/',                       'meta',          'home'),
+    'cases/index.html':                    ('da/cases/',                 'pm.cases',      'cases'),
+    'cases/kitchens/index.html':           ('da/cases/kitchens/',        'pm.kitchens',   'cases'),
+    'cases/ceramic-sale/index.html':       ('da/cases/ceramic-sale/',    'pm.ceramic',    'cases'),
+    'cases/wear-your-strength/index.html': ('da/cases/wear-your-strength/', 'pm.wear',     'cases'),
+    'cases/lego/index.html':               ('da/cases/lego/',            'pm.lego',       'cases'),
+    'cases/carlsberg/index.html':          ('da/cases/carlsberg/',       'pm.carlsberg',  'cases'),
+    'about/index.html':                    ('da/om-mig/',                'pm.about',      'about'),
+    'contact/index.html':                  ('da/kontakt/',               'pm.contact',    'contact'),
+    'privacy.html':                        ('da/privacy.html',           'privmeta',      None),
+}
+ONLY_EN = ['404.html']              # страницы только на английском (шапка и подвал подставляются, датской копии нет, в sitemap нет)
+# Скрытые страницы (на глубину папки ниже): переводятся, но НЕ попадают в sitemap.xml и в robots.txt не упоминаются
 HIDDEN = {'koncepter/index.html': 'koncmeta'}
+# --------------------------------
 root = pathlib.Path('.')
-da = json.loads((root / f'assets/i18n/{LANG2}.json').read_text(encoding='utf-8'))      # da — словарь второго языка
+da = json.loads((root / f'assets/i18n/{LANG2}.json').read_text(encoding='utf-8'))
 esc = lambda t: t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+escq = lambda t: esc(t).replace('"', '&quot;')
 problems, used, total = [], set(), 0
+shapka = (root / '.проект/страницы/shapka.html').read_text(encoding='utf-8')
+podval = (root / '.проект/страницы/podval.html').read_text(encoding='utf-8')
+
+def url_of(f):                       # файл страницы -> адрес внутри сайта: 'cases/index.html' -> 'cases/'
+    return '' if f == 'index.html' else (f[:-10] if f.endswith('/index.html') else f)
+EN2DA = {'/' + url_of(f): '/' + d for f, (d, _, _) in PAGES.items()}
+EN2DA.update({'/' + url_of(f): '/' + LANG2 + '/' + url_of(f) for f in HIDDEN})
+EN2DA['/'] = '/' + LANG2 + '/'
+
+def da_href(m):
+    """Внутренние ссылки от корня (href="/cases/…") на датской странице ведут на датские страницы."""
+    val = m.group(2)
+    mm = re.match(r'(/[^?#]*)(.*)$', val, re.S)
+    path, rest = mm.group(1), mm.group(2)
+    return m.group(1) + EN2DA.get(path, path) + rest + m.group(3)
+
+def lang_block(en_url, da_url, current):
+    en_cur = ' aria-current="true"' if current == LANG1 else ''
+    da_cur = ' aria-current="true"' if current == LANG2 else ''
+    return (f'<!-- LANG:START -->\n      <a href="/{en_url}" lang="{LANG1}" hreflang="{LANG1}"{en_cur} aria-label="{NAME1}">{LANG1.upper()}</a>\n'
+            f'      <a href="/{da_url}" lang="{LANG2}" hreflang="{LANG2}"{da_cur} aria-label="{NAME2}">{LANG2.upper()}</a>\n      <!-- LANG:END -->')
+
+def inject(html, page, en_url, da_url, nav):
+    """Подставляет общие шапку и подвал в английскую страницу и отмечает текущий пункт меню."""
+    s = shapka
+    s = re.sub(r'<!-- LANG:START -->.*?<!-- LANG:END -->', lambda m: lang_block(en_url, da_url, LANG1), s, flags=re.S)
+    if nav:
+        s = re.sub(r'(<a href="[^"]*" data-nav="' + nav + r'")', r'\1 aria-current="page"', s)
+    s = re.sub(r' data-nav="\w+"', '', s)
+    new, n1 = re.subn(r'<!-- SHAPKA:START -->.*?<!-- SHAPKA:END -->', lambda m: '<!-- SHAPKA:START -->\n' + s.rstrip() + '\n<!-- SHAPKA:END -->', html, flags=re.S)
+    new, n2 = re.subn(r'<!-- PODVAL:START -->.*?<!-- PODVAL:END -->', lambda m: '<!-- PODVAL:START -->\n' + podval.rstrip() + '\n<!-- PODVAL:END -->', new, flags=re.S)
+    if n1 != 1 or n2 != 1: problems.append(f'{page}: нет меток SHAPKA или PODVAL (по одной паре на страницу)')
+    return new
 
 def swap_titles(out, page):
-    """Названия роликов: окно видео и читалки экрана (data-k), подписи картинок alt (data-i18n-alt) — на датском."""
+    """Названия роликов: окно видео и читалки экрана (data-k), подписи картинок alt (data-i18n-alt), aria-label (data-i18n-aria) — на датском."""
     def swap_t(m):
-        key = m.group(1)
+        key = m.group(1); used.add(key)
         if key not in da: problems.append(f'{page}: нет перевода для ключа «{key}»'); return m.group(0)
-        tt = esc(da[key]).replace('"', '&quot;')
+        tt = escq(da[key])
         return f'data-title="{tt}" aria-label="{da["ui.play"]}{tt}"'
     out = re.sub(r'data-title="[^"]*" aria-label="Play video: [^"]*" data-k="([\w.]+)"', swap_t, out)
-    def swap_alt(m):
-        key = m.group(2); used.add(key)
-        if key not in da: problems.append(f'{page}: нет перевода для ключа «{key}»'); return m.group(0)
-        return 'alt="' + esc(da[key]).replace('"', '&quot;') + '"' + m.group(1)
-    return re.sub(r'alt="[^"]*"(\s+data-i18n-alt="([\w.]+)")', swap_alt, out)
+    def swap_attr(name):
+        def f(m):
+            key = m.group(2); used.add(key)
+            if key not in da: problems.append(f'{page}: нет перевода для ключа «{key}»'); return m.group(0)
+            return f'{name}="' + escq(da[key]) + '"' + m.group(1)
+        return f
+    out = re.sub(r'alt="[^"]*"(\s+data-i18n-alt="([\w.]+)")', swap_attr('alt'), out)
+    out = re.sub(r'aria-label="[^"]*"(\s+data-i18n-aria="([\w.]+)")', swap_attr('aria-label'), out)
+    return out
 
-
-for page, meta in PAGES.items():
-    html = (root / page).read_text(encoding='utf-8')
-    url = '' if page == 'index.html' else page          # адрес страницы внутри сайта
+def translate_texts(html, page):
     keys = re.findall(r'data-i18n="([\w.]+)"', html)
-    used.update(keys); total += len(keys)
-
-    # 1. Тексты: содержимое каждого элемента с data-i18n="ключ"
+    used.update(keys)
     def swap(m):
-        key = m.group(3)
-        if key not in da:
-            problems.append(f'{page}: нет перевода для ключа «{key}»')
-            return m.group(0)
-        return m.group(1) + esc(da[key]) + m.group(5)
-    out = re.sub(r'(<(\w+)\b[^>]*\bdata-i18n="([\w.]+)"[^>]*>)(.*?)(</\2>)', swap, html, flags=re.S)
-
-    # 1б. Подсказки внутри полей: placeholder="…" data-i18n-ph="ключ"
-    def swap_ph(m):
-        key = m.group(2)
-        used.add(key)
-        if key not in da:
-            problems.append(f'{page}: нет перевода для ключа «{key}»')
-            return m.group(0)
-        return 'placeholder="' + esc(da[key]).replace('"', '&quot;') + '"' + m.group(1)
-    out = re.sub(r'placeholder="[^"]*"(\s+data-i18n-ph="([\w.]+)")', swap_ph, out)
-
-    out = swap_titles(out, page)
-    out = out.replace('Jekaterina_Rogaten_CV.pdf', 'Jekaterina_Rogaten_CV_DA.pdf')     # на датской странице — датское CV
-
-    # 2. Подписи для программ чтения с экрана
-    out = out.replace('aria-label="Sections"', f'aria-label="{da["ui.sections"]}"')
-    out = out.replace('aria-label="Play video: ', f'aria-label="{da["ui.play"]}')
-
-    # 3. Заголовок, описание, адреса
-    def sub(pattern, repl, text, required=True):
-        new, n = re.subn(pattern, repl, text, count=1, flags=re.S)
-        if n == 0 and required: problems.append(f'{page}: не найдено {pattern[:50]}')
-        return new
-    title, descr = da[meta + '.title'], da[meta + '.description']
-    out = sub(r'<html lang="' + LANG1 + '">', f'<html lang="{LANG2}">', out)
-    out = sub(r'<title>.*?</title>', f'<title>{esc(title)}</title>', out)
-    out = sub(r'(<meta name="description" content=")[^"]*', r'\g<1>' + descr, out)
-    out = sub(r'(<link rel="canonical" href=")[^"]*', r'\g<1>' + BASE + LANG2 + '/' + url, out)
-    og = page == 'index.html'                              # превью для соцсетей есть только у главной
-    out = sub(r'(<meta property="og:title" content=")[^"]*', r'\g<1>' + title.split(' | ')[0], out, og)
-    out = sub(r'(<meta property="og:description" content=")[^"]*', r'\g<1>' + descr, out, og)
-    out = sub(r'(<meta property="og:locale" content=")[^"]*', r'\g<1>' + LOCALE2, out, og)
-    out = sub(r'(<meta property="og:url" content=")[^"]*', r'\g<1>' + BASE + LANG2 + '/', out, og)
-
-    # 4. Переключатель языка
-    out = sub(r'<!-- LANG:START -->.*?<!-- LANG:END -->',
-              f'<!-- LANG:START -->\n      <a href="../{url}" lang="{LANG1}" hreflang="{LANG1}" aria-label="{NAME1}">{LANG1.upper()}</a>\n'
-              f'      <a href="{url or "./"}" lang="{LANG2}" hreflang="{LANG2}" aria-current="true" aria-label="{NAME2}">{LANG2.upper()}</a>\n      <!-- LANG:END -->', out)
-
-    # 5. Пути к файлам: страница лежит на уровень глубже
-    out = out.replace('"assets/', '"../assets/')
-
-    if BASE not in html: problems.append(f'{page}: адрес BASE не совпадает с адресом в <head>')
-    (root / LANG2).mkdir(exist_ok=True)
-    (root / LANG2 / page).write_text(out, encoding='utf-8')
-
-for page, meta in HIDDEN.items():
-    html = (root / page).read_text(encoding='utf-8')
-    folder = page.rsplit('/', 1)[0] + '/'                   # koncepter/
-    keys = re.findall(r'data-i18n="([\w.]+)"', html); used.update(keys); total += len(keys)
-    def swap_h(m):
         key = m.group(3)
         if key not in da:
             problems.append(f'{page}: нет перевода для ключа «{key}»'); return m.group(0)
         return m.group(1) + esc(da[key]) + m.group(5)
-    out = re.sub(r'(<(\w+)\b[^>]*\bdata-i18n="([\w.]+)"[^>]*>)(.*?)(</\2>)', swap_h, html, flags=re.S)
+    out = re.sub(r'(<(\w+)\b[^>]*\bdata-i18n="([\w.]+)"[^>]*>)(.*?)(</\2>)', swap, html, flags=re.S)
+    def swap_ph(m):
+        key = m.group(2); used.add(key)
+        if key not in da: problems.append(f'{page}: нет перевода для ключа «{key}»'); return m.group(0)
+        return 'placeholder="' + escq(da[key]) + '"' + m.group(1)
+    out = re.sub(r'placeholder="[^"]*"(\s+data-i18n-ph="([\w.]+)")', swap_ph, out)
+    return out, len(keys)
+
+def sub(pattern, repl, text, page, required=True):
+    new, n = re.subn(pattern, repl, text, count=1, flags=re.S)
+    if n == 0 and required: problems.append(f'{page}: не найдено {pattern[:50]}')
+    return new
+
+# ---------- 1–2. обычные страницы ----------
+for page, (da_url, meta, nav) in PAGES.items():
+    html = (root / page).read_text(encoding='utf-8')
+    en_url = url_of(page)
+    html = inject(html, page, en_url, da_url, nav)
+    (root / page).write_text(html, encoding='utf-8')            # английская страница с актуальными шапкой и подвалом
+    out, n = translate_texts(html, page); total += n
+    out = swap_titles(out, page)
+    out = out.replace('Jekaterina_Rogaten_CV.pdf', 'Jekaterina_Rogaten_CV_DA.pdf')     # на датской странице — датское CV
+    out = out.replace('aria-label="Play video: ', f'aria-label="{da["ui.play"]}')
+    out = re.sub(r'(href=")(/[^"]*)(")', da_href, out)                                  # внутренние ссылки -> датские
+    title, descr = da[meta + '.title'], da[meta + '.description']
+    for k in (meta + '.title', meta + '.description'): used.add(k)
+    out = sub(r'<html lang="' + LANG1 + '">', f'<html lang="{LANG2}">', out, page)
+    out = sub(r'<title>.*?</title>', f'<title>{esc(title)}</title>', out, page)
+    out = sub(r'(<meta name="description" content=")[^"]*', r'\g<1>' + escq(descr), out, page)
+    out = sub(r'(<link rel="canonical" href=")[^"]*', r'\g<1>' + BASE + da_url, out, page)
+    og = page != 'privacy.html'                              # превью для соцсетей есть у всех, кроме политики
+    out = sub(r'(<meta property="og:title" content=")[^"]*', r'\g<1>' + escq(title.split(' | ')[0]), out, page, og)
+    out = sub(r'(<meta property="og:description" content=")[^"]*', r'\g<1>' + escq(descr), out, page, og)
+    out = sub(r'(<meta property="og:locale" content=")[^"]*', r'\g<1>' + LOCALE2, out, page, og)
+    out = sub(r'(<meta property="og:url" content=")[^"]*', r'\g<1>' + BASE + da_url, out, page, og)
+    out = re.sub(r'<!-- LANG:START -->.*?<!-- LANG:END -->', lambda m: lang_block(en_url, da_url, LANG2), out, flags=re.S)
+    if BASE not in html: problems.append(f'{page}: адрес BASE не совпадает с адресом в <head>')
+    (root / da_url if da_url.endswith('.html') else root / da_url / 'index.html').parent.mkdir(parents=True, exist_ok=True)
+    (root / da_url if da_url.endswith('.html') else root / da_url / 'index.html').write_text(out, encoding='utf-8')
+
+# ---------- только английские страницы ----------
+for page in ONLY_EN:
+    html = (root / page).read_text(encoding='utf-8')
+    html = inject(html, page, '', LANG2 + '/', None)
+    (root / page).write_text(html, encoding='utf-8')
+
+# ---------- 3. скрытые страницы ----------
+for page, meta in HIDDEN.items():
+    html = (root / page).read_text(encoding='utf-8')
+    folder = page.rsplit('/', 1)[0] + '/'                   # koncepter/
+    out, n = translate_texts(html, page); total += n
     out = swap_titles(out, page)
     out = out.replace('aria-label="Play video: ', f'aria-label="{da["ui.play"]}')
     title, descr = da[meta + '.title'], da[meta + '.description']
@@ -121,10 +166,13 @@ for page, meta in HIDDEN.items():
     (root / LANG2 / page).write_text(out, encoding='utf-8')
 
 for k in da:
-    if k not in used and not k.startswith(('meta.', 'privmeta.', 'koncmeta.', 'ui.')):
+    if k not in used and not k.startswith(('meta.', 'privmeta.', 'koncmeta.', 'ui.', 'pm.')):
         problems.append(f'ключ «{k}» есть в {LANG2}.json, но не используется на страницах')
+for k in used:
+    pass
 
-locs = [BASE + ('' if p == 'index.html' else p) for p in PAGES] + [BASE + LANG2 + '/' + ('' if p == 'index.html' else p) for p in PAGES]
+# ---------- 4. sitemap и robots ----------
+locs = [BASE + url_of(f) for f in PAGES] + [BASE + d for f, (d, _, _) in PAGES.items()]
 (root / 'sitemap.xml').write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in locs) + '</urlset>\n', encoding='utf-8')
@@ -132,4 +180,4 @@ locs = [BASE + ('' if p == 'index.html' else p) for p in PAGES] + [BASE + LANG2 
 
 if problems:
     print('ЕСТЬ ЗАМЕЧАНИЯ:'); [print(' -', p) for p in problems]; sys.exit(1)
-print(f'Готово: {LANG2}/index.html, {LANG2}/privacy.html ({total} текстов), sitemap.xml, robots.txt')
+print(f'Готово: {len(PAGES)} страниц на каждом языке ({total} текстов), sitemap.xml ({len(locs)} адресов), robots.txt')

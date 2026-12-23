@@ -9,25 +9,40 @@
 <link rel="alternate" hreflang="en" href="https://katjanorth.com/privacy.html">
 <link rel="alternate" hreflang="da" href="https://katjanorth.com/da/privacy.html">
 <meta name="theme-color" content="#050B18">
-<link rel="icon" href="assets/img/logo-kn.png" type="image/png">
-<link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
+<!-- SHAPKA:START -->
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
 <header class="site-header" id="top">
   <div class="header-inner">
-    <a class="brand" href="./" aria-label="Katja North" translate="no">
-      <img src="assets/img/logo-kn.png" width="388" height="245" alt="">
+    <a class="brand" href="/" aria-label="Katja North" translate="no">
+      <img src="/assets/img/logo-kn.png" width="388" height="245" alt="">
       <span>Katja North</span>
     </a>
+    <nav class="site-nav" id="site-nav" aria-label="Sections" data-i18n-aria="ui.sections">
+      <a href="/" data-i18n="nav.home">Home</a>
+      <a href="/cases/" data-i18n="nav.cases">Cases</a>
+      <a href="/about/" data-i18n="nav.about">About</a>
+      <a href="/contact/" class="nav-cta" data-i18n="nav.contact">Contact</a>
+    </nav>
     <nav class="lang" aria-label="Language / Sprog" translate="no">
       <!-- LANG:START -->
-      <a href="privacy.html" lang="en" hreflang="en" aria-current="true" aria-label="English">EN</a>
-      <a href="da/privacy.html" lang="da" hreflang="da" aria-label="Dansk">DA</a>
+      <a href="/privacy.html" lang="en" hreflang="en" aria-current="true" aria-label="English">EN</a>
+      <a href="/da/privacy.html" lang="da" hreflang="da" aria-label="Dansk">DA</a>
       <!-- LANG:END -->
     </nav>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </header>
+<!-- SHAPKA:END -->
 
 <main id="main" class="prose-page">
   <div class="wrap prose">
@@ -80,14 +95,17 @@
     <h2 data-i18n="priv.h7">Changes to this policy</h2>
     <p data-i18n="priv.z1">If the way I handle data changes, I will update this page and the date at the top.</p>
 
-    <p class="back"><a class="btn" href="./" data-i18n="priv.back">Back to the site</a></p>
+    <p class="back"><a class="btn" href="/" data-i18n="priv.back">Back to the site</a></p>
   </div>
 </main>
 
+<!-- PODVAL:START -->
 <footer class="site-footer">
-  <div class="wrap footer-inner"><span translate="no">© 2026 Katja North</span></div>
+  <div class="wrap footer-inner"><span translate="no">© <span id="year">2026</span> Katja North</span><span class="foot-contact"><span data-i18n="foot.city">Roskilde, Denmark</span><i class="sep" aria-hidden="true">·</i><a href="mailto:hello.katjanorth@gmail.com" translate="no">hello.katjanorth@gmail.com</a><i class="sep" aria-hidden="true">·</i><a href="https://www.linkedin.com/in/jekaterina-rogaten-085a33438" target="_blank" rel="noopener" translate="no">LinkedIn</a></span><a href="/privacy.html" data-i18n="foot.privacy">Privacy policy</a></div>
 </footer>
 
-<script src="assets/js/mail.js" defer></script>
+<script src="/assets/js/main.js" defer></script>
+<!-- PODVAL:END -->
+<script src="/assets/js/mail.js" defer></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-"""Подбирает цвет свечения для роликов в разделах Work и Process. Запуск из корня проекта:
+"""Подбирает цвет свечения для роликов на всех страницах (карточки работ, страницы кейсов, концепты). Запуск из корня проекта:
 
     python3 .проект/инструменты/svechenie.py
 
@@ -29,16 +29,17 @@ def glow(path):
     return ','.join(str(round(c * 255)) for c in colorsys.hsv_to_rgb(h, s, v))
 
 n = 0
-for page in ('index.html', 'koncepter/index.html'):          # главная и скрытая страница концептов
+PAGES = [str(f) for f in sorted(root.glob('**/*.html')) if f.parts[0] not in ('da', '.git', 'материалы', '.проект') and f.name != '404.html']   # английские страницы, включая скрытые
+for page in PAGES:
     p = root / page
     if not p.exists(): continue
     html = p.read_text(encoding='utf-8'); out = []; pos = 0
-    for m in re.finditer(r'<figure((?: id="[^"]*")?) class="(video [^"]*)"((?: style="[^"]*")?)>', html):
+    for m in re.finditer(r'<figure((?: id="[^"]*")?) class="(video [^"]*)"((?: style="[^"]*")?)([^>]*)>', html):
         end = html.find('</figure>', m.end())
         cm = re.search(r'covers/([\w-]+)\.webp', html[m.end():end])
         if not cm or 'carousel-fig' in m.group(2): continue
         f = root / 'assets/img/covers' / f'{cm.group(1)}.webp'
         if not f.exists(): print('ВНИМАНИЕ: нет обложки', f); continue
-        out.append(html[pos:m.start()]); out.append(f'<figure{m.group(1)} class="{m.group(2)}" style="--glow:{glow(f)}">'); pos = m.end(); n += 1
+        out.append(html[pos:m.start()]); out.append(f'<figure{m.group(1)} class="{m.group(2)}" style="--glow:{glow(f)}"{m.group(4)}>'); pos = m.end(); n += 1
     out.append(html[pos:]); p.write_text(''.join(out), encoding='utf-8')
 print(f'Свечение записано для {n} роликов. Теперь: python3 .проект/инструменты/sborka.py')
