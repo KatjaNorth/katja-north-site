@@ -4,8 +4,8 @@
   'use strict';
 
   var UI = {
-    en: { play: 'Play video: ', caseMore: 'Details', caseLess: 'Hide details', close: 'Close video', carLabel: 'Maria in Wonderland: New Year project, slides', prev: 'Previous slide', next: 'Next slide', slide: 'Slide ', of: ' of ', carPlay: '\u25B6 Play', more: 'Read more', less: 'Show less', heroPlay: '\u25B6 Play', heroLabel: 'Play the showreel', menu: 'Menu', copied: 'Copied' },
-    da: { play: 'Afspil video: ', caseMore: 'Detaljer', caseLess: 'Skjul detaljer', close: 'Luk video', carLabel: 'Maria in Wonderland: nytårsprojekt, slides', prev: 'Forrige slide', next: 'Næste slide', slide: 'Slide ', of: ' af ', carPlay: '\u25B6 Afspil', more: 'Læs mere', less: 'Vis mindre', heroPlay: '\u25B6 Afspil', heroLabel: 'Afspil showreel', menu: 'Menu', copied: 'Kopieret' }
+    en: { play: 'Play video: ', caseMore: 'Details', caseLess: 'Hide details', close: 'Close video', carLabel: 'Maria in Wonderland: New Year project, slides', prev: 'Previous slide', next: 'Next slide', slide: 'Slide ', of: ' of ', carPlay: '\u25B6 Play', more: 'Read more', less: 'Show less', heroPlay: '\u25B6 Play', heroLabel: 'Play the showreel', menu: 'Menu', copied: 'Copied', bgPause: 'Pause background video', bgPlay: 'Play background video', imgPrev: 'Previous image', imgNext: 'Next image' },
+    da: { play: 'Afspil video: ', caseMore: 'Detaljer', caseLess: 'Skjul detaljer', close: 'Luk video', carLabel: 'Maria in Wonderland: nytårsprojekt, slides', prev: 'Forrige slide', next: 'Næste slide', slide: 'Slide ', of: ' af ', carPlay: '\u25B6 Afspil', more: 'Læs mere', less: 'Vis mindre', heroPlay: '\u25B6 Afspil', heroLabel: 'Afspil showreel', menu: 'Menu', copied: 'Kopieret', bgPause: 'Sæt baggrundsvideo på pause', bgPlay: 'Afspil baggrundsvideo', imgPrev: 'Forrige billede', imgNext: 'Næste billede' }
   };
 
   // Язык страницы берётся из <html lang="…">; если для него нет строк выше — используется первый язык в списке.
@@ -104,10 +104,18 @@
     var frame = document.createElement('div'); frame.className = 'lb-frame ' + (tall ? 'tall' : 'wide');
     var cover = btn.querySelector('img');               // пока плеер грузится, вместо чёрного — обложка ролика
     if (cover) frame.style.background = '#000 url("' + cover.getAttribute('src') + '") center/cover no-repeat';
-    var player = buildPlayer(btn.getAttribute('data-yt'), title);
+    var mp4 = btn.getAttribute('data-mp4');            // свой файл (кейс Nordhavn): обычный плеер браузера; YouTube — через iframe
+    var player;
+    if (mp4) {
+      player = document.createElement('video');
+      player.controls = true; player.autoplay = true; player.preload = 'metadata'; player.setAttribute('playsinline', '');
+      if (cover) player.poster = cover.getAttribute('src');
+      player.src = mp4;
+      player.setAttribute('aria-label', title);
+    } else { player = buildPlayer(btn.getAttribute('data-yt'), title); }
     frame.classList.add('is-loading');                 // индикатор загрузки, пока плеер не готов
     var ready = function () { frame.classList.remove('is-loading'); };
-    player.addEventListener('load', ready);
+    player.addEventListener(mp4 ? 'loadeddata' : 'load', ready);
     setTimeout(ready, 8000);                           // на случай, если событие не придёт
     frame.appendChild(player);
     showLightbox(frame, title, opener);
@@ -356,6 +364,88 @@
     if (!a) return;
     if (copyText(a.getAttribute('data-copy'))) toast(UI[lang].copied);      // письмо откроется само: ссылка mailto не отменяется
   });
+
+  /* ---------- Кнопка, которая открывает ролик на странице (data-trigger="#id") ---------- */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-trigger]');
+    if (!t) return;
+    var b = document.querySelector(t.getAttribute('data-trigger') + ' .play-btn');
+    if (b) openLightbox(b, t);
+  });
+
+  /* ---------- Галерея: картинка по нажатию открывается в окне со стрелками; без скрипта ссылка ведёт на саму картинку ---------- */
+  function openZoom(a) {
+    var g = a.getAttribute('data-zoom');
+    var list = [].slice.call(document.querySelectorAll('a.zoom[data-zoom="' + g + '"]'));
+    var n = list.indexOf(a);
+    var box = document.createElement('div'); box.className = 'lb-zoom';
+    var img = document.createElement('img'); img.className = 'lb-zoom-img'; img.alt = '';
+    var cap = document.createElement('p'); cap.className = 'lb-cap';
+    box.appendChild(img); box.appendChild(cap);
+    function show(k) {
+      n = (k + list.length) % list.length;
+      var el = list[n], im = el.querySelector('img'), txt = im ? im.getAttribute('alt') || '' : '';
+      img.src = el.getAttribute('href'); img.alt = txt; cap.textContent = txt;
+    }
+    function arrow(cls, label, glyph, d) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'lb-arrow ' + cls;
+      b.setAttribute('aria-label', label); b.textContent = glyph;
+      b.addEventListener('click', function (ev) { ev.stopPropagation(); show(n + d); });
+      box.appendChild(b);
+    }
+    if (list.length > 1) { arrow('lb-prev', UI[lang].imgPrev, '\u2039', -1); arrow('lb-next', UI[lang].imgNext, '\u203A', 1); }
+    var first = a.querySelector('img');
+    showLightbox(box, first ? first.getAttribute('alt') || '' : '', a);
+    lbCar = list.length > 1 ? { go: show, cur: function () { return n; } } : null;     // стрелки клавиатуры листают картинки
+    show(n);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a.zoom');
+    if (!a) return;
+    e.preventDefault(); openZoom(a);
+  });
+
+  /* ---------- Короткие ролики-фон (3D studio): без звука, по кругу, только пока видны; при «меньше движения» или экономии трафика — только картинка ---------- */
+  (function () {
+    var vids = document.querySelectorAll('.loop-video');
+    if (!vids.length) return;
+    var conn = navigator.connection || {};
+    var still = (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
+    if (still) return;                                   // остаётся постер, кнопки паузы не нужно
+    [].forEach.call(vids, function (v) {
+      var host = v.parentNode, userPaused = false, inView = true, loaded = false;
+      var tg = document.createElement('button'); tg.type = 'button'; tg.className = 'loop-toggle';
+      function label() { var on = !v.paused; tg.setAttribute('aria-label', on ? UI[lang].bgPause : UI[lang].bgPlay); tg.setAttribute('aria-pressed', on ? 'false' : 'true'); tg.classList.toggle('is-paused', !on); }
+      function start() {
+        if (!loaded) { v.src = v.getAttribute('data-src'); loaded = true; }
+        var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); label();
+      }
+      tg.addEventListener('click', function () { if (v.paused) { userPaused = false; start(); } else { userPaused = true; v.pause(); label(); } });
+      host.appendChild(tg); label();
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (en) {
+          inView = en[0].isIntersecting;
+          if (inView && !userPaused) start(); else if (!inView) { v.pause(); label(); }
+        }, { threshold: 0.15 }).observe(host);
+      } else { start(); }
+    });
+  })();
+
+  /* ---------- Слайдер «до / после» ---------- */
+  [].forEach.call(document.querySelectorAll('.ba'), function (ba) {
+    var r = ba.querySelector('.ba-range');
+    if (!r) return;
+    function set() { ba.style.setProperty('--pos', r.value + '%'); }
+    r.addEventListener('input', set); set();
+  });
+
+  /* ---------- 3D-тур: если браузер не умеет WebGL 2, предупредить заранее (ссылка остаётся рабочей) ---------- */
+  var warn = document.getElementById('tour-warn');
+  if (warn) {
+    var ok = false;
+    try { ok = !!document.createElement('canvas').getContext('webgl2'); } catch (err) {}
+    if (!ok) warn.hidden = false;
+  }
 
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();

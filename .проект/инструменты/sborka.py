@@ -27,6 +27,9 @@ PAGES = {
     'cases/wear-your-strength/index.html': ('da/cases/wear-your-strength/', 'pm.wear',     'cases'),
     'cases/lego/index.html':               ('da/cases/lego/',            'pm.lego',       'cases'),
     'cases/carlsberg/index.html':          ('da/cases/carlsberg/',       'pm.carlsberg',  'cases'),
+    'cases/nordhavn/index.html':           ('da/cases/nordhavn/',        'pm.nordhavn',   'cases'),
+    '3d-studio/index.html':                ('da/3d-studio/',             'pm.studio',     'studio'),
+    '3d-studio/homes/index.html':          ('da/3d-studio/bolig/',       'pm.homes',      'studio'),
     'about/index.html':                    ('da/om-mig/',                'pm.about',      'about'),
     'contact/index.html':                  ('da/kontakt/',               'pm.contact',    'contact'),
     'privacy.html':                        ('da/privacy.html',           'privmeta',      None),
@@ -48,6 +51,10 @@ def url_of(f):                       # файл страницы -> адрес �
 EN2DA = {'/' + url_of(f): '/' + d for f, (d, _, _) in PAGES.items()}
 EN2DA.update({'/' + url_of(f): '/' + LANG2 + '/' + url_of(f) for f in HIDDEN})
 EN2DA['/'] = '/' + LANG2 + '/'
+
+def og_title(title):
+    """Заголовок для превью в соцсетях: без хвоста «| Katja North» (и без начала «Katja North | »)."""
+    return title.split(' | ', 1)[1] if title.startswith('Katja North | ') else title.split(' | ')[0]
 
 def da_href(m):
     """Внутренние ссылки от корня (href="/cases/…") на датской странице ведут на датские страницы."""
@@ -135,7 +142,7 @@ for page, (da_url, meta, nav) in PAGES.items():
     out = sub(r'(<meta name="description" content=")[^"]*', r'\g<1>' + escq(descr), out, page)
     out = sub(r'(<link rel="canonical" href=")[^"]*', r'\g<1>' + BASE + da_url, out, page)
     og = page != 'privacy.html'                              # превью для соцсетей есть у всех, кроме политики
-    out = sub(r'(<meta property="og:title" content=")[^"]*', r'\g<1>' + escq(title.split(' | ')[0]), out, page, og)
+    out = sub(r'(<meta property="og:title" content=")[^"]*', r'\g<1>' + escq(og_title(title)), out, page, og)
     out = sub(r'(<meta property="og:description" content=")[^"]*', r'\g<1>' + escq(descr), out, page, og)
     out = sub(r'(<meta property="og:locale" content=")[^"]*', r'\g<1>' + LOCALE2, out, page, og)
     out = sub(r'(<meta property="og:url" content=")[^"]*', r'\g<1>' + BASE + da_url, out, page, og)
