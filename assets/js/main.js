@@ -1,17 +1,11 @@
-// Меню, ролики YouTube по нажатию, ролик главного экрана, карточки работ и фильтр, форма обратной связи.
+// Меню, ролики YouTube по нажатию, ролик главного экрана, карточки работ и фильтр, кнопка почты и плавающая «Contact me».
 // Тексты: английский — на самих страницах, датский — в assets/i18n/da.json (папка da/ собирается командой сборки).
 (function () {
   'use strict';
 
   var UI = {
-    en: { play: 'Play video: ', caseMore: 'Details', caseLess: 'Hide details', close: 'Close video', carLabel: 'Maria in Wonderland: New Year project, slides', prev: 'Previous slide', next: 'Next slide', slide: 'Slide ', of: ' of ', carPlay: '\u25B6 Play', more: 'Read more', less: 'Show less', heroPlay: '\u25B6 Play', heroLabel: 'Play the showreel', menu: 'Menu', sending: 'Sending…', ask: 'I\u2019m interested in: ',
-          ok: 'Thank you — your message has been sent.',
-          err: 'Something went wrong. Please try again or write to me on LinkedIn.',
-          req: 'Please fill in your name, a valid e-mail and a message.' },
-    da: { play: 'Afspil video: ', caseMore: 'Detaljer', caseLess: 'Skjul detaljer', close: 'Luk video', carLabel: 'Maria in Wonderland: nytårsprojekt, slides', prev: 'Forrige slide', next: 'Næste slide', slide: 'Slide ', of: ' af ', carPlay: '\u25B6 Afspil', more: 'Læs mere', less: 'Vis mindre', heroPlay: '\u25B6 Afspil', heroLabel: 'Afspil showreel', menu: 'Menu', sending: 'Sender…', ask: 'Jeg er interesseret i: ',
-          ok: 'Tak – din besked er sendt.',
-          err: 'Noget gik galt. Prøv igen, eller skriv til mig på LinkedIn.',
-          req: 'Udfyld venligst navn, en gyldig e-mail og en besked.' }
+    en: { play: 'Play video: ', caseMore: 'Details', caseLess: 'Hide details', close: 'Close video', carLabel: 'Maria in Wonderland: New Year project, slides', prev: 'Previous slide', next: 'Next slide', slide: 'Slide ', of: ' of ', carPlay: '\u25B6 Play', more: 'Read more', less: 'Show less', heroPlay: '\u25B6 Play', heroLabel: 'Play the showreel', menu: 'Menu', copied: 'Copied' },
+    da: { play: 'Afspil video: ', caseMore: 'Detaljer', caseLess: 'Skjul detaljer', close: 'Luk video', carLabel: 'Maria in Wonderland: nytårsprojekt, slides', prev: 'Forrige slide', next: 'Næste slide', slide: 'Slide ', of: ' af ', carPlay: '\u25B6 Afspil', more: 'Læs mere', less: 'Vis mindre', heroPlay: '\u25B6 Afspil', heroLabel: 'Afspil showreel', menu: 'Menu', copied: 'Kopieret' }
   };
 
   // Язык страницы берётся из <html lang="…">; если для него нет строк выше — используется первый язык в списке.
@@ -178,34 +172,6 @@
     else if (portrait.addListener) portrait.addListener(pick);
   }
 
-  /* ---------- «Ask about this»: ведёт на страницу Contact и готовит сообщение; на самой странице Contact заполняет форму ---------- */
-  var lastAsk = '';
-  function prefill(title) {
-    var msg = document.getElementById('f-message'), subj = document.getElementById('f-subject');
-    if (!msg) return false;
-    var line = UI[lang].ask + title + '.\n';
-    if (msg.value.trim() === '' || msg.value === lastAsk) { msg.value = line; lastAsk = line; }
-    if (subj) subj.value = 'Project';
-    return true;
-  }
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest('[data-ask]');
-    if (!a) return;
-    var h = a.closest('li, article'); h = h && h.querySelector('h3');
-    if (!h) return;
-    var title = h.textContent.trim();
-    if (prefill(title)) return;                                        // форма на этой же странице
-    e.preventDefault();
-    location.href = a.getAttribute('href') + '?ask=' + encodeURIComponent(title);   // без JS ссылка просто открывает Contact
-  });
-  (function () {                                                       // страница Contact, открытая по «Ask about this»
-    var m = /[?&]ask=([^&#]*)/.exec(location.search);
-    if (!m) return;
-    var t = ''; try { t = decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch (err) {}
-    t = t.replace(/[\r\n]+/g, ' ').slice(0, 120).trim();
-    if (t) prefill(t);
-  })();
-
   /* ---------- Карточки работ: кликабельна вся карточка (кадр, название, подпись) ---------- */
   document.addEventListener('click', function (e) {
     var fig = e.target.closest('figure.work-card');
@@ -371,36 +337,50 @@
     });
   })();
 
-  /* ---------- Форма ---------- */
-  var form = document.getElementById('contact-form');
-  var status = document.getElementById('form-status');
-  var send = document.getElementById('f-send');
-  function say(kind, text) { if (!status) return; status.className = 'form-status ' + kind; status.textContent = text; }
-  if (form) form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var bad = false;
-    ['f-name', 'f-email', 'f-message'].forEach(function (id) {
-      var el = document.getElementById(id);
-      var ok = el.value.trim() !== '' && el.checkValidity();
-      el.classList.toggle('invalid', !ok);
-      if (!ok) bad = true;
-    });
-    if (bad) { say('err', UI[lang].req); return; }
-    send.disabled = true;
-    say('', UI[lang].sending);
-    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
-      .then(function (r) {
-        if (!r.ok) throw new Error(r.status);
-        form.reset();
-        say('ok', UI[lang].ok);
-      })
-      .catch(function (err) {
-        // Сеть или блокировщик не дали отправить в фоне — отправляем обычным способом (откроется страница Formspree).
-        if (err instanceof TypeError) { try { HTMLFormElement.prototype.submit.call(form); return; } catch (e) {} }
-        say('err', UI[lang].err);
-      })
-      .then(function () { send.disabled = false; });
+  /* ---------- Почта: нажатие открывает письмо (mailto) и копирует адрес; плавающая кнопка «Contact me» (только телефон) ---------- */
+  var toastEl, toastT;
+  function toast(text) {
+    if (!toastEl) { toastEl = document.createElement('div'); toastEl.className = 'copy-toast'; toastEl.setAttribute('role', 'status'); toastEl.setAttribute('aria-live', 'polite'); document.body.appendChild(toastEl); }
+    toastEl.textContent = text; toastEl.classList.add('on');
+    clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove('on'); }, 1800);
+  }
+  function copyText(s) {
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(s).catch(function () {}); return true; } } catch (e) {}
+    try {
+      var ta = document.createElement('textarea'); ta.value = s; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px;top:0';
+      document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); document.body.removeChild(ta); return ok;
+    } catch (e) { return false; }
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-copy]');
+    if (!a) return;
+    if (copyText(a.getAttribute('data-copy'))) toast(UI[lang].copied);      // письмо откроется само: ссылка mailto не отменяется
   });
+
+  (function () {
+    var fb = document.getElementById('float-contact');
+    if (!fb || document.body.hasAttribute('data-nofloat') || !('IntersectionObserver' in window)) return;
+    var home = document.querySelector('.hero');
+    var pastFirst = false, blockers = 0, lastOpen = false;
+    function render() {
+      var open = !!document.querySelector('.lightbox') || (nav && nav.classList.contains('is-open'));
+      fb.hidden = !(pastFirst && blockers === 0 && !open);
+    }
+    if (home) {                                                  // главная: после экрана с шоурилом
+      new IntersectionObserver(function (en) { pastFirst = !en[0].isIntersecting && en[0].boundingClientRect.top < 0; render(); }, { threshold: 0 }).observe(home);
+    } else {                                                     // остальные страницы: после первого экрана
+      var onScroll = function () { var s = window.pageYOffset > window.innerHeight * 0.9; if (s !== pastFirst) { pastFirst = s; render(); } };
+      window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    }
+    var seen = new IntersectionObserver(function (en) {          // у подвала и рядом с другими кнопками — прячется, чтобы ничего не закрывать
+      en.forEach(function (x) { if (x.isIntersecting) { if (!x.target._in) { x.target._in = true; blockers++; } } else if (x.target._in) { x.target._in = false; blockers--; } });
+      render();
+    });
+    [].forEach.call(document.querySelectorAll('.site-footer, .btn:not(.float-contact)'), function (el) { seen.observe(el); });
+    new MutationObserver(render).observe(document.body, { childList: true });          // окно с видео открылось/закрылось
+    if (nav) new MutationObserver(render).observe(nav, { attributes: true, attributeFilter: ['class'] });
+    render();
+  })();
 
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();

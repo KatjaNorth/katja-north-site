@@ -77,10 +77,8 @@ h1,h2{font-family:var(--display);font-weight:500;line-height:1.08;text-wrap:bala
 h1{font-size:clamp(1.9rem,4.2vw,3rem)}
 h2{font-size:clamp(1.9rem,4.4vw,3rem);margin-top:10px}
 h3{font-family:var(--display);font-weight:600;font-size:1.5rem;line-height:1.2;color:var(--silver)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border:1px solid var(--accent);background:none;color:var(--text);text-decoration:none;font-size:.8125rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-.btn:hover{border-color:var(--text)}
-.btn-primary{background:var(--accent);color:var(--on-accent);font-weight:700}
-.btn-primary:hover{background:var(--silver);border-color:var(--silver)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border:1px solid var(--accent);background:none;color:var(--text);text-decoration:none;font-size:.8125rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.btn:hover,.btn:focus-visible{border-color:var(--text);transform:translateY(-1px)}
 .section{padding-block:clamp(56px,9vw,112px);border-top:1px solid var(--line)}
 .section:nth-of-type(odd){background:none}   /* фон секций прозрачный, чтобы снизу экрана было видно голубое свечение (см. «Подсветка» в конце файла) */
 
@@ -170,20 +168,6 @@ h3{font-family:var(--display);font-weight:600;font-size:1.5rem;line-height:1.2;c
 .socials a{display:flex;align-items:center;gap:14px;min-height:52px;padding:0 20px;border:1px solid var(--accent);text-decoration:none;color:var(--text);font-size:.8125rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;transition:background .2s,border-color .2s}
 .socials svg{flex:none;color:var(--silver)}
 .socials a:hover{background:var(--surface);border-color:var(--text)}
-.form{display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1px solid var(--line);padding:clamp(18px,4vw,28px)}
-.field{display:flex;flex-direction:column;gap:6px}
-.field label{font-size:.75rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--silver)}
-.field input,.field select,.field textarea{width:100%;min-height:52px;padding:12px 16px;background:var(--bg);border:1px solid var(--accent);border-radius:6px;color:var(--text);font-size:1rem}
-.field textarea{min-height:96px;resize:vertical;line-height:1.5}
-.field select{appearance:none;-webkit-appearance:none;padding-right:44px;background-image:linear-gradient(45deg,transparent 50%,var(--silver) 50%),linear-gradient(135deg,var(--silver) 50%,transparent 50%);background-position:calc(100% - 23px) 50%,calc(100% - 17px) 50%;background-size:6px 6px;background-repeat:no-repeat}
-.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--text);outline-offset:1px}
-.field .invalid{border-color:var(--err)}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.form-send{width:100%;min-height:56px;border-radius:6px}
-.form-send[disabled]{opacity:.6;cursor:default}
-.form-status{min-height:1.5em;font-size:.9375rem}
-.form-status.ok{color:var(--ok)}
-.form-status.err{color:var(--err)}
 @media (max-width:860px){
   .contact{grid-template-columns:minmax(0,1fr)}
   .socials{flex-direction:row;flex-wrap:wrap}
@@ -191,9 +175,8 @@ h3{font-family:var(--display);font-weight:600;font-size:1.5rem;line-height:1.2;c
 }
 @media (max-width:420px){.socials a{padding:0 14px;gap:10px;letter-spacing:.12em}}
 
-.form-note{font-size:.8125rem;line-height:1.5;color:var(--accent)}
-.form-note a,.footer-inner a,.prose a:not(.btn){color:var(--silver);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
-.form-note a:hover,.footer-inner a:hover,.prose a:not(.btn):hover{color:var(--text)}
+.footer-inner a,.prose a:not(.btn){color:var(--silver);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+.footer-inner a:hover,.prose a:not(.btn):hover{color:var(--text)}
 .footer-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px}
 .footer-inner a{display:inline-flex;align-items:center;min-height:44px}
 
@@ -309,14 +292,6 @@ html.lb-open{overflow:hidden}
 .lb-carousel .car-dots{margin-top:8px}
 @media (orientation:landscape) and (max-height:560px){.lb-carousel{width:min(100%,440px,calc((100vh - 90px)*.8));width:min(100%,440px,calc((100svh - 90px)*.8))}}
 
-/* ---------- Форма: подсказки внутри полей, подписи скрыты (остаются для программ чтения с экрана) ---------- */
-.field-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media (max-width:560px){.field-row{grid-template-columns:minmax(0,1fr)}}
-.form h3{margin-bottom:2px}
-.field input::placeholder,.field textarea::placeholder{color:var(--accent);opacity:1}
-.form-send{min-height:52px}
-.form-status{min-height:0}
-.form-status:empty{display:none}
 
 /* ---------- Движение: появление блоков при прокрутке и лёгкое увеличение ролика под курсором ---------- */
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease var(--d,0ms),transform .7s ease var(--d,0ms)}
@@ -403,16 +378,11 @@ body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:34vh;heigh
 .about-side{display:flex;flex-direction:column;gap:16px;min-width:0}
 .about-side .btn{width:100%}
 @media (max-width:900px){.about-side{max-width:240px}}
-.contact-side .cv-btn{align-self:stretch;min-height:52px}
-.about-side .cv-btn{min-height:52px}
-/* кнопка CV: тот же градиент, что у верхней строки (голубое свечение снизу + светлая линия) */
-.cv-btn{position:relative;color:var(--text);border-color:rgba(150,195,250,.28);border-bottom-color:rgba(150,195,250,.85);
+/* градиентная кнопка (CV, «Contact me»): тот же градиент, что у верхней строки (голубое свечение снизу + светлая линия) */
+.btn-grad{position:relative;color:var(--text);border-color:rgba(150,195,250,.28);border-bottom-color:rgba(150,195,250,.85);
   background:linear-gradient(0deg,rgba(var(--glow-blue),.52) 0%,rgba(var(--glow-blue),.22) 50%,rgba(var(--glow-blue),0) 100%),rgba(5,11,24,.88)}
-.cv-btn:hover,.cv-btn:focus-visible{color:var(--text);border-color:rgba(150,195,250,.5);border-bottom-color:#b9d6fb;
+.btn-grad:hover,.btn-grad:focus-visible{color:var(--text);border-color:rgba(150,195,250,.5);border-bottom-color:#b9d6fb;
   background:linear-gradient(0deg,rgba(var(--glow-blue),.72) 0%,rgba(var(--glow-blue),.34) 55%,rgba(var(--glow-blue),.04) 100%),rgba(5,11,24,.88)}
-/* форма «Write to me»: тот же градиент, что у верхней строки (голубое свечение снизу + светлая линия) */
-.form{border-color:rgba(150,195,250,.22);border-bottom-color:rgba(150,195,250,.8);
-  background:linear-gradient(0deg,rgba(var(--glow-blue),.42) 0%,rgba(var(--glow-blue),.16) 45%,rgba(var(--glow-blue),0) 100%),rgba(8,17,36,.92)}
 
 /* ---------- Концепты: блок «How I work» и кейсы под четырьмя роликами ---------- */
 .how{margin-top:32px;max-width:78ch}
@@ -514,3 +484,30 @@ body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:34vh;heigh
 .behind{margin-top:56px;max-width:980px}
 .case-end{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
 .case-end .card-link .nc-name::before{content:"\00B7";margin:0 .6em 0 .6em}
+
+
+/* ---------- Правки после проверки на телефоне (2026-12-23) ---------- */
+/* Карточка работы: «View case» — настоящая ссылка, растянутая на всю карточку (работает без JS и на любом телефоне) */
+.work-card .work-view{position:static;display:inline-block;text-decoration:none}
+.work-card .work-view::before{content:"";position:absolute;inset:0;z-index:1}
+.work-card:has(.work-view) .case-go{z-index:0}
+.work-card .play-btn{z-index:0}
+.work-card{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media (hover:none){.case-go:hover img,.play-btn:hover img{transform:none;opacity:1}}   /* на телефоне «залипшее» наведение не мешает первому нажатию */
+
+/* Кнопка с почтой: та же рамка, что у остальных; адрес длинный — не выходит за экран */
+.btn-mail{text-transform:none;letter-spacing:.04em;font-size:.9375rem;overflow-wrap:anywhere;text-align:center}
+.contact-side .btn,.about-side .btn{align-self:stretch}
+
+/* Подсказка «Copied / Kopieret» */
+.copy-toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;transform:translate(-50%,10px);padding:10px 18px;background:rgba(5,11,24,.94);border:1px solid rgba(150,195,250,.5);border-bottom-color:rgba(150,195,250,.9);color:var(--text);font-size:.8125rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.copy-toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* Плавающая кнопка «Contact me» — только телефон и узкий планшет */
+.float-contact{display:none}
+@media (max-width:1023px){
+  .float-contact:not([hidden]){display:inline-flex;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;min-height:48px;box-shadow:0 8px 24px rgba(0,0,0,.45);animation:float-in .25s ease}
+  .float-contact[hidden]{display:none}
+}
+@keyframes float-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.float-contact{animation:none}.copy-toast{transition:none}}

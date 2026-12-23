@@ -24,7 +24,7 @@
 <link rel="preload" href="/assets/fonts/cormorant-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css">
 </head>
-<body>
+<body data-nofloat>
 <!-- SHAPKA:START -->
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
@@ -58,10 +58,10 @@
     <p class="eyebrow">404</p>
     <h1>Page not found</h1>
     <p class="lead">This page does not exist or has moved. Try the home page or the cases.</p>
-    <p class="back"><a class="btn btn-primary" href="/">Home</a> <a class="btn" href="/cases/">Cases</a></p>
+    <p class="back"><a class="btn" href="/">Home</a> <a class="btn" href="/cases/">Cases</a></p>
     <h1>Siden findes ikke</h1>
     <p class="lead">Siden findes ikke eller er flyttet. Prøv forsiden eller cases.</p>
-    <p class="back"><a class="btn btn-primary" href="/da/">Forside</a> <a class="btn" href="/da/cases/">Cases</a></p>
+    <p class="back"><a class="btn" href="/da/">Forside</a> <a class="btn" href="/da/cases/">Cases</a></p>
   </div>
 </main>
 
@@ -69,6 +69,8 @@
 <footer class="site-footer">
   <div class="wrap footer-inner"><span translate="no">© <span id="year">2026</span> Katja North</span><span class="foot-contact"><span data-i18n="foot.city">Roskilde, Denmark</span><i class="sep" aria-hidden="true">·</i><a href="mailto:hello.katjanorth@gmail.com" translate="no">hello.katjanorth@gmail.com</a><i class="sep" aria-hidden="true">·</i><a href="https://www.linkedin.com/in/jekaterina-rogaten-085a33438" target="_blank" rel="noopener" translate="no">LinkedIn</a></span><a href="/privacy.html" data-i18n="foot.privacy">Privacy policy</a></div>
 </footer>
+
+<a class="btn btn-grad float-contact" id="float-contact" href="mailto:hello.katjanorth@gmail.com" data-copy="hello.katjanorth@gmail.com" data-i18n="about.contact" hidden>Contact me</a>
 
 <script src="/assets/js/main.js" defer></script>
 <!-- PODVAL:END -->
