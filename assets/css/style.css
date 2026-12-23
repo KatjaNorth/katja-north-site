@@ -448,15 +448,6 @@ body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:34vh;heigh
 /* Страница About */
 .about-role{margin-top:6px}
 .about-text h1{margin-bottom:0}
-.bg-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
-.bg-list li{display:flex;flex-direction:column;gap:4px;padding:18px 20px;border:1px solid var(--line);background:rgba(19,34,61,.55)}
-.bg-list strong{font-family:var(--display);font-weight:600;font-size:1.3rem;line-height:1.25;color:var(--silver)}
-.bg-list span{font-size:.9375rem;color:var(--accent)}
-@media (max-width:760px){.bg-list{grid-template-columns:minmax(0,1fr)}}
-.process.no-video{display:flex;flex-direction:column;gap:20px;max-width:760px}
-.facts-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 56px;max-width:900px}
-.facts-2 h3{margin-bottom:8px}
-@media (max-width:760px){.facts-2{grid-template-columns:minmax(0,1fr)}}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
 @media (max-width:560px){.cta-row .btn{flex:1 1 100%}}
 
@@ -503,11 +494,20 @@ body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:34vh;heigh
 .copy-toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;transform:translate(-50%,10px);padding:10px 18px;background:rgba(5,11,24,.94);border:1px solid rgba(150,195,250,.5);border-bottom-color:rgba(150,195,250,.9);color:var(--text);font-size:.8125rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 .copy-toast.on{opacity:1;transform:translate(-50%,0)}
 
-/* Плавающая кнопка «Contact me» — только телефон и узкий планшет */
-.float-contact{display:none}
+@media (prefers-reduced-motion:reduce){.copy-toast{transition:none}}
+
+/* ---------- Нижняя полоса на телефоне: «Write to me» + «Download CV» (с 2026-12-23) ---------- */
+:root{--bar-h:calc(56px + env(safe-area-inset-bottom,0px))}
+.bottom-bar{display:none}
 @media (max-width:1023px){
-  .float-contact:not([hidden]){display:inline-flex;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;min-height:48px;box-shadow:0 8px 24px rgba(0,0,0,.45);animation:float-in .25s ease}
-  .float-contact[hidden]{display:none}
+  .bottom-bar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:45;height:var(--bar-h);padding-bottom:env(safe-area-inset-bottom,0px);
+    background:linear-gradient(0deg,rgba(var(--glow-blue),.52) 0%,rgba(var(--glow-blue),.22) 50%,rgba(var(--glow-blue),0) 100%),rgba(5,11,24,.94);border-top:1px solid rgba(150,195,250,.5)}
+  .bottom-bar a{display:flex;align-items:center;justify-content:center;min-height:56px;color:var(--text);text-decoration:none;font-size:.8125rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;-webkit-tap-highlight-color:transparent}
+  .bottom-bar a + a{border-left:1px solid rgba(150,195,250,.35)}
+  .bottom-bar a:active,.bottom-bar a:focus-visible{background:rgba(var(--glow-blue),.3)}
+  body:not([data-nobar]){padding-bottom:var(--bar-h)}
+  body[data-nobar] .bottom-bar{display:none}
+  body:not([data-nobar]) .hero-text{padding-bottom:calc(var(--bar-h) + 28px)}
+  .copy-toast{bottom:calc(var(--bar-h) + 16px)}
 }
-@keyframes float-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.float-contact{animation:none}.copy-toast{transition:none}}
+.how-link{margin:18px 0 0}

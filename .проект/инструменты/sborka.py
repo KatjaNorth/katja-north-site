@@ -54,7 +54,9 @@ def da_href(m):
     val = m.group(2)
     mm = re.match(r'(/[^?#]*)(.*)$', val, re.S)
     path, rest = mm.group(1), mm.group(2)
-    return m.group(1) + EN2DA.get(path, path) + rest + m.group(3)
+    new_path = EN2DA.get(path, path)
+    if new_path == '/da/om-mig/' and rest == '#process': rest = '#proces'      # на датской странице якорь называется #proces
+    return m.group(1) + new_path + rest + m.group(3)
 
 def lang_block(en_url, da_url, current):
     en_cur = ' aria-current="true"' if current == LANG1 else ''
@@ -123,7 +125,9 @@ for page, (da_url, meta, nav) in PAGES.items():
     out = swap_titles(out, page)
     out = out.replace('Jekaterina_Rogaten_CV.pdf', 'Jekaterina_Rogaten_CV_DA.pdf')     # на датской странице — датское CV
     out = out.replace('aria-label="Play video: ', f'aria-label="{da["ui.play"]}')
-    out = re.sub(r'(href=")(/[^"]*)(")', da_href, out)                                  # внутренние ссылки -> датские
+    out = re.sub(r'(href=")(/[^"]*)(")', da_href, out)
+    if page == 'about/index.html':          # датский якорь #proces; старый #process тоже работает
+        out = out.replace('<section class="section" id="process">', '<span id="process"></span>\n  <section class="section" id="proces">')                                  # внутренние ссылки -> датские
     title, descr = da[meta + '.title'], da[meta + '.description']
     for k in (meta + '.title', meta + '.description'): used.add(k)
     out = sub(r'<html lang="' + LANG1 + '">', f'<html lang="{LANG2}">', out, page)

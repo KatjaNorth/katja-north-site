@@ -235,16 +235,6 @@
  "carls.tools": "Claude, Seedance 2.5",
  "carls.result": "En filmisk historisk kortfilm på engelsk i 16:9.",
  "about.role": "AI-⁠videoskaber i Roskilde",
- "bg.title": "Baggrund",
- "bg.1t": "Tøjkonstruktør",
- "bg.1d": "Blik for produkt og detaljer",
- "bg.2t": "AML og sanktioner i Nordea",
- "bg.2d": "Præcision",
- "bg.3t": "Egen virksomhed Katja North",
- "bg.3d": "Siden 2026",
- "about.tools": "Claude, ChatGPT, Midjourney, Seedance, Kling, Higgsfield, Suno, ElevenLabs, HeyGen, CapCut, InShot",
- "about.langs": "Sprog",
- "about.langs.list": "Dansk · engelsk · russisk",
  "about.contact": "Kontakt mig",
  "pm.cases.title": "Cases — Katja North | AI-videoskaber i Danmark",
  "pm.cases.description": "Udvalgte AI-videocases af Katja North: reklamefilm, historiske film, musikvideoer, animation, 3D og motion graphics.",
@@ -261,5 +251,7 @@
  "pm.about.title": "Om mig — Jekaterina Rogaten | Katja North",
  "pm.about.description": "Jekaterina Rogaten, AI-videoskaber i Roskilde: baggrund, sådan arbejder jeg, værktøjer og sprog.",
  "pm.contact.title": "Kontakt — Katja North | AI-videoskaber i Danmark",
- "pm.contact.description": "Kontakt Jekaterina Rogaten (Katja North): åben for fastansættelse og freelanceopgaver. Skriv til hello.katjanorth@gmail.com eller brug formularen."
+ "pm.contact.description": "Kontakt Jekaterina Rogaten (Katja North): åben for fastansættelse og freelanceopgaver. Skriv til hello.katjanorth@gmail.com eller brug formularen.",
+ "bar.write": "Skriv til mig",
+ "svc.how": "Se, hvordan jeg arbejder"
 }

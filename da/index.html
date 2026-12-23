@@ -31,7 +31,7 @@
 <script>
 /* Старые ссылки с якорями (#work, #process и т. д.) ведут на новые страницы: якорь не доходит до сервера, поэтому переход делает этот скрипт */
 (function(){var h=location.hash;if(!h||h.length<2)return;var da=document.documentElement.lang==='da',p=da?'/da/':'/',A=p+(da?'om-mig/':'about/'),C=p+(da?'kontakt/':'contact/'),K=p+'cases/';
-var m={'#work':K,'#process':A+'#process','#about':A,'#contact':C,'#contact-form':C+'#contact-form','#carousel':K+'#carousel','#ex-commercials':K+'?cat=commercials','#ex-social':K+'?cat=commercials','#ex-music':K+'?cat=music','#ex-cartoons':K+'?cat=animation','#ex-animation':K+'?cat=animation','#ex-historical':K+'?cat=history','#ex-motion':K+'?cat=3d'};
+var m={'#work':K,'#process':A+(da?'#proces':'#process'),'#about':A,'#contact':C,'#contact-form':C+'#contact-form','#carousel':K+'#carousel','#ex-commercials':K+'?cat=commercials','#ex-social':K+'?cat=commercials','#ex-music':K+'?cat=music','#ex-cartoons':K+'?cat=animation','#ex-animation':K+'?cat=animation','#ex-historical':K+'?cat=history','#ex-motion':K+'?cat=3d'};
 if(m[h])location.replace(m[h]);})();
 </script>
 </head>
@@ -117,6 +117,7 @@ if(m[h])location.replace(m[h]);})();
       <p class="eyebrow" data-i18n="services.eyebrow">Ydelser</p>
       <h2 data-i18n="services.title">Hvad jeg laver</h2>
       <p class="lead" data-i18n="services.lead">Videoproduktion fra start til slut – fra idé og manuskript til færdig film med musik og speak. Uden filmhold, skuespillere eller locations – kun din idé.</p>
+      <p class="how-link"><a class="card-link" href="/da/om-mig/#proces" data-i18n="svc.how">Se, hvordan jeg arbejder</a></p>
       <ul class="do-list">
         <li>
           <h3 data-i18n="s1.t">Reklamefilm</h3>
@@ -214,7 +215,11 @@ if(m[h])location.replace(m[h]);})();
   <div class="wrap footer-inner"><span translate="no">© <span id="year">2026</span> Katja North</span><span class="foot-contact"><span data-i18n="foot.city">Roskilde, Danmark</span><i class="sep" aria-hidden="true">·</i><a href="mailto:hello.katjanorth@gmail.com" translate="no">hello.katjanorth@gmail.com</a><i class="sep" aria-hidden="true">·</i><a href="https://www.linkedin.com/in/jekaterina-rogaten-085a33438" target="_blank" rel="noopener" translate="no">LinkedIn</a></span><a href="/da/privacy.html" data-i18n="foot.privacy">Privatlivspolitik</a></div>
 </footer>
 
-<a class="btn btn-grad float-contact" id="float-contact" href="mailto:hello.katjanorth@gmail.com" data-copy="hello.katjanorth@gmail.com" data-i18n="about.contact" hidden>Kontakt mig</a>
+
+<div class="bottom-bar" id="bottom-bar">
+  <a href="mailto:hello.katjanorth@gmail.com" data-copy="hello.katjanorth@gmail.com" data-i18n="bar.write">Skriv til mig</a>
+  <a href="/assets/cv/Jekaterina_Rogaten_CV_DA.pdf" download data-i18n="cv.btn">Hent CV</a>
+</div>
 
 <script src="/assets/js/main.js" defer></script>
 <!-- PODVAL:END -->

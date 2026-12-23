@@ -1,4 +1,4 @@
-// Меню, ролики YouTube по нажатию, ролик главного экрана, карточки работ и фильтр, кнопка почты и плавающая «Contact me».
+// Меню, ролики YouTube по нажатию, ролик главного экрана, карточки работ и фильтр, кнопка почты и нижняя полоса на телефоне.
 // Тексты: английский — на самих страницах, датский — в assets/i18n/da.json (папка da/ собирается командой сборки).
 (function () {
   'use strict';
@@ -337,7 +337,7 @@
     });
   })();
 
-  /* ---------- Почта: нажатие открывает письмо (mailto) и копирует адрес; плавающая кнопка «Contact me» (только телефон) ---------- */
+  /* ---------- Почта: нажатие открывает письмо (mailto) и копирует адрес; нижняя полоса на телефоне (Write to me / CV) ---------- */
   var toastEl, toastT;
   function toast(text) {
     if (!toastEl) { toastEl = document.createElement('div'); toastEl.className = 'copy-toast'; toastEl.setAttribute('role', 'status'); toastEl.setAttribute('aria-live', 'polite'); document.body.appendChild(toastEl); }
@@ -356,31 +356,6 @@
     if (!a) return;
     if (copyText(a.getAttribute('data-copy'))) toast(UI[lang].copied);      // письмо откроется само: ссылка mailto не отменяется
   });
-
-  (function () {
-    var fb = document.getElementById('float-contact');
-    if (!fb || document.body.hasAttribute('data-nofloat') || !('IntersectionObserver' in window)) return;
-    var home = document.querySelector('.hero');
-    var pastFirst = false, blockers = 0, lastOpen = false;
-    function render() {
-      var open = !!document.querySelector('.lightbox') || (nav && nav.classList.contains('is-open'));
-      fb.hidden = !(pastFirst && blockers === 0 && !open);
-    }
-    if (home) {                                                  // главная: после экрана с шоурилом
-      new IntersectionObserver(function (en) { pastFirst = !en[0].isIntersecting && en[0].boundingClientRect.top < 0; render(); }, { threshold: 0 }).observe(home);
-    } else {                                                     // остальные страницы: после первого экрана
-      var onScroll = function () { var s = window.pageYOffset > window.innerHeight * 0.9; if (s !== pastFirst) { pastFirst = s; render(); } };
-      window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-    }
-    var seen = new IntersectionObserver(function (en) {          // у подвала и рядом с другими кнопками — прячется, чтобы ничего не закрывать
-      en.forEach(function (x) { if (x.isIntersecting) { if (!x.target._in) { x.target._in = true; blockers++; } } else if (x.target._in) { x.target._in = false; blockers--; } });
-      render();
-    });
-    [].forEach.call(document.querySelectorAll('.site-footer, .btn:not(.float-contact)'), function (el) { seen.observe(el); });
-    new MutationObserver(render).observe(document.body, { childList: true });          // окно с видео открылось/закрылось
-    if (nav) new MutationObserver(render).observe(nav, { attributes: true, attributeFilter: ['class'] });
-    render();
-  })();
 
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
