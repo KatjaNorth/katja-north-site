@@ -669,7 +669,7 @@ a.zoom{cursor:zoom-in}
 .get-grid{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 .get-card{display:flex;flex-direction:column;height:100%;background:var(--surface);border:1px solid var(--line);color:var(--text);text-decoration:none;transition:border-color .2s,background .2s}
 .get-card:hover,.get-card:focus-visible{border-color:var(--accent);background:rgba(var(--glow-blue),.22)}
-.get-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.get-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .get-body{display:flex;flex-direction:column;flex:1;gap:8px;padding:14px 16px}
 .get-body strong{font-weight:500;font-size:.9375rem;line-height:1.4}
 @media (max-width:900px){.get-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.get-main{grid-column:1/-1}.get-main img{aspect-ratio:16/9}}
