@@ -738,3 +738,9 @@ a.zoom{cursor:zoom-in}
 .dress-text{display:flex;flex-direction:column;align-items:flex-start;gap:14px;max-width:62ch}
 .dress-text h2{margin-top:0}
 @media (max-width:700px){.dress-case .case-layout.is-tall,.dress-block{grid-template-columns:minmax(0,1fr)}.dress-case .case-layout.is-tall .case-video,.dress-cover{width:100%;max-width:none}.dress-text .btn{align-self:stretch}}
+
+/* 3D studio: видео о процессе над шагами */
+.proc-video{margin:28px 0 0}
+.proc-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;border:1px solid var(--line);box-shadow:0 0 34px -8px rgba(100,150,210,.55)}
+.proc-video figcaption{margin-top:14px;font-size:.875rem;line-height:1.5;color:var(--accent)}
+@media (orientation:landscape) and (max-height:560px){.proc-video{max-width:calc((100svh - 190px)*16/9)}}
