@@ -116,7 +116,7 @@
 
 - 2026-12-24 (ветка `claude/brave-noether-4kksi0`, опубликовано по «да» Кати): кейс «200 Years of Women's Dress» (`/cases/200-years-of-dress/`, карточка в Cases, блок в 3D studio). Обложка от Кати вставлена (2026-12-24).
 
-- 2026-12-24 (ветка `claude/brave-noether-4kksi0`, НЕ опубликовано, ждёт «да» Кати): новые CV EN и DA в `assets/cv/`; в кейсе Nordhavn (DA) «Vil I vise jeres næste bolig sådan?».
+- 2026-12-24 (ветка `claude/brave-noether-4kksi0`, опубликовано по «да» Кати): новые CV EN и DA в `assets/cv/`; в кейсе Nordhavn (DA) «Vil I vise jeres næste bolig sådan?».
 
 ## Открыто
 - Политику конфиденциальности показать юристу, когда пойдут заказы (решение Кати). Не проверено: какие именно гарантии передачи данных в США даёт Formspree — в тексте дана ссылка на его политику.
