@@ -660,3 +660,48 @@ a.zoom{cursor:zoom-in}
 .nh-sub{margin-top:10px;font-family:var(--display);font-size:clamp(1.35rem,2.6vw,1.75rem);line-height:1.2;color:var(--silver)}
 .tour-go{position:absolute;top:12px;right:12px;background-color:rgba(5,11,24,.82)}
 @media (max-width:560px){.tour-go{top:8px;right:8px;min-height:40px;padding:0 14px;font-size:.6875rem;letter-spacing:.12em}}
+
+/* ---------- 3D studio: невысокий первый экран, обложка тура, карточки «What you get» ---------- */
+.studio-hero--short{min-height:min(62svh,620px)}
+.studio-hero--short .studio-inner{padding-block:24px clamp(28px,4vw,48px);gap:10px}
+@media (orientation:landscape) and (max-height:560px){.studio-hero--short{min-height:0}}
+.studio-cover{margin-top:24px;max-width:980px}
+.get-grid{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.get-card{display:flex;flex-direction:column;height:100%;background:var(--surface);border:1px solid var(--line);color:var(--text);text-decoration:none;transition:border-color .2s,background .2s}
+.get-card:hover,.get-card:focus-visible{border-color:var(--accent);background:rgba(var(--glow-blue),.22)}
+.get-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.get-body{display:flex;flex-direction:column;flex:1;gap:8px;padding:14px 16px}
+.get-body strong{font-weight:500;font-size:.9375rem;line-height:1.4}
+@media (max-width:900px){.get-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.get-main{grid-column:1/-1}.get-main img{aspect-ratio:16/9}}
+@media (max-width:480px){.get-grid{grid-template-columns:minmax(0,1fr)}.get-card img{aspect-ratio:16/9}}
+.who-list{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px}
+.who-list li{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:760px){.who-list{grid-template-columns:minmax(0,1fr)}}
+#film .dir-film{max-width:640px;cursor:pointer}
+#film .dir-film h2{margin-top:0}
+
+/* ---------- Баннер 3D на главной: кликабелен целиком, снизу мягко уходит в фон ---------- */
+.studio-banner{background:none}
+.studio-banner .studio-bg{z-index:auto;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent)}
+.banner-hit{position:absolute;inset:0;z-index:1}
+.studio-banner .studio-inner{z-index:2}
+.studio-banner .studio-inner > *,.studio-banner .hero-actions{pointer-events:none}
+.studio-banner .hero-actions .btn{pointer-events:auto}
+.studio-banner + .section{position:relative;border-top-color:transparent}
+.studio-banner + .section::before{content:"";position:absolute;left:0;right:0;top:0;height:64px;z-index:-1;pointer-events:none;background:radial-gradient(70% 100% at 50% 0,rgba(var(--glow-blue),.16),rgba(var(--glow-blue),0))}
+
+/* ---------- Окно: фильм и Reel с переключателем, кнопка PDF под слайдами ---------- */
+.lb-film{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;height:100%;justify-content:center}
+.lb-tabs{display:flex;gap:8px}
+.lb-tabs .btn{min-height:44px;padding:0 18px}
+.lb-tabs .btn[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.lb-film .lb-frame.wide{width:min(100%,1100px,calc((100svh - 200px)*16/9))}
+.lb-film .lb-frame.tall{height:min(calc(100svh - 200px),760px);flex:none}
+@media (orientation:landscape) and (max-height:560px){.lb-film .lb-frame.wide{width:min(100%,calc((100svh - 100px)*16/9))}.lb-film .lb-frame.tall{height:calc(100svh - 100px)}}
+.lb-zoom .btn{flex:none}
+.lb-zoom{touch-action:pan-y pinch-zoom}
+.shots a{display:block}
+.shots img{width:100%;height:auto;display:block}
+.studio-fict{margin-top:10px}
+@media (orientation:landscape) and (max-height:560px){.studio-hero--short .eyebrow{display:none}.studio-hero--short .studio-inner{padding-block:12px 16px;gap:6px}}
+.get-card img.get-ad{object-fit:contain;background:var(--bg-2)}   /* баннер 4:5 виден целиком */

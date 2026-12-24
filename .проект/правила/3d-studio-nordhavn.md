@@ -1,11 +1,11 @@
 # 3D-studio, Bolig i 3D и кейс Nordhavn
 
-**Когда читать:** задача про страницы `/3d-studio/`, `/3d-studio/homes/` (DA `/da/3d-studio/bolig/`), `/cases/nordhavn/`, 3D-тур, баннер 3D-studio на главной, ролики и картинки Nordhavn.
+**Когда читать:** задача про страницы `/3d-studio/` (с 2026-12-24 объединена с «Bolig i 3D»; DA `/da/3d-studio/`), `/cases/nordhavn/`, 3D-тур, баннер 3D-studio на главной, ролики и картинки Nordhavn.
 
 ## Что где лежит
 | Что | Где |
 |---|---|
-| Страницы (EN; DA собирает `sborka.py`) | `3d-studio/index.html`, `3d-studio/homes/index.html`, `cases/nordhavn/index.html` |
+| Страницы (EN; DA собирает `sborka.py`) | `3d-studio/index.html`, `cases/nordhavn/index.html` (`3d-studio/homes/`, `3d-tur/`, `3d-tour/` — перенаправления, создаёт `sborka.py`, список REDIRECTS; руками не править) |
 | Баннер на главной | `<section class="studio-banner">` в `index.html`, между «Selected work» и «What I do» |
 | 3D-тур (один файл для EN и DA, двуязычный, версия V3.3 CTA) | `cases/nordhavn/tour/index.html` — присланный файл БЕЗ ИЗМЕНЕНИЙ (делает другой исполнитель; при новой версии просто заменить файл), не встраивать в iframe, только ссылка в новой вкладке; не в sitemap. Язык задаёт параметр: ссылки на EN-страницах `/cases/nordhavn/tour/?lang=en`, на DA — `?lang=da` (в EN-исходниках пишем `?lang=en`, `sborka.py` сам меняет на `?lang=da`); без параметра тур выбирает язык по браузеру. Внутри тура кнопки «Få en 3D-tur som denne» (ведёт на контакт нужного языка) и «Book en fremvisning · demo» |
 | Видео (веб-версии) | `assets/video/nordhavn/`: `brand-film.mp4` (16:9, 25 с), `reel.mp4` (9:16, 15 с), `loop.mp4` (8 с, без звука, фон hero и баннера) |
@@ -24,6 +24,10 @@
 - `#tour-warn` показывается, только если браузер не умеет WebGL 2; ссылка на тур всё равно работает (сам тур без WebGL 2 пишет понятный текст на выбранном языке).
 - Подпись «The presentation is in Danish» есть только на EN (на DA пустая, скрывается): PDF только на датском. Подписи «The tour is in Danish» больше нет — у тура есть английская версия.
 - Подпись под фильмами: «Fiktivt portfolioprojekt af Katja North · 3D og AI»; одна мелкая подпись внизу кейса вместо отдельных фраз.
+
+- На `/3d-studio/`: невысокий первый экран, блок `#homes` (DA `#bolig`), 5 карточек «What you get» (тур / галерея 12 фото / фильм и Reel с переключателем `a[data-film]` / баннеры и Stories / слайды с кнопкой PDF `data-pdf`). Остальные картинки окон — скрытые ссылки `a.zoom[hidden]` в конце блока: при замене картинок на кейсе поменять и здесь.
+- Баннер на главной кликабелен целиком (`.banner-hit`) и открывает тур; кнопки: тур и «See 3D studio».
+- Короткие адреса для рекламы: `katjanorth.com/3d-tur` (тур на датском), `katjanorth.com/3d-tour` (на английском).
 
 ## Запреты (от Кати)
 Никаких цифр о количестве проектов/отзывов, логотипов клиентов, цен («Pris efter aftale»), названий чужих компаний на этих страницах и в туре. Пометка «Fiktivt koncept» у Nordhavn обязательна.
