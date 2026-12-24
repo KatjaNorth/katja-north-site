@@ -182,6 +182,7 @@ for page, meta in HIDDEN.items():
                  f'<!-- LANG:START -->\n      <a href="../../{folder}" lang="{LANG1}" hreflang="{LANG1}" aria-label="{NAME1}">{LANG1.upper()}</a>\n'
                  f'      <a href="./" lang="{LANG2}" hreflang="{LANG2}" aria-current="true" aria-label="{NAME2}">{LANG2.upper()}</a>\n      <!-- LANG:END -->', out, count=1, flags=re.S)
     out = out.replace('"../assets/', '"../../assets/').replace('href="../"', 'href="../../"')
+    out = re.sub(r'(href=")(/[^"]*)(")', da_href, out)
     if 'noindex' not in html: problems.append(f'{page}: нет <meta name="robots" content="noindex, nofollow">')
     (root / LANG2 / folder).mkdir(parents=True, exist_ok=True)
     (root / LANG2 / page).write_text(out, encoding='utf-8')
