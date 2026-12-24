@@ -150,7 +150,7 @@
     loop.appendChild(btn);
     var run = function () {
       var p = vid.play();
-      if (p && p.catch) p.catch(function () { btn.hidden = false; lift(true); });   // телефон запретил автозапуск (энергосбережение): кнопка Play и сразу текст
+      if (p && p.catch) p.catch(function () { btn.hidden = false; });   // телефон запретил автозапуск (энергосбережение): кнопка Play
     };
     var pick = function () {
       var kind = portrait.matches ? 'tall' : 'wide';
@@ -167,14 +167,6 @@
       run();
     });
     vid.addEventListener('playing', function () { btn.hidden = true; });
-    // через 4 с после старта ролика (или сразу при экономии/«меньше движения») затемняем низ и показываем текст
-    var heroEl = loop.closest('.hero');
-    var lift = function (quick) { if (quick === true) heroEl.classList.add('quick'); heroEl.classList.remove('intro'); };   // quick — без плавного появления
-    if (still) lift(true);
-    else {
-      vid.addEventListener('playing', function () { setTimeout(lift, 1500); }, { once: true });   // 1,5 с: пока идёт первый кадр шоурила (орёл)
-      setTimeout(lift, 4000);                  // запасной вариант: ролик не запустился (медленная связь)
-    }
     pick();
     if (portrait.addEventListener) portrait.addEventListener('change', pick);
     else if (portrait.addListener) portrait.addListener(pick);
@@ -333,13 +325,13 @@
     var sel = '.section .eyebrow, .section h2, .section .group-title, .section .lead, .services article, .section .video, .steps li, .do-list li, .bg-list li, .facts-2 > div, .process-lang, .process-note, .about-photo, .about-text > *, .socials li, .form';
     var io = new IntersectionObserver(function (en) {
       en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+    }, { rootMargin: '0px 0px 15% 0px', threshold: 0 });   // появление начинается чуть ниже края экрана: при быстрой прокрутке нет пустот
     var vh = window.innerHeight;
     [].forEach.call(document.querySelectorAll(sel), function (el) {
       var r = el.getBoundingClientRect();
-      if (r.top < vh * 0.92) return;                           // уже на экране или выше (страница открыта с якорем) — не прячем
+      if (r.top < vh) return;                           // уже на экране или выше (страница открыта с якорем) — не прячем
       var idx = [].indexOf.call(el.parentNode.children, el);
-      el.style.setProperty('--d', ((idx % 3) * 90) + 'ms');    // соседи в ряду появляются по очереди
+      el.style.setProperty('--d', ((idx % 3) * 40) + 'ms');    // соседи в ряду появляются по очереди
       el.classList.add('reveal');
       io.observe(el);
     });
@@ -431,16 +423,22 @@
     });
   })();
 
-  /* ---------- Живое фото на About: при «меньше движения» или экономии трафика видео не грузится, остаётся постер ---------- */
-  var live = document.querySelector('.about-live');
-  if (live) {
+  /* ---------- Живое фото (главная и About): грузится, когда подходит к экрану; при «меньше движения» или экономии трафика — только постер ---------- */
+  (function () {
+    var vids = document.querySelectorAll('.about-live');
+    if (!vids.length) return;
     var calmLive = (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || (navigator.connection || {}).saveData === true;
-    if (!calmLive) {
-      live.muted = true;                          // без этого телефон может запретить автозапуск
-      live.src = live.getAttribute('data-src');
-      var lp = live.play(); if (lp && lp.catch) lp.catch(function () {});   // запрещён (энергосбережение) — виден постер
+    if (calmLive) return;
+    function start(v) {
+      v.muted = true;                             // без этого телефон может запретить автозапуск
+      if (!v.getAttribute('src')) v.src = v.getAttribute('data-src');
+      var p = v.play(); if (p && p.catch) p.catch(function () {});        // запрещён (энергосбережение) — виден постер
     }
-  }
+    [].forEach.call(vids, function (v) {
+      if (!('IntersectionObserver' in window)) { start(v); return; }
+      new IntersectionObserver(function (en) { if (en[0].isIntersecting) start(v); else v.pause(); }, { rootMargin: '200px 0px' }).observe(v);
+    });
+  })();
 
   /* ---------- Слайдер «до / после» ---------- */
   [].forEach.call(document.querySelectorAll('.ba'), function (ba) {
