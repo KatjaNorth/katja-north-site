@@ -726,3 +726,4 @@ a.zoom{cursor:zoom-in}
 .hero .hero-actions .btn-grad:hover,.hero .hero-actions .btn-grad:focus-visible{background:linear-gradient(0deg,rgba(var(--glow-blue),1) 0%,rgba(var(--glow-blue),.6) 55%,rgba(var(--glow-blue),.2) 100%),rgba(5,11,24,.88)}
 .lb-count{margin:0;font-size:.875rem;letter-spacing:.12em;color:var(--silver)}
 .lb-zoom-img{max-height:calc(100vh - 200px);max-height:calc(100svh - 200px)}
+.concepts ~ .back{display:flex;flex-wrap:wrap;gap:12px}
