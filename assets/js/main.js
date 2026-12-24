@@ -431,6 +431,17 @@
     });
   })();
 
+  /* ---------- Живое фото на About: при «меньше движения» или экономии трафика видео не грузится, остаётся постер ---------- */
+  var live = document.querySelector('.about-live');
+  if (live) {
+    var calmLive = (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || (navigator.connection || {}).saveData === true;
+    if (!calmLive) {
+      live.muted = true;                          // без этого телефон может запретить автозапуск
+      live.src = live.getAttribute('data-src');
+      var lp = live.play(); if (lp && lp.catch) lp.catch(function () {});   // запрещён (энергосбережение) — виден постер
+    }
+  }
+
   /* ---------- Слайдер «до / после» ---------- */
   [].forEach.call(document.querySelectorAll('.ba'), function (ba) {
     var r = ba.querySelector('.ba-range');
