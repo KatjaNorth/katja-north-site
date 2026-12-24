@@ -727,3 +727,14 @@ a.zoom{cursor:zoom-in}
 .lb-count{margin:0;font-size:.875rem;letter-spacing:.12em;color:var(--silver)}
 .lb-zoom-img{max-height:calc(100vh - 200px);max-height:calc(100svh - 200px)}
 .concepts ~ .back{display:flex;flex-wrap:wrap;gap:12px}
+
+/* «200 Years of Women's Dress»: вертикальная обложка целиком */
+.dress-case .case-layout.is-tall{grid-template-columns:auto minmax(0,1fr)}
+.dress-case .case-video{width:min(380px,calc((100svh - 140px)*9/16))}
+.dress-case .case-info>p{margin-bottom:14px;max-width:62ch}
+.dress-block{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px 56px;align-items:center}
+.dress-cover{display:block;width:min(320px,calc((100svh - 160px)*9/16));border:1px solid var(--line);box-shadow:0 0 34px -8px rgba(217,109,108,.55)}
+.dress-cover img{display:block;width:100%;height:auto}
+.dress-text{display:flex;flex-direction:column;align-items:flex-start;gap:14px;max-width:62ch}
+.dress-text h2{margin-top:0}
+@media (max-width:700px){.dress-case .case-layout.is-tall,.dress-block{grid-template-columns:minmax(0,1fr)}.dress-case .case-layout.is-tall .case-video,.dress-cover{width:100%;max-width:none}.dress-text .btn{align-self:stretch}}
