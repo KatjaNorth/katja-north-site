@@ -66,13 +66,20 @@
 
   /* ---------- Услуги: пример открывается поверх страницы, закрывается крестиком; человек остаётся в разделе ---------- */
   var lb = null, lbOpener = null, lbCar = null;
-  function closeLightbox() {
+  // кнопка «назад» на телефоне закрывает окно, а не уводит со страницы: при открытии добавляем шаг в историю
+  var lbPushed = false, lbSkipPop = false;
+  window.addEventListener('popstate', function () {
+    if (lbSkipPop) { lbSkipPop = false; return; }                // это наш собственный history.back() после закрытия
+    if (lb) { lbPushed = false; closeLightbox(); }
+  });
+  function closeLightbox(keepHistory) {
     if (!lb) return;
     lb.parentNode.removeChild(lb); lb = null; lbCar = null;     // вместе с окном удаляются плеер и видео — они останавливаются
     document.documentElement.classList.remove('lb-open');
     document.removeEventListener('keydown', lbKeys);
     if (lbOpener && lbOpener.focus) lbOpener.focus();
     lbOpener = null;
+    if (lbPushed && keepHistory !== true) { lbPushed = false; lbSkipPop = true; history.back(); }
   }
   function lbKeys(e) {
     if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
@@ -85,7 +92,7 @@
     }
   }
   function showLightbox(content, label, opener) {
-    closeLightbox();
+    closeLightbox(true);
     lb = document.createElement('div');
     lb.className = 'lightbox';
     lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', label);
@@ -94,6 +101,7 @@
     lb.appendChild(content); lb.appendChild(x);
     lb.addEventListener('click', function (e) { if (e.target === lb || e.target === x) closeLightbox(); });
     document.body.appendChild(lb);
+    if (!lbPushed) { history.pushState({ lb: 1 }, ''); lbPushed = true; }
     document.documentElement.classList.add('lb-open');
     document.addEventListener('keydown', lbKeys);
     lbOpener = opener; x.focus();
