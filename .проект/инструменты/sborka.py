@@ -28,6 +28,7 @@ PAGES = {
     'cases/lego/index.html':               ('da/cases/lego/',            'pm.lego',       'cases'),
     'cases/carlsberg/index.html':          ('da/cases/carlsberg/',       'pm.carlsberg',  'cases'),
     'cases/nordhavn/index.html':           ('da/cases/nordhavn/',        'pm.nordhavn',   'cases'),
+    'cases/200-years-of-dress/index.html': ('da/cases/200-years-of-dress/', 'pm.dress', 'cases'),
     '3d-studio/index.html':                ('da/3d-studio/',             'pm.studio',     'studio'),
     'about/index.html':                    ('da/om-mig/',                'pm.about',      'about'),
     'contact/index.html':                  ('da/kontakt/',               'pm.contact',    'contact'),
@@ -147,6 +148,10 @@ for page, (da_url, meta, nav) in PAGES.items():
         out = out.replace('<section class="section" id="homes">', '<span id="homes"></span>\n  <section class="section" id="bolig">')
     title, descr = da[meta + '.title'], da[meta + '.description']
     for k in (meta + '.title', meta + '.description'): used.add(k)
+    def ld_video(m):                        # разметка VideoObject на датской странице: название, описание, адрес и язык
+        d = json.loads(m.group(2)); d.update(name=og_title(title), description=descr, url=BASE + da_url, inLanguage=LANG2)
+        return m.group(1) + json.dumps(d, ensure_ascii=False) + m.group(3)
+    out = re.sub(r'(<script type="application/ld\+json" data-video>)(.*?)(</script>)', ld_video, out, flags=re.S)
     out = sub(r'<html lang="' + LANG1 + '">', f'<html lang="{LANG2}">', out, page)
     out = sub(r'<title>.*?</title>', f'<title>{esc(title)}</title>', out, page)
     out = sub(r'(<meta name="description" content=")[^"]*', r'\g<1>' + escq(descr), out, page)
