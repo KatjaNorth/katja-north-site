@@ -12,6 +12,8 @@
 
    > Прочитай AGENTS.md, .проект/MEMORY.md и .проект/правила/оглавление.md. Потом коротко скажи, что ты поняла о проекте и какой следующий шаг, и жди моей задачи. Ничего не меняй, пока я не попрошу. Когда попрошу что-то изменить — сохраняй сразу в ветку main, я это разрешаю.
 
+Для полной картины — ещё `.проект/ПЕРЕДАЧА.md` (структура, правила, что сделано и что осталось, откат).
+
 Последняя фраза нужна: без прямого разрешения Кати в чате новая сессия сохраняет правки в свою отдельную ветку, и на сайт они не попадают.
 
 ## Публикация
@@ -35,11 +37,11 @@ GitHub Pages (бесплатно), из ветки `main`, корень. Все 
 В `<head>`: заголовок и описание со словами для поиска, адреса обеих языковых версий, картинка-превью `assets/img/og.jpg`. `sitemap.xml` и `robots.txt` создаёт команда сборки. Адрес сайта записан в `BASE` (`sborka.py`) и в `<head>` `index.html` — при покупке домена поменять в обоих местах и пересобрать.
 
 ## Структура
-Меню: Home · Cases · About · Contact (DA: Forside · Cases · Om mig · Kontakt). Подробно — `.проект/правила/структура-сайта.md`.
-- **Главная** (`/`): шоурил на весь экран (16:9 и 9:16; через 1,5 с проявляются имя, строка и кнопки «See cases» / «Contact»), 4 карточки работ, блок «What I do» (6 услуг, `id="services"`), About коротко, Contact.
+Меню: Home · Cases · 3D studio · About · Contact (DA: Forside · Cases · 3D-studio · Om mig · Kontakt). Подробно — `.проект/правила/структура-сайта.md`.
+- **Главная** (`/`): шоурил на весь экран (16:9 и 9:16; через 1,5 с проявляются имя, строка и кнопки «See cases» / «Contact»), 4 карточки работ, баннер 3D-studio, блок «What I do» (6 услуг, `id="services"`), About коротко, Contact.
 - **Cases** (`/cases/`): карточки всех работ (клиентские первыми), фильтр All · Commercials · History · Music · Animation · 3D & motion (`?cat=…`), внизу карусель «Maria in Wonderland» (`#carousel`) и подпись «Made for clients on the Russian-speaking market».
 - **Кейсы** (`/cases/kitchens/`, `ceramic-sale/`, `wear-your-strength/`, `lego/`, `carlsberg/`): ролик, Task / Idea / My role / Tools / Result; у LEGO — блок «Behind the scenes»; у LEGO и Carlsberg — пометка «Unofficial concept».
-- **About** (`/about/`): фото, текст, Background, How I work (Process), Tools и Languages, CV.
+- **About** (`/about/`): фото, строка «Open to…», текст, How I work (Process, `#process`, видео про LEGO), кнопки CV и Contact.
 - **Contact** (`/contact/`): кнопка с почтой (нажатие открывает письмо и копирует адрес — «Copied» / «Kopieret»), градиентная кнопка CV, соцсети. Формы нет (убрана 2026-12-23).
 - **404**: `404.html`, на двух языках, без датской копии.
 
@@ -116,7 +118,7 @@ GitHub Pages (бесплатно), из ветки `main`, корень. Все 
 - «AI-» перед словом (AI-videoskaber) не переносится: после дефиса стоит невидимый «соединитель» U+2060.
 - About: фото, имя, строки роли → полный текст → «How I work» (id `process`, на датской `proces`; старый `#process` на датской тоже работает) с видео про LEGO → кнопки CV и Contact. Блоков Background, Tools и Languages нет (убраны 2026-12-23). На главной в «What I do» есть ссылка «See how I work» на этот блок.
 
-## 3D-studio, Bolig i 3D и кейс Nordhavn (этап 2, с 2026-12-24; в ветке до «да» Кати)
+## 3D-studio, Bolig i 3D и кейс Nordhavn (этап 2, с 2026-12-24; опубликовано)
 - Меню: Home · Cases · 3D studio · About · Contact (DA: Forside · Cases · 3D-studio · Om mig · Kontakt). Адреса: `/3d-studio/`, `/3d-studio/homes/` (DA `/da/3d-studio/bolig/`), `/cases/nordhavn/` (DA `/da/cases/nordhavn/`), тур `/cases/nordhavn/tour/` (один для обоих языков, не в sitemap).
 - На главной между «Selected work» и «What I do» баннер 3D-studio с фоновым роликом (`loop.mp4`). В Cases карточка Nordhavn в категории «3D & motion».
 - Подробности (файлы, как работает, запреты, проверка): `.проект/правила/3d-studio-nordhavn.md`.
