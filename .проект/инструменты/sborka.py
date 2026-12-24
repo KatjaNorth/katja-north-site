@@ -29,10 +29,16 @@ PAGES = {
     'cases/carlsberg/index.html':          ('da/cases/carlsberg/',       'pm.carlsberg',  'cases'),
     'cases/nordhavn/index.html':           ('da/cases/nordhavn/',        'pm.nordhavn',   'cases'),
     '3d-studio/index.html':                ('da/3d-studio/',             'pm.studio',     'studio'),
-    '3d-studio/homes/index.html':          ('da/3d-studio/bolig/',       'pm.homes',      'studio'),
     'about/index.html':                    ('da/om-mig/',                'pm.about',      'about'),
     'contact/index.html':                  ('da/kontakt/',               'pm.contact',    'contact'),
     'privacy.html':                        ('da/privacy.html',           'privmeta',      None),
+}
+# Перенаправления: старые и короткие адреса (файл -> куда ведёт). Страницы создаются здесь, в sitemap их нет
+REDIRECTS = {
+    '3d-studio/homes/index.html': '/3d-studio/#homes',
+    'da/3d-studio/bolig/index.html': '/da/3d-studio/#bolig',
+    '3d-tur/index.html': '/cases/nordhavn/tour/?lang=da',     # короткий адрес для рекламы: тур на датском
+    '3d-tour/index.html': '/cases/nordhavn/tour/?lang=en',    # на английском
 }
 ONLY_EN = ['404.html']              # страницы только на английском (шапка и подвал подставляются, датской копии нет, в sitemap нет)
 # Скрытые страницы (на глубину папки ниже): переводятся, но НЕ попадают в sitemap.xml и в robots.txt не упоминаются
@@ -63,6 +69,7 @@ def da_href(m):
     path, rest = mm.group(1), mm.group(2)
     new_path = EN2DA.get(path, path)
     if path == '/cases/nordhavn/tour/' and rest == '?lang=en': rest = '?lang=da'      # тур один для обоих языков, язык задаёт параметр
+    if new_path == '/da/3d-studio/' and rest == '#homes': rest = '#bolig'
     if new_path == '/da/om-mig/' and rest == '#process': rest = '#proces'      # на датской странице якорь называется #proces
     return m.group(1) + new_path + rest + m.group(3)
 
@@ -136,6 +143,8 @@ for page, (da_url, meta, nav) in PAGES.items():
     out = re.sub(r'(href=")(/[^"]*)(")', da_href, out)
     if page == 'about/index.html':          # датский якорь #proces; старый #process тоже работает
         out = out.replace('<section class="section" id="process">', '<span id="process"></span>\n  <section class="section" id="proces">')                                  # внутренние ссылки -> датские
+    if page == '3d-studio/index.html':      # датский якорь #bolig
+        out = out.replace('<section class="section" id="homes">', '<span id="homes"></span>\n  <section class="section" id="bolig">')
     title, descr = da[meta + '.title'], da[meta + '.description']
     for k in (meta + '.title', meta + '.description'): used.add(k)
     out = sub(r'<html lang="' + LANG1 + '">', f'<html lang="{LANG2}">', out, page)
@@ -182,6 +191,15 @@ for k in da:
         problems.append(f'ключ «{k}» есть в {LANG2}.json, но не используется на страницах')
 for k in used:
     pass
+
+# ---------- перенаправления ----------
+for page, target in REDIRECTS.items():
+    lang = LANG2 if page.startswith(LANG2 + '/') or 'lang=' + LANG2 in target else LANG1
+    (root / page).parent.mkdir(parents=True, exist_ok=True)
+    (root / page).write_text(
+        f'<!doctype html>\n<html lang="{lang}">\n<head>\n<meta charset="utf-8">\n<meta name="robots" content="noindex">\n'
+        f'<title>Katja North</title>\n<script>location.replace("{target}");</script>\n'
+        f'<meta http-equiv="refresh" content="0; url={target}">\n</head>\n<body><p><a href="{target}">Katja North →</a></p></body>\n</html>\n', encoding='utf-8')
 
 # ---------- 4. sitemap и robots ----------
 locs = [BASE + url_of(f) for f in PAGES] + [BASE + d for f, (d, _, _) in PAGES.items()]

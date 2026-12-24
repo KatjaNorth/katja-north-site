@@ -4,8 +4,8 @@
   'use strict';
 
   var UI = {
-    en: { play: 'Play video: ', caseMore: 'Details', caseLess: 'Hide details', close: 'Close video', carLabel: 'Maria in Wonderland: New Year project, slides', prev: 'Previous slide', next: 'Next slide', slide: 'Slide ', of: ' of ', carPlay: '\u25B6 Play', more: 'Read more', less: 'Show less', heroPlay: '\u25B6 Play', heroLabel: 'Play the showreel', menu: 'Menu', copied: 'Copied', bgPause: 'Pause background video', bgPlay: 'Play background video', imgPrev: 'Previous image', imgNext: 'Next image' },
-    da: { play: 'Afspil video: ', caseMore: 'Detaljer', caseLess: 'Skjul detaljer', close: 'Luk video', carLabel: 'Maria in Wonderland: nytårsprojekt, slides', prev: 'Forrige slide', next: 'Næste slide', slide: 'Slide ', of: ' af ', carPlay: '\u25B6 Afspil', more: 'Læs mere', less: 'Vis mindre', heroPlay: '\u25B6 Afspil', heroLabel: 'Afspil showreel', menu: 'Menu', copied: 'Kopieret', bgPause: 'Sæt baggrundsvideo på pause', bgPlay: 'Afspil baggrundsvideo', imgPrev: 'Forrige billede', imgNext: 'Næste billede' }
+    en: { play: 'Play video: ', caseMore: 'Details', caseLess: 'Hide details', close: 'Close video', carLabel: 'Maria in Wonderland: New Year project, slides', prev: 'Previous slide', next: 'Next slide', slide: 'Slide ', of: ' of ', carPlay: '\u25B6 Play', more: 'Read more', less: 'Show less', heroPlay: '\u25B6 Play', heroLabel: 'Play the showreel', menu: 'Menu', copied: 'Copied', bgPause: 'Pause background video', bgPlay: 'Play background video', imgPrev: 'Previous image', imgNext: 'Next image', pdf: 'Download PDF' },
+    da: { play: 'Afspil video: ', caseMore: 'Detaljer', caseLess: 'Skjul detaljer', close: 'Luk video', carLabel: 'Maria in Wonderland: nytårsprojekt, slides', prev: 'Forrige slide', next: 'Næste slide', slide: 'Slide ', of: ' af ', carPlay: '\u25B6 Afspil', more: 'Læs mere', less: 'Vis mindre', heroPlay: '\u25B6 Afspil', heroLabel: 'Afspil showreel', menu: 'Menu', copied: 'Kopieret', bgPause: 'Sæt baggrundsvideo på pause', bgPlay: 'Afspil baggrundsvideo', imgPrev: 'Forrige billede', imgNext: 'Næste billede', pdf: 'Hent PDF' }
   };
 
   // Язык страницы берётся из <html lang="…">; если для него нет строк выше — используется первый язык в списке.
@@ -78,7 +78,7 @@
     if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
     else if (lbCar && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); lbCar.go(lbCar.cur() + (e.key === 'ArrowRight' ? 1 : -1)); }
     else if (e.key === 'Tab' && lb) {                           // Tab ходит только по элементам окна
-      var items = [].filter.call(lb.querySelectorAll('button:not([disabled]), .car-track'), function (el) { return el.offsetParent !== null; });
+      var items = [].filter.call(lb.querySelectorAll('button:not([disabled]), a[href], .car-track'), function (el) { return el.offsetParent !== null; });
       if (!items.length) return;
       var i = items.indexOf(document.activeElement);
       e.preventDefault(); items[(i + (e.shiftKey ? -1 : 1) + items.length) % items.length].focus();
@@ -174,7 +174,7 @@
 
   /* ---------- Карточки работ: кликабельна вся карточка (кадр, название, подпись) ---------- */
   document.addEventListener('click', function (e) {
-    var fig = e.target.closest('figure.work-card');
+    var fig = e.target.closest('figure.work-card, .dir-film');
     if (!fig || e.target.closest('a, button')) return;
     var go = fig.querySelector('.case-go');
     if (go) { go.click(); return; }
@@ -322,7 +322,7 @@
     var cinfo2 = navigator.connection || {};
     var calm = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || cinfo2.saveData === true;
     if (calm || !('IntersectionObserver' in window)) return;
-    var sel = '.section .eyebrow, .section h2, .section .group-title, .section .lead, .services article, .section .video, .steps li, .do-list li, .bg-list li, .facts-2 > div, .process-lang, .process-note, .about-photo, .about-text > *, .socials li, .form';
+    var sel = '.section .eyebrow, .section h2, .section .group-title, .section .lead, .services article, .get-grid li, .section .video, .steps li, .do-list li, .bg-list li, .facts-2 > div, .process-lang, .process-note, .about-photo, .about-text > *, .socials li, .form';
     var io = new IntersectionObserver(function (en) {
       en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px 15% 0px', threshold: 0 });   // появление начинается чуть ниже края экрана: при быстрой прокрутке нет пустот
@@ -374,6 +374,21 @@
     var img = document.createElement('img'); img.className = 'lb-zoom-img'; img.alt = '';
     var cap = document.createElement('p'); cap.className = 'lb-cap';
     box.appendChild(img); box.appendChild(cap);
+    var pdf = a.getAttribute('data-pdf');              // под слайдами презентации — кнопка скачивания
+    if (pdf) {
+      var dl = document.createElement('a'); dl.className = 'btn btn-grad'; dl.href = pdf; dl.setAttribute('download', ''); dl.textContent = UI[lang].pdf;
+      box.appendChild(dl);
+    }
+    // клик мимо картинки закрывает окно; на телефоне картинки листаются пальцем
+    box.addEventListener('click', function (ev) { if (ev.target === box) closeLightbox(); });
+    var x0 = null, y0 = 0;
+    box.addEventListener('touchstart', function (ev) { x0 = ev.touches.length === 1 ? ev.touches[0].clientX : null; y0 = ev.touches[0].clientY; }, { passive: true });
+    box.addEventListener('touchend', function (ev) {
+      if (x0 === null || list.length < 2) return;
+      var dx = ev.changedTouches[0].clientX - x0, dy = ev.changedTouches[0].clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(n + (dx < 0 ? 1 : -1));
+    }, { passive: true });
     function show(k) {
       n = (k + list.length) % list.length;
       var el = list[n], im = el.querySelector('img'), txt = im ? im.getAttribute('alt') || '' : '';
@@ -395,6 +410,38 @@
     var a = e.target.closest('a.zoom');
     if (!a) return;
     e.preventDefault(); openZoom(a);
+  });
+
+  /* ---------- Фильм и Reel в одном окне с переключателем (карточка на 3D studio); без скрипта ссылка открывает файл фильма ---------- */
+  function openFilm(a) {
+    var box = document.createElement('div'); box.className = 'lb-film';
+    var tabs = document.createElement('div'); tabs.className = 'lb-tabs';
+    var frame = document.createElement('div');
+    var video = document.createElement('video');
+    video.controls = true; video.autoplay = true; video.setAttribute('playsinline', '');
+    frame.appendChild(video);
+    var buttons = [['film', 'Film 16:9', 'wide'], ['reel', 'Reel 9:16', 'tall']].map(function (k) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = k[1];
+      b.addEventListener('click', function () { pick(k); });
+      tabs.appendChild(b); return b;
+    });
+    function pick(k) {
+      frame.className = 'lb-frame ' + k[2];
+      video.poster = a.getAttribute('data-' + k[0] + '-poster');
+      video.src = a.getAttribute('data-' + k[0]);
+      video.setAttribute('aria-label', k[1]);
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.textContent === k[1] ? 'true' : 'false'); });
+      var p = video.play(); if (p && p.catch) p.catch(function () {});
+    }
+    box.appendChild(tabs); box.appendChild(frame);
+    box.addEventListener('click', function (e) { if (e.target === box) closeLightbox(); });
+    showLightbox(box, 'Nordhavn Residence', a);
+    pick(['film', 'Film 16:9', 'wide']);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-film]');
+    if (!a) return;
+    e.preventDefault(); openFilm(a);
   });
 
   /* ---------- Короткие ролики-фон (3D studio): без звука, по кругу, только пока видны; при «меньше движения» или экономии трафика — только картинка ---------- */

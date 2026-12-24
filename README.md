@@ -119,7 +119,7 @@ GitHub Pages (бесплатно), из ветки `main`, корень. Все 
 - About: фото, имя, строки роли → полный текст → «How I work» (id `process`, на датской `proces`; старый `#process` на датской тоже работает) с видео про LEGO → кнопки CV и Contact. Блоков Background, Tools и Languages нет (убраны 2026-12-23). На главной в «What I do» есть ссылка «See how I work» на этот блок.
 
 ## 3D-studio, Bolig i 3D и кейс Nordhavn (этап 2, с 2026-12-24; опубликовано)
-- Меню: Home · Cases · 3D studio · About · Contact (DA: Forside · Cases · 3D-studio · Om mig · Kontakt). Адреса: `/3d-studio/`, `/3d-studio/homes/` (DA `/da/3d-studio/bolig/`), `/cases/nordhavn/` (DA `/da/cases/nordhavn/`), тур `/cases/nordhavn/tour/` (один для обоих языков, не в sitemap).
+- Меню: Home · Cases · 3D studio · About · Contact (DA: Forside · Cases · 3D-studio · Om mig · Kontakt). Адреса: `/3d-studio/` (Homes in 3D — блок `#homes`, DA `#bolig`; старый `/3d-studio/homes/` перенаправляет), короткие `/3d-tur` и `/3d-tour`, `/cases/nordhavn/` (DA `/da/cases/nordhavn/`), тур `/cases/nordhavn/tour/` (один для обоих языков, не в sitemap).
 - На главной между «Selected work» и «What I do» баннер 3D-studio с фоновым роликом (`loop.mp4`). В Cases карточка Nordhavn в категории «3D & motion».
 - Подробности (файлы, как работает, запреты, проверка): `.проект/правила/3d-studio-nordhavn.md`.
 
