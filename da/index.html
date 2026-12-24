@@ -27,7 +27,6 @@
 <link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/cormorant-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css">
-<noscript><style>.hero.intro::after{opacity:1}.hero.intro .hero-text{opacity:1;visibility:visible;transform:none}</style></noscript>
 <script>
 /* Старые ссылки с якорями (#work, #process и т. д.) ведут на новые страницы: якорь не доходит до сервера, поэтому переход делает этот скрипт */
 (function(){var h=location.hash;if(!h||h.length<2)return;var da=document.documentElement.lang==='da',p=da?'/da/':'/',A=p+(da?'om-mig/':'about/'),C=p+(da?'kontakt/':'contact/'),K=p+'cases/';
@@ -67,7 +66,7 @@ if(m[h])location.replace(m[h]);})();
 
 <main id="main">
 
-  <section class="hero intro" aria-label="Intro">
+  <section class="hero" aria-label="Intro">
     <div class="wrap hero-inner">
       <!-- HERO-VIDEO:START (этот блок заменяет команда из .проект/правила/ролик-главного-экрана.md) -->
       <div class="hero-video">
@@ -77,10 +76,10 @@ if(m[h])location.replace(m[h]);})();
       </div>
       <!-- HERO-VIDEO:END -->
       <div class="hero-text">
-        <h1 data-i18n="hero.title">Jekaterina Rogaten — AI-⁠videoskaber i Roskilde</h1>
+        <h1 data-i18n="hero.title">Katja North — AI-⁠videoskaber i Roskilde</h1>
         <p class="hero-sub" data-i18n="hero.sub">Reklamefilm, brandfilm og video til sociale medier for danske og europæiske brands.</p>
         <div class="hero-actions">
-          <a class="btn" href="/da/cases/" data-i18n="hero.work">Se cases</a>
+          <a class="btn btn-grad" href="/da/cases/" data-i18n="hero.work">Se cases</a>
           <a class="btn" href="/da/kontakt/" data-i18n="hero.contact">Kontakt</a>
         </div>
       </div>
@@ -91,7 +90,7 @@ if(m[h])location.replace(m[h]);})();
     <div class="wrap">
       <p class="eyebrow" data-i18n="work.eyebrow">Portfolio</p>
       <h2 data-i18n="work.title">Udvalgte projekter</h2>
-      <div class="work-grid">
+      <div class="work-grid work-grid--home">
 <figure class="video wide work-card" style="--glow:217,156,108" data-cats="commercials">
   <div class="frame"><span class="work-tag" data-i18n="cs.client">Kundeprojekt</span><a class="case-go" href="/da/cases/kitchens/" aria-label="Et tilbud, du ikke kan sige nej til" data-i18n-aria="vt.offer"><img src="/assets/img/covers/bs8Trxc5Lyw.webp" width="960" height="540" alt="Et tilbud, du ikke kan sige nej til" data-i18n-alt="vt.offer" loading="lazy" decoding="async"></a></div>
   <figcaption><strong translate="no" data-i18n="vt.offer">Et tilbud, du ikke kan sige nej til</strong><span data-i18n="case1.h">Reklamefilm for en køkkenforhandler</span><a class="work-view" href="/da/cases/kitchens/" data-i18n="cs.view">Se casen</a></figcaption>
@@ -132,54 +131,66 @@ if(m[h])location.replace(m[h]);})();
       <h2 data-i18n="services.title">Hvad jeg laver</h2>
       <p class="lead" data-i18n="services.lead">Videoproduktion fra start til slut – fra idé og manuskript til færdig film med musik og speak. Uden filmhold, skuespillere eller locations – kun din idé.</p>
       <p class="how-link"><a class="card-link" href="/da/om-mig/#proces" data-i18n="svc.how">Se, hvordan jeg arbejder</a></p>
-      <ul class="do-list">
+      <ul class="do-list do-list--media">
         <li>
-          <h3 data-i18n="s1.t">Reklamefilm</h3>
-          <p data-i18n="s1.d">Filmiske reklamer til brands og virksomheder, der fanger opmærksomheden fra første sekund.</p>
-          <div class="do-links">
-            <a class="card-link" href="/da/cases/?cat=commercials" data-i18n="svc.examples">Se eksempler</a>
-            <a class="card-link" href="/da/kontakt/" data-i18n="svc.ask">Spørg om dette</a>
-          </div>
+          <a class="do-card" href="/da/cases/?cat=commercials">
+            <img class="do-img" src="/assets/img/covers/bs8Trxc5Lyw.webp" width="960" height="540" alt="" loading="lazy" decoding="async">
+            <span class="do-body">
+              <h3 data-i18n="s1.t">Reklamefilm</h3>
+              <p data-i18n="s1.d">Filmiske reklamer til brands og virksomheder, der fanger opmærksomheden fra første sekund.</p>
+              <span class="do-go" data-i18n="svc.examples">Se eksempler</span>
+            </span>
+          </a>
         </li>
         <li>
-          <h3 data-i18n="s2.t">Musikvideoer og musicals</h3>
-          <p data-i18n="s2.d">Sang, karakterer og iscenesættelse, hvor historie og musik går op i en højere enhed.</p>
-          <div class="do-links">
-            <a class="card-link" href="/da/cases/?cat=music" data-i18n="svc.examples">Se eksempler</a>
-            <a class="card-link" href="/da/kontakt/" data-i18n="svc.ask">Spørg om dette</a>
-          </div>
+          <a class="do-card" href="/da/cases/?cat=music">
+            <img class="do-img" src="/assets/img/covers/rHyy3uDkzoM.webp" width="960" height="540" alt="" loading="lazy" decoding="async">
+            <span class="do-body">
+              <h3 data-i18n="s2.t">Musikvideoer og musicals</h3>
+              <p data-i18n="s2.d">Sang, karakterer og iscenesættelse, hvor historie og musik går op i en højere enhed.</p>
+              <span class="do-go" data-i18n="svc.examples">Se eksempler</span>
+            </span>
+          </a>
         </li>
         <li>
-          <h3 data-i18n="s8.t">Tegnefilm</h3>
-          <p data-i18n="s8.d">Rigtige mennesker, steder og figurer forvandlet til tegnefilm med en original sang. En gave til en familie eller en maskotfilm til et brand.</p>
-          <div class="do-links">
-            <a class="card-link" href="/da/cases/?cat=animation" data-i18n="svc.examples">Se eksempler</a>
-            <a class="card-link" href="/da/kontakt/" data-i18n="svc.ask">Spørg om dette</a>
-          </div>
+          <a class="do-card" href="/da/cases/?cat=animation">
+            <img class="do-img p-cartoon" src="/assets/img/covers/qneAWVJtMv0.webp" width="540" height="960" alt="" loading="lazy" decoding="async">
+            <span class="do-body">
+              <h3 data-i18n="s8.t">Tegnefilm</h3>
+              <p data-i18n="s8.d">Rigtige mennesker, steder og figurer forvandlet til tegnefilm med en original sang. En gave til en familie eller en maskotfilm til et brand.</p>
+              <span class="do-go" data-i18n="svc.examples">Se eksempler</span>
+            </span>
+          </a>
         </li>
         <li>
-          <h3 data-i18n="s3.t">Historiske film</h3>
-          <p data-i18n="s3.d">Jeg vækker gamle fotografier af rigtige mennesker til live og fortæller historier om brands, begivenheder og epoker.</p>
-          <div class="do-links">
-            <a class="card-link" href="/da/cases/?cat=history" data-i18n="svc.examples">Se eksempler</a>
-            <a class="card-link" href="/da/kontakt/" data-i18n="svc.ask">Spørg om dette</a>
-          </div>
+          <a class="do-card" href="/da/cases/?cat=history">
+            <img class="do-img" src="/assets/img/covers/ZE6QltWo5yY.webp" width="960" height="540" alt="" loading="lazy" decoding="async">
+            <span class="do-body">
+              <h3 data-i18n="s3.t">Historiske film</h3>
+              <p data-i18n="s3.d">Jeg vækker gamle fotografier af rigtige mennesker til live og fortæller historier om brands, begivenheder og epoker.</p>
+              <span class="do-go" data-i18n="svc.examples">Se eksempler</span>
+            </span>
+          </a>
         </li>
         <li>
-          <h3 data-i18n="s5.t">Videoer til sociale medier</h3>
-          <p data-i18n="s5.d">Korte, lodrette videoer til Reels, TikTok og YouTube Shorts.</p>
-          <div class="do-links">
-            <a class="card-link" href="/da/cases/?cat=commercials" data-i18n="svc.examples">Se eksempler</a>
-            <a class="card-link" href="/da/kontakt/" data-i18n="svc.ask">Spørg om dette</a>
-          </div>
+          <a class="do-card" href="/da/cases/">
+            <img class="do-img p-social" src="/assets/img/covers/LeQFFaoPtnA.webp" width="540" height="960" alt="" loading="lazy" decoding="async">
+            <span class="do-body">
+              <h3 data-i18n="s5.t">Videoer til sociale medier</h3>
+              <p data-i18n="s5.d">Korte, lodrette videoer til Reels, TikTok og YouTube Shorts.</p>
+              <span class="do-go" data-i18n="svc.examples">Se eksempler</span>
+            </span>
+          </a>
         </li>
         <li>
-          <h3 data-i18n="s6.t">Motion graphics og 3D</h3>
-          <p data-i18n="s6.d">Motion graphics og 3D til projekter, der kræver fuld kontrol over hver detalje.</p>
-          <div class="do-links">
-            <a class="card-link" href="/da/cases/?cat=3d" data-i18n="svc.examples">Se eksempler</a>
-            <a class="card-link" href="/da/kontakt/" data-i18n="svc.ask">Spørg om dette</a>
-          </div>
+          <a class="do-card" href="/da/cases/?cat=3d">
+            <img class="do-img" src="/assets/img/nordhavn/tour-explore.webp" width="1280" height="720" alt="" loading="lazy" decoding="async">
+            <span class="do-body">
+              <h3 data-i18n="s6.t">Motion graphics og 3D</h3>
+              <p data-i18n="s6.d">Motion graphics og 3D til projekter, der kræver fuld kontrol over hver detalje.</p>
+              <span class="do-go" data-i18n="svc.examples">Se eksempler</span>
+            </span>
+          </a>
         </li>
       </ul>
     </div>
@@ -191,7 +202,7 @@ if(m[h])location.replace(m[h]);})();
       <h2 translate="no">Jekaterina Rogaten</h2>
       <div class="about about--teaser">
         <div class="about-side">
-          <img class="about-photo" src="/assets/img/katja.webp" width="768" height="1024" alt="Jekaterina Rogaten" loading="lazy" decoding="async">
+          <video class="about-photo about-live" data-src="/assets/video/about.mp4" poster="/assets/img/katja.webp" width="768" height="1024" autoplay muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Jekaterina Rogaten"></video>
         </div>
         <div class="about-text">
           <p data-i18n="about.p1">Hej, jeg hedder Jekaterina Rogaten – jeg er AI-⁠videoskaber, bor i Danmark og arbejder under brandet Katja North.</p>
