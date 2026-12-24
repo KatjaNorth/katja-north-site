@@ -469,7 +469,7 @@ body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:34vh;heigh
 }
 .behind{margin-top:56px;max-width:980px}
 .case-end{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
-.case-end .card-link .nc-name::before{content:"\00B7";margin:0 .6em 0 .6em}
+.case-end .card-link .nc-name::before{content:"\00B7\00A0";margin:0 .35em 0 .6em}
 
 
 /* ---------- Правки после проверки на телефоне (2026-12-23) ---------- */
@@ -706,3 +706,23 @@ a.zoom{cursor:zoom-in}
 .ver-tag{display:inline-block;width:fit-content;margin-top:8px;padding:2px 8px;border:1px solid var(--line);font-style:normal;font-size:.75rem;letter-spacing:.04em;color:var(--accent)}
 .work-card figcaption .ver-tag{display:table;margin-top:8px}
 .ver-line{margin-top:4px}
+
+/* кейс Nordhavn: верх в две колонки (слева обложка тура, справа текст) */
+.nh-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:20px}
+.nh-top-cover{aspect-ratio:4/3}
+.nh-top-text>.eyebrow{margin-top:0}
+.nh-top-text h1{font-size:clamp(1.875rem,3.2vw,2.75rem)}
+.badge-3d{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--silver);background:rgba(5,11,24,.72);color:var(--text);font-weight:600;letter-spacing:.08em;opacity:0;transition:opacity .25s;pointer-events:none}
+.nh-top-cover:hover .badge-3d,.nh-top-cover:focus-visible .badge-3d{opacity:1}
+@media (hover:none){.badge-3d{opacity:1;top:auto;left:auto;right:12px;bottom:12px;transform:none;width:52px;height:52px}}
+@media (max-width:900px){.nh-top{grid-template-columns:minmax(0,1fr)}.nh-top-cover{aspect-ratio:16/9}}
+/* обложка тура в 3D studio: кнопка слева внизу, на тёмной полосе под картинкой, чтобы не закрывать надписи на обложке */
+.studio-cover{aspect-ratio:auto;padding-bottom:76px;background:rgb(8,15,24)}
+.studio-cover img{height:auto}
+.studio-cover .tour-go{top:auto;right:auto;left:4.7%;bottom:16px}
+@media (max-width:560px){.studio-cover{padding-bottom:56px}.studio-cover .tour-go{left:4.7%;bottom:8px}}
+/* главный экран: «See cases» ярче */
+.hero .hero-actions .btn-grad{background:linear-gradient(0deg,rgba(var(--glow-blue),.85) 0%,rgba(var(--glow-blue),.46) 55%,rgba(var(--glow-blue),.12) 100%),rgba(5,11,24,.88);border-color:rgba(150,195,250,.55);border-bottom-color:#b9d6fb}
+.hero .hero-actions .btn-grad:hover,.hero .hero-actions .btn-grad:focus-visible{background:linear-gradient(0deg,rgba(var(--glow-blue),1) 0%,rgba(var(--glow-blue),.6) 55%,rgba(var(--glow-blue),.2) 100%),rgba(5,11,24,.88)}
+.lb-count{margin:0;font-size:.875rem;letter-spacing:.12em;color:var(--silver)}
+.lb-zoom-img{max-height:calc(100vh - 200px);max-height:calc(100svh - 200px)}
