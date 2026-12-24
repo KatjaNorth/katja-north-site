@@ -348,7 +348,6 @@
  "nh.h2": "Du vælger tempoet",
  "nh.p2": "Med plantegningen som grundlag udviklede jeg en interaktiv 3D-model. Gå frit gennem rummene, eller start en guidet tur. Prøv den tomme bolig, og sammenlign tre møblerede indretninger i morgenlys, dagslys, solnedgang og natlys.",
  "nh.tour.note": "3D i realtid i browseren — virker på mobil og computer",
- "nh.tour.lang": "",
  "nh.webgl": "Din browser understøtter muligvis ikke WebGL 2, som 3D-turen kræver. Prøv en anden browser eller enhed.",
  "nh.tour.alt": "3D — Oplev boligen i 3D. Spisebord foran køkkenet.",
  "nh.sh1.alt": "3D-model af boligen set ovenfra",

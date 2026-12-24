@@ -62,6 +62,7 @@ def da_href(m):
     mm = re.match(r'(/[^?#]*)(.*)$', val, re.S)
     path, rest = mm.group(1), mm.group(2)
     new_path = EN2DA.get(path, path)
+    if path == '/cases/nordhavn/tour/' and rest == '?lang=en': rest = '?lang=da'      # тур один для обоих языков, язык задаёт параметр
     if new_path == '/da/om-mig/' and rest == '#process': rest = '#proces'      # на датской странице якорь называется #proces
     return m.group(1) + new_path + rest + m.group(3)
 
