@@ -4,8 +4,8 @@
   'use strict';
 
   var UI = {
-    en: { play: 'Play video: ', caseMore: 'Details', caseLess: 'Hide details', close: 'Close video', carLabel: 'Maria in Wonderland: New Year project, slides', prev: 'Previous slide', next: 'Next slide', slide: 'Slide ', of: ' of ', carPlay: '\u25B6 Play', more: 'Read more', less: 'Show less', heroPlay: '\u25B6 Play', heroLabel: 'Play the showreel', menu: 'Menu', copied: 'Copied', bgPause: 'Pause background video', bgPlay: 'Play background video', imgPrev: 'Previous image', imgNext: 'Next image', pdf: 'Download PDF' },
-    da: { play: 'Afspil video: ', caseMore: 'Detaljer', caseLess: 'Skjul detaljer', close: 'Luk video', carLabel: 'Maria in Wonderland: nytårsprojekt, slides', prev: 'Forrige slide', next: 'Næste slide', slide: 'Slide ', of: ' af ', carPlay: '\u25B6 Afspil', more: 'Læs mere', less: 'Vis mindre', heroPlay: '\u25B6 Afspil', heroLabel: 'Afspil showreel', menu: 'Menu', copied: 'Kopieret', bgPause: 'Sæt baggrundsvideo på pause', bgPlay: 'Afspil baggrundsvideo', imgPrev: 'Forrige billede', imgNext: 'Næste billede', pdf: 'Hent PDF' }
+    en: { play: 'Play video: ', caseMore: 'Details', caseLess: 'Hide details', close: 'Close video', closeImg: 'Close', carLabel: 'Maria in Wonderland: New Year project, slides', prev: 'Previous slide', next: 'Next slide', slide: 'Slide ', of: ' of ', carPlay: '\u25B6 Play', more: 'Read more', less: 'Show less', heroPlay: '\u25B6 Play', heroLabel: 'Play the showreel', menu: 'Menu', copied: 'Copied', bgPause: 'Pause background video', bgPlay: 'Play background video', imgPrev: 'Previous image', imgNext: 'Next image', pdf: 'Download PDF' },
+    da: { play: 'Afspil video: ', caseMore: 'Detaljer', caseLess: 'Skjul detaljer', close: 'Luk video', closeImg: 'Luk', carLabel: 'Maria in Wonderland: nytårsprojekt, slides', prev: 'Forrige slide', next: 'Næste slide', slide: 'Slide ', of: ' af ', carPlay: '\u25B6 Afspil', more: 'Læs mere', less: 'Vis mindre', heroPlay: '\u25B6 Afspil', heroLabel: 'Afspil showreel', menu: 'Menu', copied: 'Kopieret', bgPause: 'Sæt baggrundsvideo på pause', bgPlay: 'Afspil baggrundsvideo', imgPrev: 'Forrige billede', imgNext: 'Næste billede', pdf: 'Hent PDF' }
   };
 
   // Язык страницы берётся из <html lang="…">; если для него нет строк выше — используется первый язык в списке.
@@ -373,7 +373,9 @@
     var box = document.createElement('div'); box.className = 'lb-zoom';
     var img = document.createElement('img'); img.className = 'lb-zoom-img'; img.alt = '';
     var cap = document.createElement('p'); cap.className = 'lb-cap';
+    var count = document.createElement('p'); count.className = 'lb-count';
     box.appendChild(img); box.appendChild(cap);
+    if (list.length > 1) box.appendChild(count);
     var pdf = a.getAttribute('data-pdf');              // под слайдами презентации — кнопка скачивания
     if (pdf) {
       var dl = document.createElement('a'); dl.className = 'btn btn-grad'; dl.href = pdf; dl.setAttribute('download', ''); dl.textContent = UI[lang].pdf;
@@ -392,7 +394,7 @@
     function show(k) {
       n = (k + list.length) % list.length;
       var el = list[n], im = el.querySelector('img'), txt = im ? im.getAttribute('alt') || '' : '';
-      img.src = el.getAttribute('href'); img.alt = txt; cap.textContent = txt;
+      img.src = el.getAttribute('href'); img.alt = txt; cap.textContent = txt; count.textContent = (n + 1) + ' / ' + list.length;
     }
     function arrow(cls, label, glyph, d) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'lb-arrow ' + cls;
@@ -403,6 +405,7 @@
     if (list.length > 1) { arrow('lb-prev', UI[lang].imgPrev, '\u2039', -1); arrow('lb-next', UI[lang].imgNext, '\u203A', 1); }
     var first = a.querySelector('img');
     showLightbox(box, first ? first.getAttribute('alt') || '' : '', a);
+    lb.querySelector('.lb-close').setAttribute('aria-label', UI[lang].closeImg);
     lbCar = list.length > 1 ? { go: show, cur: function () { return n; } } : null;     // стрелки клавиатуры листают картинки
     show(n);
   }
