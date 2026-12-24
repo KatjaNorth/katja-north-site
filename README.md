@@ -39,7 +39,7 @@ GitHub Pages (бесплатно), из ветки `main`, корень. Все 
 ## Структура
 Меню: Home · Cases · 3D studio · About · Contact (DA: Forside · Cases · 3D-studio · Om mig · Kontakt). Подробно — `.проект/правила/структура-сайта.md`.
 - **Главная** (`/`): шоурил на весь экран (16:9 и 9:16; через 1,5 с проявляются имя, строка и кнопки «See cases» / «Contact»), 4 карточки работ, баннер 3D-studio, блок «What I do» (6 услуг, `id="services"`), About коротко, Contact.
-- **Cases** (`/cases/`): карточки всех работ (клиентские первыми), фильтр All · Commercials · History · Music · Animation · 3D & motion (`?cat=…`), внизу карусель «Maria in Wonderland» (`#carousel`) и подпись «Made for clients on the Russian-speaking market».
+- **Cases** (`/cases/`): карточки всех работ (клиентские первыми), фильтр All · Commercials · History · Music · Animation · 3D & motion (`?cat=…`), внизу карусель «Maria in Wonderland» (`#carousel`).
 - **Кейсы** (`/cases/kitchens/`, `ceramic-sale/`, `wear-your-strength/`, `lego/`, `carlsberg/`): ролик, Task / Idea / My role / Tools / Result; у LEGO — блок «Behind the scenes»; у LEGO и Carlsberg — пометка «Unofficial concept».
 - **About** (`/about/`): фото, строка «Open to…», текст, How I work (Process, `#process`, видео про LEGO), кнопки CV и Contact.
 - **Contact** (`/contact/`): кнопка с почтой (нажатие открывает письмо и копирует адрес — «Copied» / «Kopieret»), градиентная кнопка CV, соцсети. Формы нет (убрана 2026-12-23).
