@@ -145,8 +145,8 @@ for page, (da_url, meta, nav) in PAGES.items():
     out = re.sub(r'(href=")(/[^"]*)(")', da_href, out)
     if page == 'about/index.html':          # датский якорь #proces; старый #process тоже работает
         out = out.replace('<section class="section" id="process">', '<span id="process"></span>\n  <section class="section" id="proces">')                                  # внутренние ссылки -> датские
-    if page == '3d-studio/index.html':      # датский якорь #bolig и датское видео о процессе
-        out = out.replace('proces-poster-en.jpg', 'proces-poster-da.jpg').replace('nordhavn/proces-en.', 'nordhavn/proces-da.')
+    out = out.replace('proces-poster-en.jpg', 'proces-poster-da.jpg').replace('nordhavn/proces-en.', 'nordhavn/proces-da.')   # датское видео о процессе
+    if page == '3d-studio/index.html':      # датский якорь #bolig
         out = out.replace('<section class="section" id="homes">', '<span id="homes"></span>\n  <section class="section" id="bolig">')
     title, descr = da[meta + '.title'], da[meta + '.description']
     for k in (meta + '.title', meta + '.description'): used.add(k)
