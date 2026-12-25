@@ -224,12 +224,14 @@
       run();
     });
     vid.addEventListener('playing', function () { btn.hidden = true; });
-    var note = loop.querySelector('.hero-note');     // «вымышленный концепт»: виден, пока на экране кадр Nordhavn (начало, конец склейки и обложка)
+    var note = loop.querySelector('.hero-note');     // ссылка «3D project»: видна, пока на экране сцена Nordhavn (начало, конец склейки и обложка)
     if (note) {
       var mark = function () {
         var t = vid.currentTime || 0, d = vid.duration || 0;
-        note.hidden = !(t < +note.getAttribute('data-until-' + loop.getAttribute('data-kind')) || (d && t > d - 0.5));
+        note.classList.toggle('is-off', !(t < +note.getAttribute('data-until-' + loop.getAttribute('data-kind')) || (d && t > d - 0.35)));
       };
+      var tick = function () { mark(); if (!vid.paused) requestAnimationFrame(tick); };   // каждый кадр: плашка гаснет ровно со сменой сцены
+      vid.addEventListener('playing', function () { requestAnimationFrame(tick); });
       ['timeupdate', 'seeked', 'emptied', 'loadedmetadata'].forEach(function (ev) { vid.addEventListener(ev, mark); });
       setTimeout(mark, 0);
     }
