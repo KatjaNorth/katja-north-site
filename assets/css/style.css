@@ -866,3 +866,17 @@ video.inline-player{object-fit:contain}
 .nh-role-two .nh-proc .frame{width:100%;margin:0;border-radius:10px}
 .nh-role-two .nh-proc figcaption{display:block;margin-top:14px}
 @media (min-width:1024px){.nh-role-two{grid-template-columns:minmax(0,9fr) minmax(0,11fr);column-gap:48px;align-items:center}}
+
+/* 3D studio: финальный призыв на кадре из Nordhavn, высота около половины экрана */
+#studio-contact.cta-banner{position:relative;isolation:isolate;display:flex;align-items:center;min-height:max(360px,52svh);padding-block:48px;overflow:hidden}
+.cta-banner .cta-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:brightness(.95)}
+.cta-banner::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,11,24,.96) 0%,rgba(5,11,24,.82) 34%,rgba(5,11,24,.05) 75%)}
+.cta-banner .wrap{width:100%}
+.cta-banner h2{max-width:18ch;margin-top:0}
+.cta-banner .cta-row{margin-top:24px}
+.cta-banner .cta-fict{margin:20px 0 0;font-size:.75rem;color:var(--silver);opacity:.85}
+@media (max-width:760px){
+  .cta-banner::before{background:linear-gradient(90deg,rgba(5,11,24,.86) 0%,rgba(5,11,24,.45) 100%)}
+  .cta-banner .cta-row{flex-direction:column;align-items:stretch;align-self:stretch;width:100%}
+  .cta-banner .cta-row .btn{flex:none;width:100%}
+}
