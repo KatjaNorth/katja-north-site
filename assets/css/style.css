@@ -268,6 +268,12 @@ h3{font-family:var(--display);font-weight:600;font-size:1.5rem;line-height:1.2;c
 .proc-link img{flex:none;width:200px;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
 .proc-link-body{display:flex;flex:1;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;min-width:0}
 .proc-link-text{flex:1 1 280px;font-size:1.0625rem}
+.proc-link .btn{min-height:0;padding:10px 11px;font-size:.6875rem;line-height:1.45;letter-spacing:.09em}
+.proc-link-text strong{display:block;margin-bottom:4px;font-family:var(--display);font-weight:600;font-size:1.5rem;line-height:1.25;color:var(--silver)}
+.proc-link-text span{display:block}
+/* на тёмной карточке прозрачный верх градиента сливается с фоном: те же цвета шапки, но плотнее */
+.proc-link .btn.btn-grad,.proc-link:hover .btn.btn-grad{background:linear-gradient(180deg,rgba(var(--glow-blue),.38) 0%,rgba(var(--glow-blue),.62) 50%,rgba(var(--glow-blue),.92) 100%),rgb(5,11,24)}
+.proc-link:hover .btn.btn-grad{filter:brightness(1.15)}
 .proc-link:hover,.proc-link:focus-visible{border-color:var(--accent);color:var(--text)}
 @media (max-width:600px){.proc-link{flex-direction:column;align-items:stretch;gap:16px}.proc-link img{width:200px;max-width:100%}.proc-link-text{flex-basis:auto}.proc-link-body{flex-direction:column;align-items:flex-start}}
 .steps{list-style:none;counter-reset:st;display:flex;flex-direction:column;gap:14px;margin:0;padding:0}
