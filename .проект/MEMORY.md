@@ -146,7 +146,7 @@
 
 - 2026-12-25 (ветка `claude/brave-noether-4kksi0`, опубликовано по «да» Кати): на 3D studio надзаголовок «Beyond homes» и финальный блок на кадре гостиной с двумя кнопками.
 
-- 2026-12-25 (ветка `claude/brave-noether-4kksi0`, НЕ опубликовано, ждёт «да» Кати): в «More 3D projects» третьей карточкой Motion Graphics Showreel.
+- 2026-12-25 (ветка `claude/brave-noether-4kksi0`, опубликовано по «да» Кати): в «More 3D projects» третьей карточкой Motion Graphics Showreel.
 
 ## Открыто
 
