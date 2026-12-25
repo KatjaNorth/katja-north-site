@@ -807,3 +807,30 @@ video.inline-player{object-fit:contain}
   .duo{grid-template-columns:minmax(0,256fr) minmax(0,81fr);max-width:calc((100svh - 250px)*337/144 + 24px)}
   .duo .video.tall{width:auto;justify-self:stretch}
 }
+
+/* ---------- Кнопки: заметные на тёмном фоне, в той же сине-серебристой гамме ---------- */
+:root{--btn-top:#6F9BE0;--btn-mid:#4470BC;--btn-bot:#2F5AA8;--btn-line:#A9C4F0;--btn-glow:0 0 16px rgba(111,155,224,.3)}
+/* главная: середина градиента темнее верха, чтобы белый текст читался (контраст не ниже 4.5:1) */
+.btn-grad,.work-card .work-view,.how-actions .how-main,.hero .hero-actions .btn-grad{color:#fff;border:1px solid var(--btn-line);background:linear-gradient(180deg,var(--btn-top) 0%,var(--btn-mid) 30%,var(--btn-bot) 100%);box-shadow:var(--btn-glow)}
+.btn-grad:hover,.btn-grad:focus-visible,.work-card .work-view:hover,.work-card .work-view:focus-visible,.work-card .work-view:active,.how-actions .how-main:hover,.how-actions .how-main:focus-visible,.how-actions .how-main:active,.hero .hero-actions .btn-grad:hover,.hero .hero-actions .btn-grad:focus-visible{color:#fff;border-color:#cfe0fb;background:linear-gradient(180deg,#7BA6E8 0%,#4872BE 30%,#3461B0 100%);box-shadow:0 0 22px rgba(111,155,224,.48)}
+/* вторичная: светлая обводка */
+.btn:not(.btn-grad):not(.how-main),.how-actions .how-alt,.about-toggle,.site-nav .nav-cta{border:1.5px solid var(--btn-line);color:#fff}
+.btn:not(.btn-grad):not(.how-main):hover,.btn:not(.btn-grad):not(.how-main):focus-visible,.about-toggle:hover,.about-toggle:focus-visible,.site-nav .nav-cta:hover{background:rgba(169,196,240,.16);border-color:#cfe0fb;color:#fff}
+.site-nav .nav-cta[aria-current="page"]{color:var(--on-accent)}
+.lb-tabs .btn[aria-pressed="true"]{color:var(--on-accent)}
+/* «See examples →» в карточках */
+.do-go{color:#fff;font-size:.875rem}
+.do-go::after{display:inline-block;transition:transform .2s}
+.do-card:hover .do-go::after,.do-card:focus-visible .do-go::after{transform:translateX(5px)}
+/* Главная, клиентские работы на компьютере: метка версии в строке подписи, кнопки на одной линии */
+@media (min-width:1024px){
+  .work-grid--home{align-items:stretch}
+  .work-grid--home .work-card .frame{flex:none}
+  .work-grid--home figcaption{flex:1}
+  .work-grid--home figcaption .cap-line{margin-bottom:2px}
+  .work-grid--home figcaption .cap-line .ver-tag{display:inline;margin:0}
+  .work-grid--home figcaption .cap-line .ver-tag::before{content:" · "}
+  .work-grid--home figcaption .work-view{margin-top:auto}
+}
+@media (min-width:1024px){.work-grid.work-grid--home .work-card.is-narrow .work-view{padding:11px 16px;font-size:.75rem;letter-spacing:.14em}}
+@media (min-width:1024px){.work-grid--home figcaption > span,.work-grid--home figcaption .cap-line{margin-bottom:12px}}
