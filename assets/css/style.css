@@ -474,9 +474,10 @@ body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:34vh;heigh
 
 /* ---------- Правки после проверки на телефоне (2026-12-23) ---------- */
 /* Карточка работы: «View case» — настоящая ссылка, растянутая на всю карточку (работает без JS и на любом телефоне) */
-.work-card .work-view{position:static;display:inline-block;text-decoration:none}
-.work-card .work-view::before{content:"";position:absolute;inset:0;z-index:1}
-.work-card:has(.work-view) .case-go{z-index:0}
+.work-card{cursor:default}
+.work-card .frame{cursor:pointer}
+.work-card .work-view{display:table;align-self:flex-start;width:fit-content;margin-top:10px;padding:11px 16px;text-decoration:none;color:var(--text);border:1px solid rgba(190,215,250,.5);background:linear-gradient(0deg,rgba(165,200,245,.55) 0%,rgba(var(--glow-blue),.5) 45%,rgba(5,11,24,.92) 100%),rgb(5,11,24);transition:background .2s,border-color .2s}
+.work-card .work-view:hover,.work-card .work-view:focus-visible,.work-card .work-view:active{border-color:rgba(214,230,252,.9);background:linear-gradient(0deg,rgba(185,215,250,.7) 0%,rgba(var(--glow-blue),.68) 45%,rgba(5,11,24,.8) 100%),rgb(5,11,24)}
 .work-card .play-btn{z-index:0}
 .work-card{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 @media (hover:none){.case-go:hover img,.play-btn:hover img{transform:none;opacity:1}}   /* на телефоне «залипшее» наведение не мешает первому нажатию */
@@ -703,7 +704,7 @@ a.zoom{cursor:zoom-in}
 .studio-fict{margin-top:10px}
 @media (orientation:landscape) and (max-height:560px){.studio-hero--short .eyebrow{display:none}.studio-hero--short .studio-inner{padding-block:12px 16px;gap:6px}}
 .get-card img.get-ad{object-fit:contain;background:var(--bg-2)}   /* баннер 4:5 виден целиком */
-.ver-tag{display:inline-block;width:fit-content;margin-top:8px;padding:2px 8px;border:1px solid var(--line);font-style:normal;font-size:.75rem;letter-spacing:.04em;color:var(--accent)}
+.ver-tag{display:inline-block;width:fit-content;margin-top:6px;font-style:normal;font-size:.6875rem;letter-spacing:.02em;color:var(--accent)}
 .work-card figcaption .ver-tag{display:table;margin-top:8px}
 .ver-line{margin-top:4px}
 
@@ -752,3 +753,9 @@ a.zoom{cursor:zoom-in}
 .proc-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;border:1px solid var(--line);box-shadow:0 0 34px -8px rgba(100,150,210,.55)}
 .proc-video figcaption{margin-top:14px;font-size:.875rem;line-height:1.5;color:var(--accent)}
 @media (orientation:landscape) and (max-height:560px){.proc-video{max-width:calc((100svh - 190px)*16/9)}}
+
+/* Ролик в карточке: плеер на месте обложки */
+.work-card .frame .inline-player{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;object-fit:contain}
+.work-card.is-playing .work-tag{display:none}
+.work-card.is-playing .frame{cursor:default}
+.work-grid--home .work-card.is-playing.is-vertical .frame{aspect-ratio:9/16;width:min(100%,calc((100svh - 150px)*9/16));margin-inline:auto}
