@@ -58,17 +58,57 @@
     });
     return f;
   }
-  document.addEventListener('click', function (e) {          // 3D studio: ролик играет прямо на месте обложки
+  /* Ролик играет прямо в карточке. Одновременно играет только один */
+  function ytSay(f, data) { try { f.contentWindow.postMessage(JSON.stringify(data), '*'); } catch (err) {} }
+  function pauseInline(except) {
+    [].forEach.call(document.querySelectorAll('.inline-player, video[controls]'), function (p) {
+      if (p === except) return;
+      if (p.tagName === 'VIDEO') p.pause();
+      else { p.setAttribute('data-wait', ''); ytSay(p, { event: 'command', func: 'pauseVideo', args: [], id: 1, channel: 'widget' }); }
+    });
+  }
+  document.addEventListener('play', function (e) {           // свои mp4: запустили один — остальные на паузу
+    if (e.target.tagName === 'VIDEO' && e.target.controls) pauseInline(e.target);
+  }, true);
+  window.addEventListener('message', function (e) {          // YouTube сообщает, что начал играть
+    if (!/youtube(-nocookie)?\.com$/.test(e.origin)) return;
+    var d; try { d = JSON.parse(e.data); } catch (err) { return; }
+    if (!d || !d.info || d.info.playerState !== 1) return;
+    [].forEach.call(document.querySelectorAll('iframe.inline-player'), function (f) {
+      if (f.contentWindow !== e.source) return;
+      // ещё не успел запуститься, а человек уже включил другой ролик — этот сразу на паузу
+      if (f.hasAttribute('data-new') && f.hasAttribute('data-wait')) ytSay(f, { event: 'command', func: 'pauseVideo', args: [], id: 1, channel: 'widget' });
+      else pauseInline(f);
+      f.removeAttribute('data-new');
+    });
+  });
+  document.addEventListener('click', function (e) {
     var b = e.target.closest('.inline-play');
     if (!b) return;
-    var box = b.parentNode, f = buildPlayer(b.getAttribute('data-yt'), b.getAttribute('data-title'));
-    box.replaceChild(f, b); f.focus();
+    var box = b.parentNode, mp4 = b.getAttribute('data-mp4'), title = b.getAttribute('data-title'), img = b.querySelector('img'), p;
+    if (mp4) {
+      p = document.createElement('video');
+      p.controls = true; p.preload = 'none'; p.setAttribute('playsinline', ''); p.poster = img.getAttribute('src'); p.src = mp4;
+    } else {
+      p = buildPlayer(b.getAttribute('data-yt'), title);
+      p.setAttribute('data-new', '');
+    }
+    p.classList.add('inline-player');
+    var card = b.closest('.work-card');
+    if (card) {
+      card.classList.add('is-playing');
+      if (b.getAttribute('data-yt') && img.getAttribute('height') > +img.getAttribute('width')) card.classList.add('is-vertical');
+    }
+    pauseInline(p);
+    box.replaceChild(p, b);
+    if (mp4) p.play().catch(function () {});
+    p.focus({ preventScroll: true });
     var r = box.getBoundingClientRect();
     if (r.top < 70 || r.bottom > window.innerHeight - 60) box.scrollIntoView({ block: 'center' });
   });
   document.addEventListener('click', function (e) {          // кадр любого ролика (Work, Process) открывает его в окне поверх страницы
     var b = e.target.closest('.play-btn');
-    if (!b) return;
+    if (!b || b.classList.contains('inline-play')) return;
     openLightbox(b, b);
   });
 
@@ -100,6 +140,7 @@
     }
   }
   function showLightbox(content, label, opener) {
+    pauseInline();
     closeLightbox(true);
     lb = document.createElement('div');
     lb.className = 'lightbox';
@@ -188,12 +229,10 @@
     else if (portrait.addListener) portrait.addListener(pick);
   }
 
-  /* ---------- Карточки работ: кликабельна вся карточка (кадр, название, подпись) ---------- */
+  /* ---------- Карточки работ: нажатие на кадр запускает ролик ---------- */
   document.addEventListener('click', function (e) {
     var fig = e.target.closest('figure.work-card, .dir-film');
-    if (!fig || e.target.closest('a, button')) return;
-    var go = fig.querySelector('.case-go');
-    if (go) { go.click(); return; }
+    if (!fig || e.target.closest('a, button, video, figcaption')) return;     // подпись карточки никуда не ведёт: на кейс — только кнопка
     var pb = fig.querySelector('.play-btn');
     if (pb) pb.click();
   });
@@ -211,6 +250,7 @@
       cards.forEach(function (c) {
         c.hidden = !(cat === 'all' || (' ' + c.getAttribute('data-cats') + ' ').indexOf(' ' + cat + ' ') >= 0);
       });
+      pauseInline();                                     // при смене фильтра ролик не должен играть «из-за кулис»
       if (car) car.hidden = !(cat === 'all' || cat === 'animation');       // карусель Maria in Wonderland — в «All» и «Animation»
       chips.forEach(function (c) {
         if (c.getAttribute('data-cat') === cat) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current');
