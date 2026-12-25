@@ -902,3 +902,7 @@ video.inline-player{object-fit:contain}
   .more3d .video.tall{width:min(100%,calc(var(--vmax)*9/16))}
   .more3d .video.wide{width:100%}
 }
+
+/* первый экран: пометка на кадре Nordhavn */
+.hero-note{position:absolute;right:16px;top:calc(var(--header-h) + env(safe-area-inset-top,0px) + 12px);z-index:2;margin:0;padding:4px 10px;border-radius:6px;background:rgba(5,11,24,.6);color:var(--text);font-size:.75rem;letter-spacing:.04em;pointer-events:none}
+.hero-note[hidden]{display:none}
