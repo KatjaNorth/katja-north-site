@@ -224,6 +224,15 @@
       run();
     });
     vid.addEventListener('playing', function () { btn.hidden = true; });
+    var note = loop.querySelector('.hero-note');     // «вымышленный концепт»: виден, пока на экране кадр Nordhavn (начало, конец склейки и обложка)
+    if (note) {
+      var mark = function () {
+        var t = vid.currentTime || 0, d = vid.duration || 0;
+        note.hidden = !(t < +note.getAttribute('data-until-' + loop.getAttribute('data-kind')) || (d && t > d - 0.5));
+      };
+      ['timeupdate', 'seeked', 'emptied', 'loadedmetadata'].forEach(function (ev) { vid.addEventListener(ev, mark); });
+      setTimeout(mark, 0);
+    }
     pick();
     if (portrait.addEventListener) portrait.addEventListener('change', pick);
     else if (portrait.addListener) portrait.addListener(pick);
