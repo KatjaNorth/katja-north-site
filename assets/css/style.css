@@ -800,3 +800,4 @@ video.inline-player,.dress-media video{object-fit:contain}
 #film .dir-film .dir-body{padding:12px 0 0;gap:6px}
 #film .dir-film h2{font-size:1.25rem}
 #film .dir-film p{font-size:.875rem}
+#film .video .frame:has(iframe){transform:none}
