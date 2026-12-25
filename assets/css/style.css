@@ -880,3 +880,14 @@ video.inline-player{object-fit:contain}
   .cta-banner .cta-row{flex-direction:column;align-items:stretch;align-self:stretch;width:100%}
   .cta-banner .cta-row .btn{flex:none;width:100%}
 }
+
+/* 3D studio, «More 3D projects»: третья карточка — горизонтальный Showreel.
+   Компьютер: три в ряд одной высоты (9:16 + 9:16 + 16:9); планшет: два вертикальных и Showreel под ними; телефон: в столбик */
+.more3d .video{min-width:0}
+@media (min-width:768px) and (max-width:1023px){.more3d .video.wide{grid-column:1/-1}}
+@media (min-width:1024px){.more3d{grid-template-columns:minmax(0,81fr) minmax(0,81fr) minmax(0,256fr)}}
+@media (max-width:767px){
+  .more3d{grid-template-columns:minmax(0,1fr);justify-items:center}
+  .more3d .video.tall{width:min(100%,calc(var(--vmax)*9/16))}
+  .more3d .video.wide{width:100%}
+}
