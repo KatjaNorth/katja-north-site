@@ -841,3 +841,22 @@ video.inline-player{object-fit:contain}
   .how-two .steps{grid-area:steps}
   .how-two .how-film{grid-area:film;align-self:center}
 }
+
+/* ---------- Градиентные кнопки в тон шапки (яркой остаётся только «Explore my 3D studio») ---------- */
+.btn-grad,.work-card .work-view,.hero .hero-actions .btn-grad{color:#fff;border:1px solid rgba(169,196,240,.55);box-shadow:none;
+  background:linear-gradient(0deg,rgba(var(--glow-blue),.52) 0%,rgba(var(--glow-blue),.22) 50%,rgba(var(--glow-blue),0) 100%),rgba(5,11,24,.88)}
+.btn-grad:hover,.btn-grad:focus-visible,.work-card .work-view:hover,.work-card .work-view:focus-visible,.work-card .work-view:active,.hero .hero-actions .btn-grad:hover,.hero .hero-actions .btn-grad:focus-visible{color:#fff;border-color:#cfe0fb;box-shadow:none;
+  background:linear-gradient(0deg,rgba(var(--glow-blue),.72) 0%,rgba(var(--glow-blue),.34) 55%,rgba(var(--glow-blue),.04) 100%),rgba(5,11,24,.88)}
+/* «Explore my 3D studio» остаётся ярко-голубой */
+.how-actions .how-main{border-color:var(--btn-line)}
+/* Cases на компьютере: кнопки в ряду на одной линии */
+@media (min-width:1024px){
+  #work-grid{align-items:stretch}
+  #work-grid .work-card .frame{flex:none}
+  #work-grid .work-card figcaption{flex:1}
+  #work-grid .work-card figcaption .work-view{margin-top:auto}
+  #work-grid .work-card figcaption > span{margin-bottom:12px}
+  #work-grid.work-grid .work-card .work-view{padding:10px 11px;font-size:.6875rem;letter-spacing:.09em;white-space:nowrap}
+}
+#carousel:empty{position:absolute}
+#work-grid .work-card figcaption > span:has(+ .ver-tag){margin-bottom:0}

@@ -239,6 +239,30 @@
 
   /* ---------- Карточки с видео: ряды одной высоты. Горизонтальное 16:9 + два вертикальных, три вертикальных или одно на всю ширину ---------- */
   var cardGrids = [].slice.call(document.querySelectorAll('.work-grid')), laidWidth = 0;
+  // Cases на компьютере: карточки по порядку делятся на ряды одной высоты так, чтобы пустого места было меньше всего
+  function justify(list, C, gap, put, center, tall) {
+    var max = Math.min(window.innerHeight * 0.6, window.innerHeight - 280);
+    var best = [], next = [], n = list.length;
+    var row = function (i, j) {
+      var r = 0; for (var k = i; k < j; k++) r += tall(list[k]) ? 9 / 16 : 16 / 9;
+      var h = Math.min(max, (C - gap * (j - i - 1)) / r);
+      return { h: h, free: C - h * r - gap * (j - i - 1) };
+    };
+    best[n] = 0;
+    for (var i = n - 1; i >= 0; i--) {
+      best[i] = Infinity;
+      for (var j = i + 1; j <= n; j++) {
+        var w = row(i, j), narrow = list.slice(i, j).some(tall);   // ряд только из горизонтальных можно сделать чуть ниже
+        if (j > i + 1 && w.h < Math.min(narrow ? 290 : 250, max)) continue;
+        var cost = w.free * w.free + 400 + best[j];
+        if (cost < best[i]) { best[i] = cost; next[i] = j; }
+      }
+    }
+    for (var a = 0; a < n; a = next[a]) {
+      var cards = list.slice(a, next[a]), h = row(a, next[a]).h;
+      put(cards, cards.map(function (c) { return h * (tall(c) ? 9 / 16 : 16 / 9); })); center(cards);
+    }
+  }
   function layoutCards() {
     cardGrids.forEach(function (grid) {
       var C = grid.clientWidth, desk = window.innerWidth >= 1024, gap = window.innerWidth >= 768 ? 24 : 16;
@@ -257,6 +281,16 @@
         });
         row[row.length - 1].style.marginRight = Math.max(0, C - used - 0.5) + 'px';   // следующая карточка начинает новый ряд
       };
+      var center = function (row) {                                      // остаток ширины делим пополам
+        var last = row[row.length - 1], free = parseFloat(last.style.marginRight) || 0;
+        last.style.marginRight = free / 2 + 'px'; row[0].style.marginLeft = free / 2 + 'px';
+      };
+      list.forEach(function (c) { c.style.marginLeft = ''; });
+      if (grid.id === 'work-grid' && window.innerWidth < 768) {          // Cases на телефоне: карточки друг под другом
+        list.forEach(function (c) { put([c], [tall(c) ? Math.min(C, vmax * 9 / 16) : C]); center([c]); });
+        grid.classList.add('is-rows'); return;
+      }
+      if (grid.id === 'work-grid' && desk) { justify(list, C, gap, put, center, tall); grid.classList.add('is-rows'); return; }
       for (var i = 0; i < list.length;) {
         var three = list.slice(i, i + 3), talls = three.filter(tall).length;
         if (desk && three.length === 3 && talls === 2) {                 // 16:9 + 9:16 + 9:16: высота 144u у всех
@@ -277,7 +311,8 @@
     laidWidth = window.innerWidth;
   }
   layoutCards();
-  window.addEventListener('resize', function () { if (window.innerWidth !== laidWidth) layoutCards(); });   // на телефоне прячущаяся адресная строка ряды не дёргает
+  var laidHeight = window.innerHeight;
+  window.addEventListener('resize', function () { if (window.innerWidth !== laidWidth || (window.innerWidth >= 1024 && window.innerHeight !== laidHeight)) { laidHeight = window.innerHeight; layoutCards(); } });   // на телефоне прячущаяся адресная строка ряды не дёргает
 
   /* ---------- Страница Cases: фильтр по категориям (адрес /cases/?cat=… сохраняется, без JS видны все работы) ---------- */
   (function () {

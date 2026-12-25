@@ -139,6 +139,7 @@ for page, (da_url, meta, nav) in PAGES.items():
     (root / page).write_text(html, encoding='utf-8')            # английская страница с актуальными шапкой и подвалом
     out, n = translate_texts(html, page); total += n
     out = swap_titles(out, page)
+    out = out.replace('covers/U9ZX_11K3Z4.webp', 'covers/U9ZX_11K3Z4-da.webp')     # обложка с датским текстом
     out = out.replace('Jekaterina_Rogaten_CV.pdf', 'Jekaterina_Rogaten_CV_DA.pdf')     # на датской странице — датское CV
     out = out.replace('aria-label="Play video: ', f'aria-label="{da["ui.play"]}')
     out = re.sub(r'(href=")(/[^"]*)(")', da_href, out)
