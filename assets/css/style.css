@@ -733,10 +733,6 @@ a.zoom{cursor:zoom-in}
 @media (max-width:700px){.dress-case .case-layout.is-tall{grid-template-columns:minmax(0,1fr)}.dress-case .case-layout.is-tall .case-video{width:100%;max-width:none}}
 
 /* 3D studio: видео о процессе над шагами */
-.proc-video{margin:28px 0 0}
-.proc-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;border:1px solid var(--line);box-shadow:0 0 34px -8px rgba(100,150,210,.55)}
-.proc-video figcaption{margin-top:14px;font-size:.875rem;line-height:1.5;color:var(--accent)}
-@media (orientation:landscape) and (max-height:560px){.proc-video{max-width:calc((100svh - 190px)*16/9)}}
 
 /* Ролик в карточке: плеер на месте обложки */
 .work-card .frame .inline-player{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;object-fit:contain}
@@ -785,9 +781,6 @@ video.inline-player{object-fit:contain}
 .more3d .play::after{left:23px;top:17px;border-width:10px 0 10px 16px}
 @media (max-width:760px){.more3d figcaption strong{font-size:1.0625rem}.more3d .work-card .work-view{padding:8px 9px;letter-spacing:.06em;font-size:.6875rem}}
 /* 3D studio «How I work»: шаги слева, Reel справа */
-.how-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(320px,calc(var(--vmax)*9/16)));gap:32px 56px;align-items:start;margin-top:36px;max-width:980px}
-@media (max-width:760px){.how-cols{grid-template-columns:minmax(0,1fr)}}
-.how-reel .frame{border-radius:10px}
 /* «Обо мне» на главной: на компьютере весь текст и CV под фото, на телефоне — кнопка «Read more» */
 .about-rest{display:flex;flex-direction:column;gap:16px}
 @media (min-width:761px){.about--teaser .about-link{display:none}}
@@ -834,3 +827,17 @@ video.inline-player{object-fit:contain}
 }
 @media (min-width:1024px){.work-grid.work-grid--home .work-card.is-narrow .work-view{padding:11px 16px;font-size:.75rem;letter-spacing:.14em}}
 @media (min-width:1024px){.work-grid--home figcaption > span,.work-grid--home figcaption .cap-line{margin-bottom:12px}}
+
+/* 3D studio, «How I work»: на компьютере шаги слева, ролик о процессе справа; на узких экранах заголовок, ролик, шаги */
+.how-two{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.how-two .how-head h2{margin-bottom:0}
+.how-two .how-film{margin:0;min-width:0}
+.how-two .how-film .frame{width:100%;margin:0;border-radius:10px}
+.how-two .how-film figcaption{display:block;margin-top:14px}
+@media (min-width:1024px){
+  #how.section{padding-block:clamp(32px,6svh,88px)}
+  .how-two{grid-template-columns:minmax(0,9fr) minmax(0,11fr);grid-template-areas:"head ." "steps film";column-gap:48px}
+  .how-two .how-head{grid-area:head}
+  .how-two .steps{grid-area:steps}
+  .how-two .how-film{grid-area:film;align-self:center}
+}
