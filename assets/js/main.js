@@ -298,11 +298,11 @@
   if (about && toggle) {
     about.classList.add('is-collapsible');
     toggle.hidden = false;
-    toggle.textContent = UI[lang].more;
+    toggle.textContent = UI[lang].more + ' ↓';
     toggle.addEventListener('click', function () {
       var open = about.classList.toggle('is-open');
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      toggle.textContent = open ? UI[lang].less : UI[lang].more;
+      toggle.textContent = open ? UI[lang].less + ' ↑' : UI[lang].more + ' ↓';
     });
   }
 

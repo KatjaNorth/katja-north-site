@@ -219,10 +219,11 @@ h3{font-family:var(--display);font-weight:600;font-size:1.5rem;line-height:1.2;c
 /* ---------- «Обо мне»: на телефоне середина сворачивается ---------- */
 .about-toggle{display:none;align-self:flex-start;min-height:44px;padding:0 22px;background:none;border:1px solid var(--accent);color:var(--text);font:inherit;font-size:.8125rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
 .about-toggle:hover,.about-toggle:focus-visible{background:var(--surface);border-color:var(--text)}
-.about-more{display:flex;flex-direction:column;gap:16px}
+.about-more > div{display:flex;flex-direction:column;gap:16px}
 @media (max-width:760px){
-  .about.is-collapsible .about-more{display:none}
-  .about.is-collapsible.is-open .about-more{display:flex}
+  .about.is-collapsible .about-more{display:grid;grid-template-rows:0fr;visibility:hidden;margin-top:-16px;transition:grid-template-rows .35s ease,visibility .35s,margin-top .35s ease}
+  .about.is-collapsible .about-more > div{overflow:hidden;min-height:0}
+  .about.is-collapsible.is-open .about-more{grid-template-rows:1fr;visibility:visible;margin-top:0}
   .about.is-collapsible .about-toggle{display:inline-flex;align-items:center}
 }
 
@@ -759,3 +760,11 @@ a.zoom{cursor:zoom-in}
 .work-card.is-playing .work-tag{display:none}
 .work-card.is-playing .frame{cursor:default}
 .work-grid--home .work-card.is-playing.is-vertical .frame{aspect-ratio:9/16;width:min(100%,calc((100svh - 150px)*9/16));margin-inline:auto}
+
+/* «Обо мне» на телефоне: фото поменьше и по центру, чтобы текст начинался выше */
+@media (max-width:760px) and (orientation:portrait){
+  .about .about-side{width:100%;max-width:240px;margin-inline:auto;align-items:center}
+  .about .about-photo{width:55vw;max-width:220px}
+  .about .about-side .btn{align-self:stretch}
+}
+@media (prefers-reduced-motion:reduce){.about .about-more{transition:none!important}}
