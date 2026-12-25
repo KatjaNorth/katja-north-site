@@ -633,13 +633,6 @@ a.zoom{cursor:zoom-in}
 
 
 /* ---------- Главная: 4 работы сеткой 2×2 одного размера ---------- */
-.work-grid--home{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
-.work-grid--home .work-card{max-width:none;min-width:0}
-.work-grid--home .work-card .frame{aspect-ratio:4/3}
-.work-grid--home .frame img{width:100%;height:100%;object-fit:cover}
-.work-grid--home img[src*="XigeB61Av88"]{object-position:50% 20%}
-.work-grid--home img[src*="LeQFFaoPtnA"]{object-position:50% 52%}
-@media (max-width:640px){.work-grid--home{grid-template-columns:minmax(0,1fr)}}
 #home-cases{padding-bottom:clamp(32px,4vw,48px)}
 #home-cases .section-more{margin-top:24px}
 #home-cases + .studio-banner{min-height:0}
@@ -764,7 +757,6 @@ a.zoom{cursor:zoom-in}
 .work-card .frame .inline-player{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;object-fit:contain}
 .work-card.is-playing .work-tag{display:none}
 .work-card.is-playing .frame{cursor:default}
-.work-grid--home .work-card.is-playing.is-vertical .frame{aspect-ratio:9/16;width:min(100%,calc(var(--vmax)*9/16));margin-inline:auto}
 
 /* «Обо мне» на телефоне: фото поменьше и по центру, чтобы текст начинался выше */
 @media (max-width:760px) and (orientation:portrait){
@@ -789,3 +781,23 @@ video.inline-player,.dress-media video{object-fit:contain}
 .work-card.is-playing{scroll-margin-top:72px}
 @media (max-width:760px){.work-card.is-playing{scroll-margin-bottom:60px}}
 .how-actions .how-main{display:inline-flex;width:auto;margin:0;align-self:stretch;padding:8px 16px}
+
+/* ---------- Единая сетка карточек с видео: ширины считает main.js (layoutCards) ---------- */
+.work-grid{gap:28px 16px}
+@media (min-width:768px){.work-grid{column-gap:24px}}
+.work-grid .work-card .frame,.work-grid .video.tall .frame,#film .frame{width:100%;margin:0;border-radius:10px}
+.work-grid .work-card figcaption{text-align:left;align-items:stretch}
+.work-grid .work-card figcaption strong{font-size:1.25rem}
+.work-grid .work-tag{font-size:.5rem;padding:2px 6px;background:rgba(5,11,24,.62)}
+.work-grid .play,#film .play{width:56px;height:56px;margin:-28px 0 0 -28px}
+.work-grid .play::after,#film .play::after{left:23px;top:17px;border-width:10px 0 10px 16px}
+.work-grid .work-card.is-narrow .work-view{padding:8px 9px;letter-spacing:.06em;font-size:.6875rem}
+/* «3D til film»: та же вертикальная карточка в своей колонке, текст под роликом */
+#film .dir-film{flex-direction:column;align-items:stretch;max-width:none;width:min(calc((100% - 16px)/2),calc(var(--vmax)*9/16));background:none;border:0}
+@media (min-width:768px){#film .dir-film{width:min(calc((100% - 24px)/2),calc(var(--vmax)*9/16))}}
+@media (min-width:1024px){#film .dir-film{width:min(calc((100% - 48px)/3),calc(var(--vmax)*9/16))}}
+#film .dir-fig{flex:none;max-width:none;margin:0}
+#film .dir-film .dir-body{padding:12px 0 0;gap:6px}
+#film .dir-film h2{font-size:1.25rem}
+#film .dir-film p{font-size:.875rem}
+#film .video .frame:has(iframe){transform:none}
