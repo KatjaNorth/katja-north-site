@@ -58,6 +58,14 @@
     });
     return f;
   }
+  document.addEventListener('click', function (e) {          // 3D studio: ролик играет прямо на месте обложки
+    var b = e.target.closest('.inline-play');
+    if (!b) return;
+    var box = b.parentNode, f = buildPlayer(b.getAttribute('data-yt'), b.getAttribute('data-title'));
+    box.replaceChild(f, b); f.focus();
+    var r = box.getBoundingClientRect();
+    if (r.top < 70 || r.bottom > window.innerHeight - 60) box.scrollIntoView({ block: 'center' });
+  });
   document.addEventListener('click', function (e) {          // кадр любого ролика (Work, Process) открывает его в окне поверх страницы
     var b = e.target.closest('.play-btn');
     if (!b) return;
