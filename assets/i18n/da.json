@@ -281,8 +281,6 @@
  "st.h1": "Fra idé til oplevelse",
  "st.sub": "3D, AI og film — fra første skitse til færdig kampagne",
  "bh.t": "Bolig i 3D",
- "st.f.t": "3D til film",
- "st.f.d": "Fuld kontrol over scene, lys og kamera",
  "bh.h1": "Se boligen, før den findes",
  "bh.sub": "Fra plantegning til kampagne",
  "bh.w.eyebrow": "Målgruppe",
@@ -373,8 +371,6 @@
  "nh.card": "Nordhavn Residence",
  "vt.dress": "200 år med kvindekjolen",
  "cs.personal": "Personligt projekt",
- "dress.more": "Læs om projektet",
- "dress.less": "Skjul teksten",
  "dress.sub": "Ti kjoler tegnet med én linje af lys",
  "dress.p1": "Én lysende linje skriver titlen, snor sig om mig og tegner ti kjoler, fra empirekjolen i 1810 til i dag. Den ene silhuet glider over i den næste, og til sidst skriver den samme linje det afsluttende spørgsmål.",
  "dress.p2": "Jeg har tidligere arbejdet som tøjkonstruktør, så kjolens form betyder noget for mig. Projektet forener den baggrund med AI og kode.",
@@ -383,8 +379,10 @@
  "dress.tech": "AI-genereret portræt og 3D-lysanimation lavet med AI-assisteret kode",
  "dress.fmt": "lodret video, 33 sekunder",
  "dress.alt": "Katja North i en krinoline tegnet med en lysende linje og teksten \"200 years, one line of light\"",
- "dress.st.tag": "3D-animation · Personligt projekt",
- "dress.st.text": "3D er ikke kun til boliger. Her bevæger én linje af lys sig i tre dimensioner omkring et portræt og tegner ti kjoler, fra 1810 til i dag. Samme metode kan give liv til et produkt, et brand eller en historie.",
  "pm.dress.title": "200 år med kvindekjolen | Katja North",
- "pm.dress.description": "Ti kjoler fra 1810 til i dag, tegnet med én linje af lys. En kort video af Katja North, skabt med AI og kode."
+ "pm.dress.description": "Ti kjoler fra 1810 til i dag, tegnet med én linje af lys. En kort video af Katja North, skabt med AI og kode.",
+ "more3d.title": "Flere 3D-projekter",
+ "more3d.lead": "3D er ikke kun til boliger — samme metode kan give liv til et produkt, et brand eller en historie.",
+ "more3d.c1": "Kjolens historie 1810 – i dag",
+ "more3d.c2": "3D til film — fuld kontrol over scene, lys og kamera"
 }

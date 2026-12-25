@@ -675,8 +675,6 @@ a.zoom{cursor:zoom-in}
 .who-list{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px}
 .who-list li{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:14px}
 @media (max-width:760px){.who-list{grid-template-columns:minmax(0,1fr)}}
-#film .dir-film{max-width:640px;cursor:pointer}
-#film .dir-film h2{margin-top:0}
 
 /* ---------- Баннер 3D на главной: кликабелен целиком, снизу мягко уходит в фон ---------- */
 .studio-banner{background:none}
@@ -732,20 +730,7 @@ a.zoom{cursor:zoom-in}
 .dress-case .case-layout.is-tall{grid-template-columns:auto minmax(0,1fr)}
 .dress-case .case-video{width:min(380px,calc((100svh - 140px)*9/16))}
 .dress-case .case-info>p{margin-bottom:14px;max-width:62ch}
-.dress-block{--vw:min(320px,calc((100svh - 160px)*9/16));display:grid;grid-template-columns:var(--vw) minmax(0,1fr);grid-template-areas:"media intro" "more .";gap:20px 56px;align-items:center}
-.dress-media{grid-area:media;position:relative;aspect-ratio:9/16;background:#000;border:1px solid var(--line);box-shadow:0 0 34px -8px rgba(217,109,108,.55)}
-.dress-media .inline-play,.dress-media iframe{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0}
-.dress-media .inline-play{background:none;cursor:pointer}
-.dress-media img{display:block;width:100%;height:100%;object-fit:contain}
-.dress-text{grid-area:intro;display:flex;flex-direction:column;align-items:flex-start;gap:14px;max-width:62ch}
-.dress-text h2{margin-top:0}
-.dress-more{grid-area:more;align-self:start}
-.dress-more summary{display:flex;justify-content:center;list-style:none;cursor:pointer}
-.dress-more summary::-webkit-details-marker{display:none}
-.dress-more:not([open]) .when-open,.dress-more[open] .when-closed{display:none}
-.dress-story{margin-top:20px;display:flex;flex-direction:column;gap:14px}
-.dress-story .case-facts{grid-template-columns:minmax(0,1fr)}
-@media (max-width:700px){.dress-case .case-layout.is-tall{grid-template-columns:minmax(0,1fr)}.dress-case .case-layout.is-tall .case-video{width:100%;max-width:none}.dress-block{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "media" "more"}.dress-media{justify-self:center;width:min(100%,calc((100svh - 150px)*9/16))}}
+@media (max-width:700px){.dress-case .case-layout.is-tall{grid-template-columns:minmax(0,1fr)}.dress-case .case-layout.is-tall .case-video{width:100%;max-width:none}}
 
 /* 3D studio: видео о процессе над шагами */
 .proc-video{margin:28px 0 0}
@@ -775,8 +760,7 @@ a.zoom{cursor:zoom-in}
 }
 .video.tall .frame{width:min(100%,calc(var(--vmax)*9/16));margin-inline:auto}
 .video.tall .frame img,.work-card.is-vertical .frame img{object-fit:contain}
-.dress-block .dress-media{width:min(100%,var(--vw),calc(var(--vmax)*9/16));justify-self:center}
-video.inline-player,.dress-media video{object-fit:contain}
+video.inline-player{object-fit:contain}
 .video.work-card.is-playing:not(.carousel-fig) .frame{transform:none}
 .work-card.is-playing{scroll-margin-top:72px}
 @media (max-width:760px){.work-card.is-playing{scroll-margin-bottom:60px}}
@@ -785,19 +769,27 @@ video.inline-player,.dress-media video{object-fit:contain}
 /* ---------- Единая сетка карточек с видео: ширины считает main.js (layoutCards) ---------- */
 .work-grid{gap:28px 16px}
 @media (min-width:768px){.work-grid{column-gap:24px}}
-.work-grid .work-card .frame,.work-grid .video.tall .frame,#film .frame{width:100%;margin:0;border-radius:10px}
+.work-grid .work-card .frame,.work-grid .video.tall .frame{width:100%;margin:0;border-radius:10px}
 .work-grid .work-card figcaption{text-align:left;align-items:stretch}
 .work-grid .work-card figcaption strong{font-size:1.25rem}
 .work-grid .work-tag{font-size:.5rem;padding:2px 6px;background:rgba(5,11,24,.62)}
-.work-grid .play,#film .play{width:56px;height:56px;margin:-28px 0 0 -28px}
-.work-grid .play::after,#film .play::after{left:23px;top:17px;border-width:10px 0 10px 16px}
+.work-grid .play{width:56px;height:56px;margin:-28px 0 0 -28px}
+.work-grid .play::after{left:23px;top:17px;border-width:10px 0 10px 16px}
 .work-grid .work-card.is-narrow .work-view{padding:8px 9px;letter-spacing:.06em;font-size:.6875rem}
-/* «3D til film»: та же вертикальная карточка в своей колонке, текст под роликом */
-#film .dir-film{flex-direction:column;align-items:stretch;max-width:none;width:min(calc((100% - 16px)/2),calc(var(--vmax)*9/16));background:none;border:0}
-@media (min-width:768px){#film .dir-film{width:min(calc((100% - 24px)/2),calc(var(--vmax)*9/16))}}
-@media (min-width:1024px){#film .dir-film{width:min(calc((100% - 48px)/3),calc(var(--vmax)*9/16))}}
-#film .dir-fig{flex:none;max-width:none;margin:0}
-#film .dir-film .dir-body{padding:12px 0 0;gap:6px}
-#film .dir-film h2{font-size:1.25rem}
-#film .dir-film p{font-size:.875rem}
-#film .video .frame:has(iframe){transform:none}
+
+/* 3D studio: «More 3D projects» — два вертикальных ролика рядом и на компьютере, и на телефоне */
+.more3d{display:grid;grid-template-columns:repeat(2,minmax(0,min(320px,calc(var(--vmax)*9/16))));gap:24px 16px;margin-top:28px;align-items:start}
+@media (min-width:768px){.more3d{column-gap:24px}}
+.more3d .frame,.more3d .video.tall .frame{width:100%;margin:0;border-radius:10px}
+.more3d .play{width:56px;height:56px;margin:-28px 0 0 -28px}
+.more3d .play::after{left:23px;top:17px;border-width:10px 0 10px 16px}
+@media (max-width:760px){.more3d figcaption strong{font-size:1.0625rem}.more3d .work-card .work-view{padding:8px 9px;letter-spacing:.06em;font-size:.6875rem}}
+/* 3D studio «How I work»: шаги слева, Reel справа */
+.how-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(320px,calc(var(--vmax)*9/16)));gap:32px 56px;align-items:start;margin-top:36px;max-width:980px}
+@media (max-width:760px){.how-cols{grid-template-columns:minmax(0,1fr)}}
+.how-reel .frame{border-radius:10px}
+/* «Обо мне» на главной: на компьютере весь текст и CV под фото, на телефоне — кнопка «Read more» */
+.about-rest{display:flex;flex-direction:column;gap:16px}
+@media (min-width:761px){.about--teaser .about-link{display:none}}
+@media (max-width:760px){.about--teaser .about-rest{display:none}}
+@media (max-width:1023px){.about--teaser .about-cv{display:none}}
