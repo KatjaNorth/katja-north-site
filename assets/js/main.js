@@ -237,6 +237,48 @@
     if (pb) pb.click();
   });
 
+  /* ---------- Карточки с видео: ряды одной высоты. Горизонтальное 16:9 + два вертикальных, три вертикальных или одно на всю ширину ---------- */
+  var cardGrids = [].slice.call(document.querySelectorAll('.work-grid')), laidWidth = 0;
+  function layoutCards() {
+    cardGrids.forEach(function (grid) {
+      var C = grid.clientWidth, desk = window.innerWidth >= 1024, gap = window.innerWidth >= 768 ? 24 : 16;
+      if (!C) return;
+      var vmax = window.innerHeight * (window.innerWidth <= 760 ? 0.6 : 0.75);
+      var list = [].filter.call(grid.children, function (c) { return !c.hidden; });
+      var tall = function (c) { return !!c && c.classList.contains('tall'); };
+      var cols = desk ? 3 : 2;
+      var tw = Math.min((C - (cols - 1) * gap) / cols, vmax * 9 / 16);   // ширина колонки вертикального ролика
+      var put = function (row, widths) {
+        var used = gap * (row.length - 1);
+        row.forEach(function (c, i) {
+          var w = Math.floor(widths[i] * 100) / 100; used += w;
+          c.style.flex = '0 0 ' + w + 'px'; c.style.maxWidth = 'none'; c.style.marginRight = '0';
+          c.classList.toggle('is-narrow', w < 250);
+        });
+        row[row.length - 1].style.marginRight = Math.max(0, C - used - 0.5) + 'px';   // следующая карточка начинает новый ряд
+      };
+      for (var i = 0; i < list.length;) {
+        var three = list.slice(i, i + 3), talls = three.filter(tall).length;
+        if (desk && three.length === 3 && talls === 2) {                 // 16:9 + 9:16 + 9:16: высота 144u у всех
+          var u = Math.min((C - 2 * gap) / 418, vmax / 144);
+          put(three, three.map(function (c) { return (tall(c) ? 81 : 256) * u; }));
+          i += 3;
+        } else if (!tall(list[i])) {
+          put([list[i]], [C]); i += 1;
+        } else {
+          var row = [list[i]];
+          while (row.length < cols && tall(list[i + row.length])) row.push(list[i + row.length]);
+          put(row, row.map(function () { return tw; }));
+          i += row.length;
+        }
+      }
+      grid.classList.add('is-rows');
+    });
+    laidWidth = window.innerWidth;
+  }
+  layoutCards();
+  window.addEventListener('resize', function () { if (window.innerWidth !== laidWidth) layoutCards(); });   // на телефоне прячущаяся адресная строка ряды не дёргает
+
   /* ---------- Страница Cases: фильтр по категориям (адрес /cases/?cat=… сохраняется, без JS видны все работы) ---------- */
   (function () {
     var grid = document.getElementById('work-grid');
@@ -250,6 +292,7 @@
       cards.forEach(function (c) {
         c.hidden = !(cat === 'all' || (' ' + c.getAttribute('data-cats') + ' ').indexOf(' ' + cat + ' ') >= 0);
       });
+      layoutCards();
       pauseInline();                                     // при смене фильтра ролик не должен играть «из-за кулис»
       if (car) car.hidden = !(cat === 'all' || cat === 'animation');       // карусель Maria in Wonderland — в «All» и «Animation»
       chips.forEach(function (c) {
