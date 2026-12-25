@@ -103,8 +103,8 @@
     box.replaceChild(p, b);
     if (mp4) p.play().catch(function () {});
     p.focus({ preventScroll: true });
-    var r = box.getBoundingClientRect();
-    if (r.top < 70 || r.bottom > window.innerHeight - 60) box.scrollIntoView({ block: 'center' });
+    var whole = card || box, r = whole.getBoundingClientRect();   // в кадре должны быть и ролик, и название с кнопкой
+    if (r.top < 70 || r.bottom > window.innerHeight - 60) whole.scrollIntoView({ block: 'center' });
   });
   document.addEventListener('click', function (e) {          // кадр любого ролика (Work, Process) открывает его в окне поверх страницы
     var b = e.target.closest('.play-btn');
