@@ -259,17 +259,17 @@ h3{font-family:var(--display);font-weight:600;font-size:1.5rem;line-height:1.2;c
 .car-track{transition:box-shadow .4s,border-color .4s}
 
 /* ---------- Раздел «Процесс» ---------- */
-.process{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"steps video" "steps note";grid-template-rows:auto 1fr;gap:20px 56px;align-items:start;margin-top:36px}
-.process > .steps{grid-area:steps}
-.process > .video{grid-area:video}
-.process > .process-note{grid-area:note}
+.process{margin-top:36px}
+.process > .steps{max-width:760px}
+.proc-pair{display:grid;grid-template-columns:minmax(0,1fr);gap:32px 24px;margin-top:36px;align-items:start}
+.proc-pair .video{margin:0;min-width:0}
+.proc-pair .video .frame{width:100%;margin:0;border-radius:10px}
+@media (min-width:768px){.proc-pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .steps{list-style:none;counter-reset:st;display:flex;flex-direction:column;gap:14px;margin:0;padding:0}
 .steps li{counter-increment:st;display:grid;grid-template-columns:1.6rem minmax(0,1fr);column-gap:16px;row-gap:4px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .steps li::before{content:counter(st);grid-row:1/3;padding-top:.45em;font-size:.8125rem;font-weight:600;letter-spacing:.16em;color:var(--accent)}
 .steps strong{font-family:var(--display);font-weight:400;font-size:1.5rem;line-height:1.25;color:var(--silver)}
 .steps span{font-size:.9375rem;line-height:1.5;color:var(--accent)}
-.process-note{margin:0;font-size:.9375rem;color:var(--accent)}
-@media (max-width:900px){.process{grid-template-columns:minmax(0,1fr);grid-template-areas:"video" "steps" "note";grid-template-rows:auto;row-gap:24px}}
 
 /* ---------- Окно с роликом поверх страницы (услуги) ---------- */
 html.lb-open{overflow:hidden}
