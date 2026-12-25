@@ -148,7 +148,7 @@
 
 - 2026-12-25 (ветка `claude/brave-noether-4kksi0`, опубликовано по «да» Кати): в «More 3D projects» третьей карточкой Motion Graphics Showreel.
 
-- 2026-12-25 (ветка `claude/brave-noether-4kksi0`, НЕ опубликовано, ждёт «да» Кати): на About в «How I work» два ролика в ряд (процесс и LEGO) под шагами.
+- 2026-12-25 (ветка `claude/brave-noether-4kksi0`, НЕ опубликовано, ждёт «да» Кати): на About в «How I work» шаги слева, LEGO справа; под ними карточка-ссылка на 3D studio (`#how-i-work`), ролик про процесс с About убран.
 
 ## Открыто
 
