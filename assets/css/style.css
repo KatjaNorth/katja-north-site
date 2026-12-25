@@ -268,6 +268,7 @@ h3{font-family:var(--display);font-weight:600;font-size:1.5rem;line-height:1.2;c
 .proc-link img{flex:none;width:200px;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
 .proc-link-body{display:flex;flex:1;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;min-width:0}
 .proc-link-text{flex:1 1 280px;font-size:1.0625rem}
+.proc-link .btn{min-height:0;padding:10px 11px;font-size:.6875rem;line-height:1.45;letter-spacing:.09em}
 .proc-link:hover,.proc-link:focus-visible{border-color:var(--accent);color:var(--text)}
 @media (max-width:600px){.proc-link{flex-direction:column;align-items:stretch;gap:16px}.proc-link img{width:200px;max-width:100%}.proc-link-text{flex-basis:auto}.proc-link-body{flex-direction:column;align-items:flex-start}}
 .steps{list-style:none;counter-reset:st;display:flex;flex-direction:column;gap:14px;margin:0;padding:0}
