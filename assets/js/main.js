@@ -257,7 +257,8 @@
     var best = [], next = [], n = list.length;
     var row = function (i, j) {
       var r = 0; for (var k = i; k < j; k++) r += tall(list[k]) ? 9 / 16 : 16 / 9;
-      var h = Math.min(max, (C - gap * (j - i - 1)) / r);
+      // четыре вертикальных занимают всю ширину, как два горизонтальных (если хватает высоты экрана)
+      var h = Math.min(j - i === 4 ? window.innerHeight - 280 : max, (C - gap * (j - i - 1)) / r);
       return { h: h, free: C - h * r - gap * (j - i - 1) };
     };
     best[n] = 0;
@@ -273,8 +274,10 @@
         if (cost <= best[i] + 1) { best[i] = cost; next[i] = j; }   // при равенстве длинный ряд идёт первым
       }
     }
-    for (var a = 0; a < n; a = next[a]) {
+    for (var a = 0, big = 0; a < n; a = next[a]) {
       var cards = list.slice(a, next[a]), h = row(a, next[a]).h;
+      if (big && cards.every(tall)) h = big;                          // остаток после ряда из четырёх того же размера
+      big = cards.length === 4 ? h : 0;
       put(cards, cards.map(function (c) { return h * (tall(c) ? 9 / 16 : 16 / 9); }));   // неполный ряд стоит слева
     }
   }
