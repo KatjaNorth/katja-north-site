@@ -30,6 +30,7 @@ PAGES = {
     'cases/nordhavn/index.html':           ('da/cases/nordhavn/',        'pm.nordhavn',   'cases'),
     'cases/200-years-of-dress/index.html': ('da/cases/200-years-of-dress/', 'pm.dress', 'cases'),
     '3d-studio/index.html':                ('da/3d-studio/',             'pm.studio',     'studio'),
+    '3d-studio/pure-3d/index.html':        ('da/3d-studio/ren-3d/',      'pm.pure3d',     'studio'),
     'about/index.html':                    ('da/om-mig/',                'pm.about',      'about'),
     'contact/index.html':                  ('da/kontakt/',               'pm.contact',    'contact'),
     'privacy.html':                        ('da/privacy.html',           'privmeta',      None),
@@ -140,6 +141,8 @@ for page, (da_url, meta, nav) in PAGES.items():
     out, n = translate_texts(html, page); total += n
     out = swap_titles(out, page)
     out = out.replace('covers/U9ZX_11K3Z4.webp', 'covers/U9ZX_11K3Z4-da.webp')     # обложка с датским текстом
+    out = out.replace('4DWWkZtSAsU', 'AWWbxc8jkUA')                                 # туториал о тигре: датское видео и обложка
+    out = out.replace('covers/3-GZnMbAYVY.webp', 'covers/3-GZnMbAYVY-da.webp').replace('og/pure-3d.jpg', 'og/pure-3d-da.jpg')
     out = out.replace('Jekaterina_Rogaten_CV.pdf', 'Jekaterina_Rogaten_CV_DA.pdf')     # на датской странице — датское CV
     out = out.replace('aria-label="Play video: ', f'aria-label="{da["ui.play"]}')
     out = re.sub(r'(href=")(/[^"]*)(")', da_href, out)
