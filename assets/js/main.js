@@ -251,8 +251,9 @@
   /* ---------- Карточки с видео: ряды одной высоты. Горизонтальное 16:9 + два вертикальных, три вертикальных или одно на всю ширину ---------- */
   var cardGrids = [].slice.call(document.querySelectorAll('.work-grid')), laidWidth = 0;
   // Cases на компьютере: карточки по порядку делятся на ряды одной высоты так, чтобы пустого места было меньше всего
-  function justify(list, C, gap, put, center, tall) {
-    var max = Math.min(window.innerHeight * 0.6, window.innerHeight - 280);
+  function justify(list, C, gap, put, tall) {                             // правило сетки: .проект/правила/сетка-видео.md
+    // обычная высота — как в ряду «16:9 + два 9:16»; выше неё видео не растёт, даже если оно в ряду одно
+    var max = Math.min(window.innerHeight * 0.6, window.innerHeight - 280, (C - 2 * gap) / (16 / 9 + 9 / 8));
     var best = [], next = [], n = list.length;
     var row = function (i, j) {
       var r = 0; for (var k = i; k < j; k++) r += tall(list[k]) ? 9 / 16 : 16 / 9;
@@ -262,16 +263,17 @@
     best[n] = 0;
     for (var i = n - 1; i >= 0; i--) {
       best[i] = Infinity;
-      for (var j = i + 1; j <= n; j++) {
+      for (var j = i + 1; j <= Math.min(n, i + 3); j++) {
         var w = row(i, j), narrow = list.slice(i, j).some(tall);   // ряд только из горизонтальных можно сделать чуть ниже
         if (j > i + 1 && w.h < Math.min(narrow ? 290 : 250, max)) continue;
-        var cost = w.free * w.free + 400 + best[j];
-        if (cost < best[i]) { best[i] = cost; next[i] = j; }
+        // сначала как можно меньше неполных рядов, потом как можно меньше одиночных видео
+        var cost = (w.free > 2 ? 1e7 + (j === i + 1 ? 1e6 : 0) : 0) + w.free * w.free + best[j];
+        if (cost <= best[i] + 1) { best[i] = cost; next[i] = j; }   // при равенстве длинный ряд идёт первым
       }
     }
     for (var a = 0; a < n; a = next[a]) {
       var cards = list.slice(a, next[a]), h = row(a, next[a]).h;
-      put(cards, cards.map(function (c) { return h * (tall(c) ? 9 / 16 : 16 / 9); })); center(cards);
+      put(cards, cards.map(function (c) { return h * (tall(c) ? 9 / 16 : 16 / 9); }));   // неполный ряд стоит слева
     }
   }
   function layoutCards() {
@@ -301,7 +303,7 @@
         list.forEach(function (c) { put([c], [tall(c) ? Math.min(C, vmax * 9 / 16) : C]); center([c]); });
         grid.classList.add('is-rows'); return;
       }
-      if (grid.id === 'work-grid' && desk) { justify(list, C, gap, put, center, tall); grid.classList.add('is-rows'); return; }
+      if (grid.id === 'work-grid' && desk) { justify(list, C, gap, put, tall); grid.classList.add('is-rows'); return; }
       for (var i = 0; i < list.length;) {
         var three = list.slice(i, i + 3), talls = three.filter(tall).length;
         if (desk && three.length === 3 && talls === 2) {                 // 16:9 + 9:16 + 9:16: высота 144u у всех
