@@ -160,6 +160,8 @@
 
 - 2026-12-27 (ветка `claude/brave-noether-4kksi0`, опубликовано по «да» Кати): на `/koncepter/` первым добавлен концепт «One bike. Six years. (Cykelexperten)», YouTube `ZAF8S9-x-rM`, обложка — кадр «ÅR 6».
 
+- 2026-12-27 (ветка `claude/brave-noether-4kksi0`, опубликовано по «да» Кати): тигр первой карточкой в «More 3D projects» (`3-GZnMbAYVY`), страница туториала `/3d-studio/pure-3d/` и `/da/3d-studio/ren-3d/` (EN `4DWWkZtSAsU`, DA `AWWbxc8jkUA`, вне меню), карточка туториала в Cases. Motion Graphics Showreel оставлен в блоке отдельной строкой — Катя велела публиковать «как есть».
+
 ## Открыто
 
 - 2026-12-25: обложку Motion Graphics Showreel на 3D studio Катя нарисует сама (сейчас старая, со словом LEGO, оставлена по её решению). Обложка должна раскрывать суть ролика.
