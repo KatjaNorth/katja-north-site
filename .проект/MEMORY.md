@@ -158,7 +158,7 @@
 
 - 2026-12-25 (ветка `claude/brave-noether-4kksi0`, опубликовано по «да» Кати; плашка полупрозрачная синяя): на первом экране плашка «3D project / 3D-projekt» — ссылка на кейс Nordhavn (пометка «fiktivt» на главной убрана по решению Кати, в кейсе осталась); затемнение снизу сильнее.
 
-- 2026-12-27 (ветка `claude/brave-noether-4kksi0`, НЕ опубликовано, ждёт «да» Кати): на `/koncepter/` первым добавлен концепт «One bike. Six years. (Cykelexperten)», YouTube `ZAF8S9-x-rM`, обложка — кадр «ÅR 6».
+- 2026-12-27 (ветка `claude/brave-noether-4kksi0`, опубликовано по «да» Кати): на `/koncepter/` первым добавлен концепт «One bike. Six years. (Cykelexperten)», YouTube `ZAF8S9-x-rM`, обложка — кадр «ÅR 6».
 
 ## Открыто
 
