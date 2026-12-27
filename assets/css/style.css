@@ -919,7 +919,12 @@ video.inline-player{object-fit:contain}
 .pure3d .steps{margin:0}
 .p3-end{margin:44px 0 18px;text-align:center;font-size:clamp(1.75rem,4vw,2.75rem)}
 .p3-cta{margin:0;text-align:center}
-@media (min-width:1024px){.p3-two{grid-template-columns:minmax(0,11fr) minmax(0,9fr);column-gap:48px;align-items:start}}
+@media (min-width:1024px){   /* компьютер: как «How I work» на 3D studio — шаги слева (45%), видео справа (55%) по центру высоты списка */
+  .p3-two{grid-template-columns:minmax(0,9fr) minmax(0,11fr);column-gap:48px;align-items:center;margin-top:20px}
+  .p3-two .steps{grid-column:1;grid-row:1}
+  .p3-two .p3-film{grid-column:2;grid-row:1;position:relative}
+  .p3-film figcaption{position:absolute;left:0;right:0;top:100%}
+}
 
 /* ---------- Главная: тигр и туториал в одну строку между клиентскими работами и LEGO ---------- */
 .pair{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:24px}
