@@ -263,11 +263,13 @@
     best[n] = 0;
     for (var i = n - 1; i >= 0; i--) {
       best[i] = Infinity;
-      for (var j = i + 1; j <= Math.min(n, i + 3); j++) {
+      for (var j = i + 1; j <= Math.min(n, i + 4); j++) {
+        var four = j - i === 4;                                        // четыре в ряд — только вертикальные
+        if (four && !list.slice(i, j).every(tall)) continue;
         var w = row(i, j), narrow = list.slice(i, j).some(tall);   // ряд только из горизонтальных можно сделать чуть ниже
         if (j > i + 1 && w.h < Math.min(narrow ? 290 : 250, max)) continue;
         // сначала как можно меньше неполных рядов, потом как можно меньше одиночных видео
-        var cost = (w.free > 2 ? 1e7 + (j === i + 1 ? 1e6 : 0) : 0) + w.free * w.free + best[j];
+        var cost = (w.free > 2 && !four ? 1e7 + (j === i + 1 ? 1e6 : 0) + w.free * w.free : 0) + best[j];
         if (cost <= best[i] + 1) { best[i] = cost; next[i] = j; }   // при равенстве длинный ряд идёт первым
       }
     }
