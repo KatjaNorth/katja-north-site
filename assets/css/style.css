@@ -896,7 +896,7 @@ video.inline-player{object-fit:contain}
    Компьютер: три в ряд одной высоты (9:16 + 9:16 + 16:9); планшет: два вертикальных и Showreel под ними; телефон: в столбик */
 .more3d .video{min-width:0}
 @media (min-width:768px) and (max-width:1023px){.more3d .video.wide{grid-column:1/-1}}
-@media (min-width:1024px){.more3d{grid-template-columns:minmax(0,256fr) minmax(0,81fr) minmax(0,81fr);align-items:stretch}.more3d .work-card{display:flex;flex-direction:column}.more3d .work-card .frame{flex:none}.more3d .work-card figcaption{flex:1;display:flex;flex-direction:column}.more3d .work-card .work-view{margin-top:auto}.more3d .work-card figcaption > span{margin-bottom:10px}}
+@media (min-width:1024px){.more3d{grid-template-columns:calc((100% - 24px) * 81 / 337) minmax(0,1fr) calc((100% - 24px) * 81 / 337);align-items:stretch}.more3d .work-card{display:flex;flex-direction:column}.more3d .work-card .frame{flex:none}.more3d .work-card figcaption{flex:1;display:flex;flex-direction:column}.more3d .work-card .work-view{margin-top:auto}.more3d .work-card figcaption > span{margin-bottom:10px}}
 @media (max-width:767px){
   .more3d{grid-template-columns:minmax(0,1fr);justify-items:center}
   .more3d .video.tall{width:min(100%,calc(var(--vmax)*9/16))}
@@ -937,3 +937,10 @@ video.inline-player{object-fit:contain}
 .pair .work-card figcaption > span{margin-bottom:12px}
 .pair .work-card .work-view{margin-top:auto}
 @media (min-width:768px){.pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* «More 3D projects»: два ряда по две карточки (16:9 + 9:16, затем 9:16 + 16:9), видео одной высоты */
+@media (min-width:1024px){
+  .more3d .work-card:nth-child(1){grid-area:1/1/2/3}
+  .more3d .work-card:nth-child(2){grid-area:1/3}
+  .more3d .work-card:nth-child(3){grid-area:2/1}
+  .more3d .work-card:nth-child(4){grid-area:2/2/3/4}
+}
