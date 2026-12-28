@@ -292,7 +292,6 @@
       if (!C) return;
       var vmax = window.innerHeight * (window.innerWidth <= 760 ? 0.6 : 0.75);
       var list = [].filter.call(grid.children, function (c) { return !c.hidden; });
-      list.sort(function (a, b) { return (+a.style.order || 0) - (+b.style.order || 0); });   // порядок, заданный фильтром
       var tall = function (c) { return !!c && c.classList.contains('tall'); };
       var cols = desk ? 3 : 2;
       var tw = Math.min((C - (cols - 1) * gap) / cols, vmax * 9 / 16);   // ширина колонки вертикального ролика
@@ -352,7 +351,6 @@
       if (known.indexOf(cat) < 0) cat = 'all';
       cards.forEach(function (c) {
         c.hidden = !(cat === 'all' || (' ' + c.getAttribute('data-cats') + ' ').indexOf(' ' + cat + ' ') >= 0);
-        c.style.order = c.getAttribute('data-last') === cat ? '1' : '';   // в этом фильтре карточка идёт последней
       });
       layoutCards();
       pauseInline();                                     // при смене фильтра ролик не должен играть «из-за кулис»
