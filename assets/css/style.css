@@ -345,6 +345,8 @@ html.lb-open{overflow:hidden}
 .concepts .video figcaption strong{font-size:1.125rem}
 .concept-foot{grid-column:span 2;align-self:end;margin:0;max-width:62ch;color:var(--silver)}
 .concepts ~ .back{margin-top:40px}
+/* компьютер: по сетке — четыре вертикальных обычной высоты, крайние по краям (правило: .проект/правила/сетка-видео.md) */
+@media (min-width:1024px){.concepts{grid-template-columns:repeat(4,min(calc((100% - 48px)*81/418),33.75vh,calc(56.25vh - 157px)));justify-content:space-between}}
 .credit{font-size:.8125rem;color:var(--accent)}
 .credit a{color:var(--silver);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
 .credit a:hover{color:var(--text)}
@@ -808,6 +810,13 @@ video.inline-player{object-fit:contain}
 .duo button.work-view{font-family:inherit;line-height:inherit;cursor:pointer;border-radius:0}
 @media (min-width:1024px){
   .duo{grid-template-columns:minmax(0,256fr) minmax(0,81fr);max-width:calc((100svh - 250px)*337/144 + 24px)}
+  .duo .video.tall{width:auto;justify-self:stretch}
+}
+@media (min-width:768px) and (max-width:1023px){   /* планшет: одно вертикальное того же размера, что в паре, слева */
+  .duo .video.tall{width:min(calc((100% - 24px)/2),calc(var(--vmax)*9/16));justify-self:start}
+}
+@media (min-width:768px) and (max-width:1023px) and (min-height:600px){   /* планшет: горизонтальное и вертикальное помещаются в один ряд */
+  .duo{grid-template-columns:minmax(0,256fr) minmax(0,81fr)}
   .duo .video.tall{width:auto;justify-self:stretch}
 }
 
