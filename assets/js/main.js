@@ -250,13 +250,16 @@
 
   /* ---------- Карточки с видео: ряды одной высоты. Горизонтальное 16:9 + два вертикальных, три вертикальных или одно на всю ширину ---------- */
   var cardGrids = [].slice.call(document.querySelectorAll('.work-grid')), laidWidth = 0;
+  // ширина к высоте: карусель 4:5, вертикальное 9:16, горизонтальное 16:9
+  var isCar = function (c) { return !!c && c.classList.contains('carousel-card'); };
+  var ratio = function (c) { return isCar(c) ? 4 / 5 : c.classList.contains('tall') ? 9 / 16 : 16 / 9; };
   // Cases на компьютере: карточки по порядку делятся на ряды одной высоты так, чтобы пустого места было меньше всего
   function justify(list, C, gap, put, tall) {                             // правило сетки: .проект/правила/сетка-видео.md
     // обычная высота — как в ряду «16:9 + два 9:16»; выше неё видео не растёт, даже если оно в ряду одно
     var max = Math.min(window.innerHeight * 0.6, window.innerHeight - 280, (C - 2 * gap) / (16 / 9 + 9 / 8));
     var best = [], next = [], n = list.length;
     var row = function (i, j) {
-      var r = 0; for (var k = i; k < j; k++) r += tall(list[k]) ? 9 / 16 : 16 / 9;
+      var r = 0; for (var k = i; k < j; k++) r += ratio(list[k]);
       var h = Math.min(max, (C - gap * (j - i - 1)) / r);
       return { h: h, free: C - h * r - gap * (j - i - 1) };
     };
@@ -266,7 +269,7 @@
       for (var j = i + 1; j <= Math.min(n, i + 4); j++) {
         var four = j - i === 4;                                        // четыре в ряд — только вертикальные
         if (four && !list.slice(i, j).every(tall)) continue;
-        var w = row(i, j), narrow = list.slice(i, j).some(tall);   // ряд только из горизонтальных можно сделать чуть ниже
+        var w = row(i, j), narrow = list.slice(i, j).some(function (c) { return ratio(c) < 1; });   // ряд только из горизонтальных можно сделать чуть ниже
         if (j > i + 1 && w.h < Math.min(narrow ? 290 : 250, max)) continue;
         // сначала как можно меньше неполных рядов, потом как можно меньше одиночных видео
         var cost = (w.free > 2 && !four ? 1e7 + (j === i + 1 ? 1e6 : 0) + w.free * w.free : 0) + best[j];
@@ -275,7 +278,7 @@
     }
     for (var a = 0; a < n; a = next[a]) {
       var cards = list.slice(a, next[a]), h = row(a, next[a]).h;
-      put(cards, cards.map(function (c) { return h * (tall(c) ? 9 / 16 : 16 / 9); }));   // неполный ряд стоит слева
+      put(cards, cards.map(function (c) { return h * ratio(c); }));   // неполный ряд стоит слева
       if (cards.length === 4) {                                       // четыре вертикальных: крайние по краям, просветы равные
         var free = Math.max(0, row(a, next[a]).free - 1);
         cards.forEach(function (c, i) { c.style.marginRight = i < 3 ? free / 3 + 'px' : '0'; });
@@ -306,7 +309,7 @@
       };
       list.forEach(function (c) { c.style.marginLeft = ''; });
       if (grid.id === 'work-grid' && window.innerWidth < 768) {          // Cases на телефоне: карточки друг под другом
-        list.forEach(function (c) { put([c], [tall(c) ? Math.min(C, vmax * 9 / 16) : C]); center([c]); });
+        list.forEach(function (c) { put([c], [ratio(c) < 1 ? Math.min(C, vmax * ratio(c)) : C]); center([c]); });
         grid.classList.add('is-rows'); return;
       }
       if (grid.id === 'work-grid' && desk) { justify(list, C, gap, put, tall); grid.classList.add('is-rows'); return; }
@@ -316,12 +319,14 @@
           var u = Math.min((C - 2 * gap) / 418, vmax / 144);
           put(three, three.map(function (c) { return (tall(c) ? 81 : 256) * u; }));
           i += 3;
-        } else if (!tall(list[i])) {
+        } else if (ratio(list[i]) > 1) {
           put([list[i]], [C]); i += 1;
         } else {
           var row = [list[i]];
-          while (row.length < cols && tall(list[i + row.length])) row.push(list[i + row.length]);
-          put(row, row.map(function () { return tw; }));
+          while (row.length < cols && list[i + row.length] && ratio(list[i + row.length]) < 1) row.push(list[i + row.length]);
+          var sum = row.reduce(function (a, c) { return a + ratio(c); }, 0);
+          var rh = Math.min(tw * 16 / 9, (C - gap * (row.length - 1)) / sum);   // общая высота ряда
+          put(row, row.map(function (c) { return row.length === 1 ? Math.min(rh * ratio(c), tw) : rh * ratio(c); }));   // одна в ряду — не шире обычной колонки
           i += row.length;
         }
       }

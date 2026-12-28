@@ -877,7 +877,13 @@ video.inline-player{object-fit:contain}
   #work-grid .work-card figcaption > span{margin-bottom:12px}
   #work-grid.work-grid .work-card .work-view{padding:10px 11px;font-size:.6875rem;letter-spacing:.09em;white-space:nowrap}
 }
-#carousel:empty{position:absolute}
+/* карточка-карусель в сетке Cases: 4:5, той же высоты, что и ряд */
+.work-grid .carousel-card{flex:.8 1 220px;max-width:300px;margin:0;display:flex;flex-direction:column}
+.carousel-card .car-box{position:relative}
+.carousel-card .carousel{max-width:none}
+.carousel-card .car-track{border-radius:10px;box-shadow:0 0 34px -8px rgba(var(--glow),.55)}
+.carousel-card .car-dots{display:none}   /* на слайдах есть своя полоска прогресса и номер */
+.carousel-card figcaption{max-width:none;text-align:left}
 #work-grid .work-card figcaption > span:has(+ .ver-tag){margin-bottom:0}
 
 /* Nordhavn, «My role»: на компьютере текст слева, ролик о процессе справа; на узких экранах заголовок, текст, ролик */
