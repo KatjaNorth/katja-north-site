@@ -345,6 +345,7 @@ html.lb-open{overflow:hidden}
 .concepts .video figcaption strong{font-size:1.125rem}
 .concept-foot{grid-column:span 2;align-self:end;margin:0;max-width:62ch;color:var(--silver)}
 .concepts ~ .back{margin-top:40px}
+@media (min-width:1024px){.concept-foot{grid-column:span 1}}   /* 11 роликов: строка стоит в свободной четвёртой ячейке */
 /* компьютер: по сетке — четыре вертикальных обычной высоты, крайние по краям (правило: .проект/правила/сетка-видео.md) */
 @media (min-width:1024px){.concepts{grid-template-columns:repeat(4,min(calc((100% - 48px)*81/418),33.75vh,calc(56.25vh - 157px)));justify-content:space-between}}
 .credit{font-size:.8125rem;color:var(--accent)}
