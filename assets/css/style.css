@@ -815,6 +815,10 @@ video.inline-player{object-fit:contain}
 @media (min-width:768px) and (max-width:1023px){   /* планшет: одно вертикальное того же размера, что в паре, слева */
   .duo .video.tall{width:min(calc((100% - 24px)/2),calc(var(--vmax)*9/16));justify-self:start}
 }
+@media (min-width:768px) and (max-width:1023px) and (min-height:600px){   /* планшет: горизонтальное и вертикальное помещаются в один ряд */
+  .duo{grid-template-columns:minmax(0,256fr) minmax(0,81fr)}
+  .duo .video.tall{width:auto;justify-self:stretch}
+}
 
 /* ---------- Кнопки: заметные на тёмном фоне, в той же сине-серебристой гамме ---------- */
 :root{--btn-top:#6F9BE0;--btn-mid:#4470BC;--btn-bot:#2F5AA8;--btn-line:#A9C4F0;--btn-glow:0 0 16px rgba(111,155,224,.3)}
