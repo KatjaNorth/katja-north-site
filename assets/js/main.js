@@ -473,6 +473,13 @@
   }
   var mainCar = document.querySelector('.carousel');
   if (mainCar) initCarousel(mainCar, document.querySelector('.car-dots'), false);
+  // карточка-карусель: нажатие на слайд (или Enter) открывает её крупно поверх страницы
+  var carCard = document.querySelector('.carousel-card .car-track');
+  if (carCard) {
+    var big = function (e) { if (!e.target.closest('button')) openCarouselLightbox(carCard); };
+    carCard.addEventListener('click', big);
+    carCard.addEventListener('keydown', function (e) { if (e.key === 'Enter') big(e); });
+  }
 
 
   /* ---------- Плавное появление блоков при прокрутке (только прозрачность и сдвиг; без JS, при экономии и «меньше движения» всё видно сразу) ---------- */
