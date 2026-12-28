@@ -269,6 +269,7 @@
       for (var j = i + 1; j <= Math.min(n, i + 4); j++) {
         var four = j - i === 4;                                        // четыре в ряд — только вертикальные
         if (four && !list.slice(i, j).every(tall)) continue;
+        if (list.slice(i, j).some(isCar) && list.slice(i, j).some(function (c) { return ratio(c) > 1; })) continue;   // карусель не делит ряд с горизонтальным: ряд стал бы ниже обычного
         var w = row(i, j), narrow = list.slice(i, j).some(function (c) { return ratio(c) < 1; });   // ряд только из горизонтальных можно сделать чуть ниже
         if (j > i + 1 && w.h < Math.min(narrow ? 290 : 250, max)) continue;
         // сначала как можно меньше неполных рядов, потом как можно меньше одиночных видео
