@@ -269,6 +269,7 @@
       for (var j = i + 1; j <= Math.min(n, i + 4); j++) {
         var four = j - i === 4;                                        // четыре в ряд — только вертикальные
         if (four && !list.slice(i, j).every(tall)) continue;
+        if (list.slice(i, j).some(isCar) && list.slice(i, j).some(function (c) { return ratio(c) > 1; })) continue;   // карусель не делит ряд с горизонтальным: ряд стал бы ниже обычного
         var w = row(i, j), narrow = list.slice(i, j).some(function (c) { return ratio(c) < 1; });   // ряд только из горизонтальных можно сделать чуть ниже
         if (j > i + 1 && w.h < Math.min(narrow ? 290 : 250, max)) continue;
         // сначала как можно меньше неполных рядов, потом как можно меньше одиночных видео
@@ -291,6 +292,7 @@
       if (!C) return;
       var vmax = window.innerHeight * (window.innerWidth <= 760 ? 0.6 : 0.75);
       var list = [].filter.call(grid.children, function (c) { return !c.hidden; });
+      list.sort(function (a, b) { return (+a.style.order || 0) - (+b.style.order || 0); });   // порядок, заданный фильтром
       var tall = function (c) { return !!c && c.classList.contains('tall'); };
       var cols = desk ? 3 : 2;
       var tw = Math.min((C - (cols - 1) * gap) / cols, vmax * 9 / 16);   // ширина колонки вертикального ролика
@@ -350,6 +352,7 @@
       if (known.indexOf(cat) < 0) cat = 'all';
       cards.forEach(function (c) {
         c.hidden = !(cat === 'all' || (' ' + c.getAttribute('data-cats') + ' ').indexOf(' ' + cat + ' ') >= 0);
+        c.style.order = c.getAttribute('data-last') === cat ? '1' : '';   // в этом фильтре карточка идёт последней
       });
       layoutCards();
       pauseInline();                                     // при смене фильтра ролик не должен играть «из-за кулис»
