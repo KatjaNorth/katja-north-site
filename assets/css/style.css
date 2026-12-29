@@ -961,3 +961,4 @@ video.inline-player{object-fit:contain}
   .more3d .work-card:nth-child(3){grid-area:2/1}
   .more3d .work-card:nth-child(4){grid-area:2/2/3/4}
 }
+video{-webkit-touch-callout:none}   /* долгое нажатие на ролик не открывает меню «сохранить» (iPhone) */
