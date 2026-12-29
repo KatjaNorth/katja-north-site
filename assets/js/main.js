@@ -82,12 +82,19 @@
       f.removeAttribute('data-new');
     });
   });
+  // свои ролики (mp4): без кнопки «скачать», без картинки в картинке и без меню по правой кнопке
+  function guardVideo(v) {
+    v.setAttribute('controlsList', 'nodownload');
+    v.setAttribute('disablePictureInPicture', '');
+    v.setAttribute('oncontextmenu', 'return false');
+    return v;
+  }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('.inline-play');
     if (!b) return;
     var box = b.parentNode, mp4 = b.getAttribute('data-mp4'), title = b.getAttribute('data-title'), img = b.querySelector('img'), p;
     if (mp4) {
-      p = document.createElement('video');
+      p = guardVideo(document.createElement('video'));
       p.controls = true; p.preload = 'none'; p.setAttribute('playsinline', ''); p.poster = img.getAttribute('src'); p.src = mp4;
     } else {
       p = buildPlayer(b.getAttribute('data-yt'), title);
@@ -164,7 +171,7 @@
     var mp4 = btn.getAttribute('data-mp4');            // свой файл (кейс Nordhavn): обычный плеер браузера; YouTube — через iframe
     var player;
     if (mp4) {
-      player = document.createElement('video');
+      player = guardVideo(document.createElement('video'));
       player.controls = true; player.autoplay = true; player.preload = 'metadata'; player.setAttribute('playsinline', '');
       if (cover) player.poster = cover.getAttribute('src');
       player.src = mp4;
@@ -586,7 +593,7 @@
     var box = document.createElement('div'); box.className = 'lb-film';
     var tabs = document.createElement('div'); tabs.className = 'lb-tabs';
     var frame = document.createElement('div');
-    var video = document.createElement('video');
+    var video = guardVideo(document.createElement('video'));
     video.controls = true; video.autoplay = true; video.setAttribute('playsinline', '');
     frame.appendChild(video);
     var buttons = [['film', 'Film 16:9', 'wide'], ['reel', 'Reel 9:16', 'tall']].map(function (k) {
