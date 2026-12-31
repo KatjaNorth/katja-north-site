@@ -960,5 +960,15 @@ video.inline-player{object-fit:contain}
   .more3d .work-card:nth-child(2){grid-area:1/3}
   .more3d .work-card:nth-child(3){grid-area:2/1}
   .more3d .work-card:nth-child(4){grid-area:2/2/3/4}
+  .more3d .work-card:nth-child(5){grid-area:3/1/4/3}        /* третий ряд как первый: горизонтальное слева */
+  .more3d .work-card:nth-child(6){grid-area:3/3}
 }
 video{-webkit-touch-callout:none}   /* долгое нажатие на ролик не открывает меню «сохранить» (iPhone) */
+
+/* кейс ISKRYSTAL */
+.isk-shots{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.isk-shots figure{margin:0}
+.isk-shots img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.isk-shots figcaption{font-size:.8125rem;line-height:1.45;color:var(--text);margin-top:8px}
+@media (max-width:760px){.isk-shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.isk-facts{margin-bottom:32px}
