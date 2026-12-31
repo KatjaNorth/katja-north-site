@@ -75,10 +75,11 @@ opts.forEach((b,i)=>b.onclick=()=>change(i));by('pack').onclick=()=>{paired=!pai
 by('wipe').oninput=e=>by('proof').style.setProperty('--split',e.target.value+'%');
 by('front').onclick=()=>{front=!front;by('real').src=front?'img/Front.webp':'img/Studio.webp';paintStudy(front,wire);labels()};
 by('wire').onclick=()=>{wire=!wire;paintStudy(front,wire);labels()};
+const yt=id=>'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1';
 const modal=by('modal'),content=by('content');
 function show(tag,src){clearInterval(opening);opening=0;stop();document.querySelector('#fluid video').pause();let el=document.createElement(tag);if(tag==='video'){el.setAttribute('controlsList','nodownload');el.setAttribute('disablePictureInPicture','');el.setAttribute('oncontextmenu','return false');el.controls=true;el.playsInline=true;el.autoplay=true}
- if(tag==='iframe'){el.title='ISKRYSTAL 3D';el.allowFullscreen=true}el.src=src;content.replaceChildren(el);modal.showModal()}
-by('watch').onclick=()=>show('video','/assets/video/iskrystal/film.mp4');by('try').onclick=()=>show('iframe','explore-'+document.documentElement.lang+'.html?v=23');
+ if(tag==='iframe'){el.title='ISKRYSTAL 3D';el.allowFullscreen=true;el.allow='autoplay; fullscreen; encrypted-media; picture-in-picture'}el.src=src;content.replaceChildren(el);modal.showModal()}
+by('watch').onclick=()=>show('iframe',yt('cllUrSwf7Ds'));by('try').onclick=()=>show('iframe','explore-'+document.documentElement.lang+'.html?v=23');
 by('viewPair').onclick=()=>show('img','img/Duo41.webp');
 by('close').onclick=()=>modal.close();modal.onclose=()=>content.replaceChildren();
 document.addEventListener('visibilitychange',()=>{if(document.hidden){clearInterval(opening);opening=0;stop()}});
@@ -86,7 +87,7 @@ if(motionOK){let pending=false;const hero=by('hero');function move(){pending=fal
 
 by('moviebox').onclick=()=>show('video','Unveil_15.mp4');
 by('bts').onclick=()=>show('video','Process_24.mp4');
-by('reel').onclick=()=>show('video','/assets/video/iskrystal/reel.mp4');by('sixsec').onclick=()=>show('video','ISKRYSTAL_6s.mp4');
+by('reel').onclick=()=>show('iframe',yt('StHUzlwyrOU'));by('sixsec').onclick=()=>show('video','ISKRYSTAL_6s.mp4');
 
 by('detailfilm').onclick=()=>show('video','ISKRYSTAL_Macro_10.mp4');by('insert').onclick=()=>show('img','img/Tray04.webp');
 
