@@ -29,6 +29,7 @@ PAGES = {
     'cases/carlsberg/index.html':          ('da/cases/carlsberg/',       'pm.carlsberg',  'cases'),
     'cases/nordhavn/index.html':           ('da/cases/nordhavn/',        'pm.nordhavn',   'cases'),
     'cases/200-years-of-dress/index.html': ('da/cases/200-years-of-dress/', 'pm.dress', 'cases'),
+    'cases/iskrystal/index.html':          ('da/cases/iskrystal/',      'pm.iskrystal', 'cases'),
     '3d-studio/index.html':                ('da/3d-studio/',             'pm.studio',     'studio'),
     '3d-studio/pure-3d/index.html':        ('da/3d-studio/ren-3d/',      'pm.pure3d',     'studio'),
     'about/index.html':                    ('da/om-mig/',                'pm.about',      'about'),
@@ -70,6 +71,7 @@ def da_href(m):
     mm = re.match(r'(/[^?#]*)(.*)$', val, re.S)
     path, rest = mm.group(1), mm.group(2)
     new_path = EN2DA.get(path, path)
+    if path == '/cases/iskrystal/experience/' and rest == '?lang=en': rest = '?lang=da'
     if path == '/cases/nordhavn/tour/' and rest == '?lang=en': rest = '?lang=da'      # тур один для обоих языков, язык задаёт параметр
     if new_path == '/da/3d-studio/' and rest == '#homes': rest = '#bolig'
     if new_path == '/da/om-mig/' and rest == '#process': rest = '#proces'      # на датской странице якорь называется #proces
