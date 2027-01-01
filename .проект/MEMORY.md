@@ -187,7 +187,7 @@
 
 - 2027-01-01: по «Опубликуй ряд» Кати опубликовано: на главной в ряд с LEGO и фильмом KN добавлен ISKRYSTAL · Reel с кнопкой на кейс (16:9 + два 9:16); в Cases и 3D studio Reel остаётся.
 
-- 2027-01-01 (НЕ опубликовано, ждёт «да» Кати): 3D studio «More 3D projects»: ряд ISKRYSTAL Film + тигр, ряд платье + Motion Graphics + From 3D; ISKRYSTAL Reel из блока убран.
+- 2027-01-01: по «Опубликуй 3D» Кати опубликовано: 3D studio «More 3D projects»: ряд ISKRYSTAL Film + тигр, ряд платье + Motion Graphics + From 3D; ISKRYSTAL Reel из блока убран.
 
 ## Открыто
 
