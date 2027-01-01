@@ -142,6 +142,7 @@ for page, (da_url, meta, nav) in PAGES.items():
     (root / page).write_text(html, encoding='utf-8')            # английская страница с актуальными шапкой и подвалом
     out, n = translate_texts(html, page); total += n
     out = swap_titles(out, page)
+    out = out.replace('iskrystal/cover-film.webp', 'iskrystal/cover-film-da.webp').replace('iskrystal/cover-reel.webp', 'iskrystal/cover-reel-da.webp')
     out = out.replace('covers/U9ZX_11K3Z4.webp', 'covers/U9ZX_11K3Z4-da.webp')     # обложка с датским текстом
     out = out.replace('4DWWkZtSAsU', 'AWWbxc8jkUA')                                 # туториал о тигре: датское видео и обложка
     out = out.replace('covers/3-GZnMbAYVY.webp', 'covers/3-GZnMbAYVY-da.webp').replace('og/pure-3d.jpg', 'og/pure-3d-da.jpg')

@@ -993,3 +993,6 @@ video{-webkit-touch-callout:none}   /* долгое нажатие на роли
   .duo.duo--three .video.tall{width:auto;justify-self:stretch}
 }
 @media (max-width:760px){.duo.duo--three .video.tall figcaption strong{font-size:1.0625rem}.duo.duo--three .work-view{padding:8px 9px;letter-spacing:.06em;font-size:.6875rem}}
+
+/* обложка фильма ISKRYSTAL: ▶ ниже центра, чтобы не закрывал заголовок */
+.frame img[src*="iskrystal/cover-film"] + .play{top:82%}
