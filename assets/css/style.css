@@ -972,3 +972,22 @@ video{-webkit-touch-callout:none}   /* долгое нажатие на роли
 .isk-shots figcaption{font-size:.8125rem;line-height:1.45;color:var(--text);margin-top:8px}
 @media (max-width:760px){.isk-shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .isk-facts{margin-bottom:32px}
+
+/* главная: ряд «LEGO + фильм KN + Reel ISKRYSTAL» — 16:9 и два 9:16 одной высоты */
+.duo.duo--three .work-card{display:flex;flex-direction:column;min-width:0}
+.duo.duo--three figcaption{flex:1;display:flex;flex-direction:column}
+.duo.duo--three figcaption > span{margin-bottom:10px}
+.duo.duo--three .work-view{margin-top:auto;align-self:flex-start}
+@media (max-width:1023px){
+  .duo.duo--three{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none;gap:24px 16px;align-items:stretch}
+  .duo.duo--three .video.wide{grid-column:1/-1}
+  .duo.duo--three .video.tall{width:100%;justify-self:stretch}
+}
+@media (min-width:768px) and (max-width:1023px){
+  .duo.duo--three{column-gap:24px}
+}
+@media (min-width:1024px){
+  .duo.duo--three{grid-template-columns:minmax(0,256fr) minmax(0,81fr) minmax(0,81fr);max-width:calc((100svh - 250px)*418/144 + 48px);align-items:stretch}
+  .duo.duo--three .video.tall{width:auto;justify-self:stretch}
+}
+@media (max-width:760px){.duo.duo--three .video.tall figcaption strong{font-size:1.0625rem}.duo.duo--three .work-view{padding:8px 9px;letter-spacing:.06em;font-size:.6875rem}}
