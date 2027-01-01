@@ -954,14 +954,16 @@ video.inline-player{object-fit:contain}
 .pair .work-card figcaption > span{margin-bottom:12px}
 .pair .work-card .work-view{margin-top:auto}
 @media (min-width:768px){.pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* «More 3D projects»: два ряда по две карточки (16:9 + 9:16, затем 9:16 + 16:9), видео одной высоты */
+/* «More 3D projects»: сверху два 16:9, под ними 9:16 + 16:9 + 9:16 (выбор Кати 2027-01-01) */
+@media (max-width:1023px){.more3d .work-card:nth-child(4){order:1}}   /* планшет и телефон: вертикальные рядом, Showreel после них */
 @media (min-width:1024px){
+  .more3d{grid-template-columns:calc((100% - 48px) * 81 / 418) minmax(0,1fr) minmax(0,1fr) calc((100% - 48px) * 81 / 418)}
   .more3d .work-card:nth-child(1){grid-area:1/1/2/3}
-  .more3d .work-card:nth-child(2){grid-area:1/3}
+  .more3d .work-card:nth-child(2){grid-area:1/3/2/5}
   .more3d .work-card:nth-child(3){grid-area:2/1}
   .more3d .work-card:nth-child(4){grid-area:2/2/3/4}
-  .more3d .work-card:nth-child(5){grid-area:3/1/4/3}        /* третий ряд как первый: горизонтальное слева */
-  .more3d .work-card:nth-child(6){grid-area:3/3}
+  .more3d .work-card:nth-child(5){grid-area:2/4}
+  .more3d figcaption strong{margin-bottom:8px}   /* кнопка не прилипает к названию */
 }
 video{-webkit-touch-callout:none}   /* долгое нажатие на ролик не открывает меню «сохранить» (iPhone) */
 
