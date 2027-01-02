@@ -191,7 +191,7 @@
 
 - 2027-01-01: по «Опубликуй обложки» Кати опубликованы обложки Кати для фильма и Reel ISKRYSTAL (EN и DA, `cover-*-da.webp` подставляет сборка), ▶ на обложке фильма опущена ниже.
 
-- 2027-01-02 (НЕ опубликовано, ждёт «да» Кати): туториал ISKRYSTAL (EN EA4EBKUyPYM, DA BNsLKbaZcRA) на Cases вместо вертикального Reel, категории «3D & motion» и «How I make it».
+- 2027-01-02: по «Опубликуй туториал» Кати опубликован туториал ISKRYSTAL (EN EA4EBKUyPYM, DA BNsLKbaZcRA) на Cases вместо вертикального Reel, категории «3D & motion» и «How I make it».
 
 ## Открыто
 
