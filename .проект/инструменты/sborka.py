@@ -145,6 +145,7 @@ for page, (da_url, meta, nav) in PAGES.items():
     out = out.replace('iskrystal/cover-film.webp', 'iskrystal/cover-film-da.webp').replace('iskrystal/cover-reel.webp', 'iskrystal/cover-reel-da.webp')
     out = out.replace('covers/U9ZX_11K3Z4.webp', 'covers/U9ZX_11K3Z4-da.webp')     # обложка с датским текстом
     out = out.replace('EA4EBKUyPYM', 'BNsLKbaZcRA')                                 # туториал ISKRYSTAL: датское видео и обложка
+    out = out.replace('zbLbqFWc2ok', 'QLLfDwQqn8o')                                 # making-of Carlsberg: датское видео и обложка
     out = out.replace('4DWWkZtSAsU', 'AWWbxc8jkUA')                                 # туториал о тигре: датское видео и обложка
     out = out.replace('covers/3-GZnMbAYVY.webp', 'covers/3-GZnMbAYVY-da.webp').replace('og/pure-3d.jpg', 'og/pure-3d-da.jpg')
     out = out.replace('Jekaterina_Rogaten_CV.pdf', 'Jekaterina_Rogaten_CV_DA.pdf')     # на датской странице — датское CV
