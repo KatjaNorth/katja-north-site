@@ -144,6 +144,7 @@ for page, (da_url, meta, nav) in PAGES.items():
     out = swap_titles(out, page)
     out = out.replace('iskrystal/cover-film.webp', 'iskrystal/cover-film-da.webp').replace('iskrystal/cover-reel.webp', 'iskrystal/cover-reel-da.webp')
     out = out.replace('covers/U9ZX_11K3Z4.webp', 'covers/U9ZX_11K3Z4-da.webp')     # обложка с датским текстом
+    out = out.replace('covers/skiCRepiLbw.webp', 'covers/skiCRepiLbw-da.webp')     # обложка рилса о рекламе с датским текстом
     out = out.replace('EA4EBKUyPYM', 'BNsLKbaZcRA')                                 # туториал ISKRYSTAL: датское видео и обложка
     out = out.replace('zbLbqFWc2ok', 'QLLfDwQqn8o')                                 # making-of Carlsberg: датское видео и обложка
     out = out.replace('4DWWkZtSAsU', 'AWWbxc8jkUA')                                 # туториал о тигре: датское видео и обложка
