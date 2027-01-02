@@ -997,4 +997,4 @@ video{-webkit-touch-callout:none}   /* долгое нажатие на роли
 /* обложка фильма ISKRYSTAL: ▶ ниже центра, чтобы не закрывал заголовок */
 .frame img[src*="iskrystal/cover-film"] + .play{top:82%}
 .frame img[src*="BNsLKbaZcRA"] + .play,
-.frame img[src*="EA4EBKUyPYM"] + .play{top:88%}   /* на обложке туториала ISKRYSTAL название по центру */
+.frame img[src*="EA4EBKUyPYM"] + .play{top:90%}   /* на обложке туториала ISKRYSTAL название по центру */
