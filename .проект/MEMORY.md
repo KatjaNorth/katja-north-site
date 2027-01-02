@@ -201,7 +201,7 @@
 
 - 2027-01-02: по «Опубликуй правку» Кати опубликовано: ▶ на обложке туториала ISKRYSTAL перенесена влево вниз, в кейсе заголовок вровень с верхом видео.
 
-- 2027-01-02 (НЕ опубликовано, ждёт «да» Кати): making-of Carlsberg (`zbLbqFWc2ok`, DA `QLLfDwQqn8o`) — в «How I make it» и в кейсе Carlsberg рядом с фильмом. В «All» скрыт (`data-all="off"`), чтобы не ломать ряд «Anders» + LEGO.
+- 2027-01-02: по «Опубликуй making-of» Кати опубликовано: making-of Carlsberg (`zbLbqFWc2ok`, DA `QLLfDwQqn8o`) — в «How I make it» и в кейсе Carlsberg рядом с фильмом. В «All» скрыт (`data-all="off"`), чтобы не ломать ряд «Anders» + LEGO.
 
 ## Открыто
 
