@@ -1009,3 +1009,7 @@ video{-webkit-touch-callout:none}   /* долгое нажатие на роли
 /* обложки making-of Carlsberg: ▶ на пиджаке Якобсена, не закрывает надписи и лица (проверять и на телефоне) */
 .frame img[src*="zbLbqFWc2ok"] + .play,
 .frame img[src*="QLLfDwQqn8o"] + .play{top:66%;left:46%}
+
+/* About: несколько плашек «как сделано» друг под другом */
+.proc-link + .proc-link{margin-top:16px}
+@media (min-width:601px){.proc-link .btn{min-width:230px}}
