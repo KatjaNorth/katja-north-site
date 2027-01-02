@@ -1013,3 +1013,12 @@ video{-webkit-touch-callout:none}   /* долгое нажатие на роли
 /* About: несколько плашек «как сделано» друг под другом */
 .proc-link + .proc-link{margin-top:16px}
 @media (min-width:601px){.proc-link .btn{min-width:230px}}
+
+/* кейс LEGO: слева факты, справа оба видео обычного размера; ниже плашки «как сделано» */
+.case-process{align-items:start}
+.steps-plain li{grid-template-columns:minmax(0,1fr)}
+.steps-plain li::before{content:none}
+.case-videos{display:flex;flex-direction:column;gap:24px;min-width:0}
+.case-videos figure{margin:0}
+.case-videos + *{margin-top:0}
+@media (min-width:1024px){.case-videos .video{width:100%;max-width:590px;justify-self:end}}
