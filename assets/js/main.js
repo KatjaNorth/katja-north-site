@@ -357,7 +357,7 @@
     function apply(cat) {
       if (known.indexOf(cat) < 0) cat = 'all';
       cards.forEach(function (c) {
-        c.hidden = !(cat === 'all' ? c.getAttribute('data-all') !== 'off' : (' ' + c.getAttribute('data-cats') + ' ').indexOf(' ' + cat + ' ') >= 0);
+        c.hidden = !(cat === 'all' || (' ' + c.getAttribute('data-cats') + ' ').indexOf(' ' + cat + ' ') >= 0);
       });
       layoutCards();
       pauseInline();                                     // при смене фильтра ролик не должен играть «из-за кулис»
